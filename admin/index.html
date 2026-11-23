@@ -165,15 +165,15 @@ function renderUser(u,p){
   if(!p||!s){return app.innerHTML=h+'<div class="card" style="margin-top:14px"><p class="empty">'+esc(u.name)+' hasn’t started a lesson yet.</p></div>',wireUser(u)}
   function t(n,l){return '<div class="card stat"><b>'+esc(n)+'</b><span>'+l+'</span></div>'}
   h+='<div class="stats" style="margin-top:14px">'+t(p.pct+"%","of the journey")+t(p.mastered+" / "+s.lessons.length,"lessons mastered")+t(p.stars+" / "+s.lessons.length*3,"stars earned")+t(p.xp+" XP",esc(s.level||"")+" level")+t(p.streak+" days","learning streak")+'</div>'+
-   '<div class="card"><div class="muted" style="font-weight:700;margin-bottom:8px">Last active '+esc(fmt(p.updated_at))+'</div><div class="tw"><table style="min-width:620px"><thead><tr><th>Lesson</th><th>Read</th><th>Main game</th><th>Bonus games</th><th>Quiz best</th><th>Stars</th></tr></thead><tbody>'+
-   s.lessons.map(function(l){var bonus=(l.quick?'Quick Fire ':'')+(l.memory?'Memory Flip':'');
-     return '<tr style="cursor:default"><td><b>'+l.id+'.</b> '+esc(l.title)+'</td><td>'+yn(l.learned)+'</td><td>'+yn(l.game)+'</td><td>'+(bonus?'<span class="yes">✓ '+esc(bonus.trim())+'</span>':'<span class="no">None</span>')+'</td>'+
+   '<div class="card"><div class="muted" style="font-weight:700;margin-bottom:8px">Last active '+esc(fmt(p.updated_at))+'</div><div class="tw"><table style="min-width:620px"><thead><tr><th>Lesson</th><th>Read</th><th>Game</th><th>Quiz best</th><th>Stars</th></tr></thead><tbody>'+
+   s.lessons.map(function(l){
+     return '<tr style="cursor:default"><td><b>'+l.id+'.</b> '+esc(l.title)+'</td><td>'+yn(l.learned)+'</td><td>'+yn(l.game)+'</td>'+
       '<td>'+(l.best==null?'<span class="no">Not taken</span>':l.best+' / '+l.total+' <span class="muted">('+l.tries+' '+(l.tries===1?'try':'tries')+')</span>')+'</td><td>'+'★'.repeat(l.stars)+'<span class="no">'+'☆'.repeat(3-l.stars)+'</span></td></tr>'}).join("")+
    '</tbody></table></div></div>'+
    '<h3 class="sec">Champions’ Challenge</h3><div class="card">'+(s.final.tries?'Best score <b>'+s.final.best+' / 20</b> in '+s.final.tries+' '+(s.final.tries===1?'try':'tries')+(s.final.best>=18?' · <span class="yes">Champion!</span>':''):'<span class="no">Not attempted yet.</span>')+'</div>'+
    '<h3 class="sec">Badges</h3><div class="card">'+(s.badges.length?'<div class="pips">'+s.badges.map(function(b){return '<span class="pip">'+esc(BADGE_NAMES[b]||b)+'</span>'}).join("")+'</div>':'<span class="no">No badges yet.</span>')+'</div>';
   app.innerHTML=h;wireUser(u)}
-var BADGE_NAMES={first:"First Step",whiz:"Quiz Whiz",games:"Game Master",streak:"3-Day Streak",half:"Halfway There",all:"Journey Complete",bonus:"Bonus Hunter",champ:"Champion"};
+var BADGE_NAMES={first:"First Step",whiz:"Quiz Whiz",games:"Game Master",streak:"3-Day Streak",half:"Halfway There",all:"Journey Complete",bonus:"Bonus Hunter",champ:"Champion",master:"Master"};
 function wireUser(u){
   document.getElementById("bk").onclick=function(){loadList()};
   document.getElementById("rp").onclick=function(){resetPw(u)};

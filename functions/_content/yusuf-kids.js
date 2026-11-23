@@ -1,6 +1,6 @@
-// Surah Yusuf, for learners aged 15 and under: 15 chapters.
+// Surah Yusuf, for learners aged 15 and under: 10 chapters.
 // Based on "Lessons from Surah Yusuf" by Dr Yasir Qadhi (Kube Publishing), retold in our own words.
-// Compiled from the earlier 34 short lessons; "remap" carries old progress over to the new chapters.
+// Version 3: 10 chapters (version 2 had 15). "remaps" carries old progress over to the new chapters.
 // Lives under functions/ so it is never served as a static file: only /api/content hands it out.
 
 import { ayat, SOURCE } from "./yusuf-verses.js";
@@ -95,16 +95,6 @@ const LESSONS = [
     ],
     "a": 1,
     "w": "Allah calls it the best of stories."
-   },
-   {
-    "q": "What does the word qissah (story) come from?",
-    "o": [
-     "Following footprints in the sand",
-     "Writing on paper",
-     "Singing a song"
-    ],
-    "a": 0,
-    "w": "Listening to a story is like walking in someone’s footsteps."
    },
    {
     "q": "In what language did Allah send down the Qur’an?",
@@ -228,21 +218,20 @@ const LESSONS = [
     "q": "Why were the brothers jealous?",
     "o": [
      "Yusuf had more money",
-     "They thought their father loved Yusuf and Binyamin more",
+     "They thought their father loved Yusuf more",
      "Yusuf was taller than them"
     ],
     "a": 1,
-    "w": "They thought their father loved Yusuf and his brother more."
+    "w": "They thought their father loved Yusuf more than them."
    },
    {
-    "q": "What must parents be fair with?",
+    "q": "Should parents be fair with the gifts they give their children?",
     "o": [
-     "The gifts they give",
-     "How tall their children are",
-     "Their children’s names"
+     "Yes",
+     "No"
     ],
     "a": 0,
-    "w": "Gifts must be fair; love is in the heart."
+    "w": "Yes. Parents should be fair, so no child feels left out."
    },
    {
     "q": "What is Shaytan’s trick in this story?",
@@ -263,16 +252,6 @@ const LESSONS = [
     ],
     "a": 1,
     "w": "He said: put him at the bottom of a well."
-   },
-   {
-    "q": "Is playing allowed in Islam?",
-    "o": [
-     "No, never",
-     "Yes, the Prophet ﷺ raced and played too",
-     "Only on Fridays"
-    ],
-    "a": 1,
-    "w": "Play is fine, but not wasting all our time."
    },
    {
     "q": "What did Ya‘qub say he was afraid of?",
@@ -352,34 +331,24 @@ const LESSONS = [
     "w": "Allah gave him calm and a promise."
    },
    {
-    "q": "When did the brothers come home to their father?",
+    "q": "Who took Yusuf into his home in Egypt?",
     "o": [
-     "In the evening",
-     "At breakfast",
-     "The next week"
-    ],
-    "a": 0,
-    "w": "They came at night, crying fake tears."
-   },
-   {
-    "q": "What did the judge Shurayh learn from this story?",
-    "o": [
-     "Crying always means you are telling the truth",
-     "Judge by facts, not by tears",
-     "Never listen to anyone"
+     "A poor farmer",
+     "Al-‘Aziz, an important man in Egypt",
+     "The prison guard"
     ],
     "a": 1,
-    "w": "The brothers cried too, and they had done wrong."
+    "w": "Al-‘Aziz, an important man in Egypt, took Yusuf into his home."
    },
    {
     "q": "What is “beautiful patience”?",
     "o": [
      "Never feeling sad",
-     "Not complaining to people, and taking your sadness to Allah",
+     "Not complaining to people, but complaining to Allah",
      "Shouting until you feel better"
     ],
     "a": 1,
-    "w": "That is what Ya‘qub did."
+    "w": "Beautiful patience means not complaining to people, but telling your sadness to Allah."
    },
    {
     "q": "How did the water-drawer find Yusuf?",
@@ -405,265 +374,6 @@ const LESSONS = [
  },
  {
   "id": 4,
-  "verses": [
-   23,
-   29
-  ],
-  "title": "Allah Is My Refuge",
-  "short": "Yusuf says no to wrong, and the torn shirt",
-  "big": "Yusuf grew up in the house of al-‘Aziz. One day the lady of the house locked the doors and asked him to do something very wrong. Yusuf said at once: “Allah is my refuge!” He ran to the door, she tore his shirt from behind, and the torn shirt showed that Yusuf was telling the truth.",
-  "remember": [
-   "Allah gave Yusuf half of all beauty.",
-   "When the lady asked him to do wrong, he said: “Allah is my refuge!”",
-   "Yusuf remembered that Allah was watching him, and that kept him safe.",
-   "She tore his shirt from the back as he ran to the door.",
-   "She blamed Yusuf, but a man from her own family said: look at the shirt.",
-   "The shirt was torn from the back, so Yusuf was telling the truth."
-  ],
-  "more": [
-   {
-    "t": "A very hard test",
-    "p": "Yusuf was a young man living as a servant in the lady’s house. She was rich and powerful, and she kept asking him to do something Allah does not allow. One day she locked all the doors. It was a very hard test."
-   },
-   {
-    "t": "Run to Allah",
-    "p": "Yusuf did not try to be strong on his own. Straight away he said: “Ma‘adha-llah”, Allah is my refuge. When Shaytan whispers to us to do wrong, we should do the same: turn to Allah at once."
-   },
-   {
-    "t": "Allah is watching",
-    "p": "Allah showed Yusuf a sign. Many scholars say it was his strong feeling that Allah was watching him. When we remember that Allah sees us, it is much easier to stay away from wrong. Allah calls Yusuf one of His sincere, chosen servants."
-   },
-   {
-    "t": "Don’t blame others",
-    "p": "When her husband appeared, the lady quickly blamed Yusuf. Blaming someone else for your own mistake is a very bad thing. It is what Iblis did when he said it was Allah’s fault that he went wrong. When we make a mistake, we should own it and say sorry."
-   },
-   {
-    "t": "Look at the clues",
-    "p": "A man from the lady’s family gave a clever test. If the shirt was torn at the front, she was telling the truth. If it was torn at the back, Yusuf was running away and she was pulling him. It was torn at the back! We should look at the facts before deciding who is right."
-   }
-  ],
-  "home": "Learn to say “Ma‘adha-llah” (Allah is my refuge). The next time you want to do something you know is wrong, say it and remember that Allah is watching.",
-  "game": {
-   "type": "order",
-   "title": "What happened in the house?",
-   "help": "Tap the events in the order they happened.",
-   "items": [
-    "The lady locks the doors",
-    "Yusuf says: “Allah is my refuge!”",
-    "They both run to the door",
-    "She tears his shirt from the back",
-    "Her husband is at the door",
-    "She blames Yusuf",
-    "A man from her family looks at the shirt"
-   ]
-  },
-  "quiz": [
-   {
-    "q": "What did Yusuf say when the lady asked him to do wrong?",
-    "o": [
-     "“Maybe later”",
-     "“Allah is my refuge!”",
-     "“Nobody will know”"
-    ],
-    "a": 1,
-    "w": "He turned to Allah straight away."
-   },
-   {
-    "q": "What kept Yusuf safe from doing wrong?",
-    "o": [
-     "Remembering that Allah was watching",
-     "A locked door",
-     "His brothers"
-    ],
-    "a": 0,
-    "w": "Many scholars say that was the sign he saw."
-   },
-   {
-    "q": "Where was Yusuf’s shirt torn?",
-    "o": [
-     "At the front",
-     "On the sleeve",
-     "At the back"
-    ],
-    "a": 2,
-    "w": "Because he was running away."
-   },
-   {
-    "q": "What did the lady do when her husband appeared?",
-    "o": [
-     "Said sorry",
-     "Blamed Yusuf",
-     "Ran away"
-    ],
-    "a": 1,
-    "w": "Blaming others for our mistakes is what Iblis did."
-   },
-   {
-    "q": "Who gave the test about the shirt?",
-    "o": [
-     "A man from the lady’s own family",
-     "Yusuf’s father",
-     "The king"
-    ],
-    "a": 0,
-    "w": "So nobody could say he was against her."
-   },
-   {
-    "q": "What should we do before deciding who is right?",
-    "o": [
-     "Pick the richest person",
-     "Look at the facts",
-     "Pick the one who shouts loudest"
-    ],
-    "a": 1,
-    "w": "The clue of the shirt showed the truth."
-   }
-  ]
- },
- {
-  "id": 5,
-  "verses": [
-   30,
-   35
-  ],
-  "title": "Prison Is Dearer to Me",
-  "short": "Gossip, a banquet, and Yusuf’s du‘a",
-  "big": "Soon the women of the city were gossiping about the lady. She invited them to a feast, and when they saw Yusuf they were so amazed they cut their hands. The lady threatened Yusuf with prison. Yusuf made du‘a: he would rather be in prison than disobey Allah. Allah answered him, and Yusuf was sent to prison even though he was innocent.",
-  "remember": [
-   "Gossip spreads fast, and it grows as it goes.",
-   "Backbiting means saying things about someone behind their back that they would not like.",
-   "At the feast, the women cut their hands when they saw Yusuf.",
-   "Yusuf’s good heart was even more beautiful than his face.",
-   "Yusuf’s du‘a: “My Lord, prison is dearer to me than what they invite me to.”",
-   "Allah answered his du‘a: du‘a is the believer’s weapon."
-  ],
-  "more": [
-   {
-    "t": "Three kinds of bad talk",
-    "l": [
-     "Backbiting (ghibah): saying something about someone that they would not like, even if it is true.",
-     "Slander (buhtan): telling a lie about someone. That is even worse.",
-     "Tale-carrying (namimah): passing gossip on to make trouble. The Prophet ﷺ said a tale-carrier will not enter Paradise."
-    ]
-   },
-   {
-    "t": "What to do when people gossip",
-    "p": "If your friends start talking badly about someone who is not there, stand up for that person, or at least stay quiet and change the subject. Covering people’s mistakes is better than spreading them."
-   },
-   {
-    "t": "The feast",
-    "p": "The lady gave each woman a knife to cut fruit, then called Yusuf in. When they saw him, they were so amazed that they cut their hands and did not even feel it. They said: “This is not a human being, this is a noble angel!”"
-   },
-   {
-    "t": "Prison or doing wrong?",
-    "p": "The lady said: do what I say, or go to prison. Yusuf chose prison, because doing wrong would lead to something much worse in the Hereafter. He also said: I cannot stay strong unless You help me, O Allah. He knew he needed Allah’s help."
-   },
-   {
-    "t": "Up and down, then Jannah",
-    "p": "Yusuf’s life went from a dark well, to a rich house, to prison. Life is full of tests, and after each test Allah brings ease. For those who stay patient and good, the very last ease is Jannah."
-   }
-  ],
-  "home": "Make your own du‘a today, asking Allah to help you stay away from something you find hard to resist. Then try a gossip-free week: only say good things about people who are not there.",
-  "game": {
-   "type": "sort",
-   "title": "Good words or bad words?",
-   "help": "Is each one good to do, or not OK?",
-   "buckets": [
-    "Good to do",
-    "Not OK"
-   ],
-   "items": [
-    [
-     "Sticking up for a friend who isn’t there",
-     0
-    ],
-    [
-     "Saying something kind about someone",
-     0
-    ],
-    [
-     "Changing the subject when others gossip",
-     0
-    ],
-    [
-     "Backbiting",
-     1
-    ],
-    [
-     "Telling a lie about someone",
-     1
-    ],
-    [
-     "Passing gossip on to make trouble",
-     1
-    ]
-   ]
-  },
-  "quiz": [
-   {
-    "q": "What is backbiting?",
-    "o": [
-     "Saying kind things",
-     "Saying things behind someone’s back that they would not like",
-     "Biting your own back"
-    ],
-    "a": 1,
-    "w": "Even if it is true, it is backbiting."
-   },
-   {
-    "q": "What happened when the women saw Yusuf at the feast?",
-    "o": [
-     "They laughed",
-     "They cut their hands",
-     "They went home"
-    ],
-    "a": 1,
-    "w": "They were so amazed they did not feel it."
-   },
-   {
-    "q": "What did Yusuf say in his du‘a?",
-    "o": [
-     "“Prison is dearer to me than what they invite me to”",
-     "“Please make me rich”",
-     "“Make them forget me”"
-    ],
-    "a": 0,
-    "w": "He chose prison over disobeying Allah."
-   },
-   {
-    "q": "What is even more beautiful than a handsome face?",
-    "o": [
-     "Fancy clothes",
-     "A good heart and good manners",
-     "A big house"
-    ],
-    "a": 1,
-    "w": "Yusuf had both kinds of beauty."
-   },
-   {
-    "q": "Did Allah answer Yusuf’s du‘a?",
-    "o": [
-     "No",
-     "Yes, He turned their plotting away from him",
-     "Only after many years"
-    ],
-    "a": 1,
-    "w": "Du‘a is the believer’s weapon."
-   },
-   {
-    "q": "Was Yusuf guilty when he went to prison?",
-    "o": [
-     "Yes",
-     "No, he was innocent",
-     "Nobody knows"
-    ],
-    "a": 1,
-    "w": "They knew he was innocent, but sent him to prison anyway."
-   }
-  ]
- },
- {
-  "id": 6,
   "verses": [
    36,
    42
@@ -783,35 +493,25 @@ const LESSONS = [
     ],
     "a": 1,
     "w": "Asking for help is allowed."
-   },
-   {
-    "q": "Why did Yusuf stay in prison longer?",
-    "o": [
-     "Shaytan made the man forget",
-     "Yusuf wanted to stay",
-     "The king said no"
-    ],
-    "a": 0,
-    "w": "But Allah had a plan for him."
    }
   ]
  },
  {
-  "id": 7,
+  "id": 5,
   "verses": [
    43,
-   49
+   57
   ],
   "title": "The King’s Dream",
-  "short": "Seven fat cows, and a plan to save Egypt",
-  "big": "The King of Egypt dreamt of seven fat cows eaten by seven thin ones. His advisers said it was just a muddled dream. Then the man who had been in prison remembered Yusuf. Yusuf explained the dream and gave a plan to save Egypt from hunger, without even asking to be let out first.",
+  "short": "Seven fat cows, and from prisoner to minister",
+  "big": "The King of Egypt dreamt of seven fat cows eaten by seven thin ones, and nobody could explain it. Then the man from prison remembered Yusuf. Yusuf explained the dream and gave a plan to save Egypt from hunger. Yusuf would not leave prison until everyone knew he was innocent. Then the King made him a trusted minister, in charge of Egypt’s food stores. Allah raised him from prison to the palace.",
   "remember": [
    "The King dreamt of seven fat cows eaten by seven thin cows, and seven green and seven dry ears of grain.",
-   "His advisers did not know the meaning, but would not say “I don’t know”.",
-   "The man from prison finally remembered Yusuf, after many years.",
    "Yusuf did not get angry with him for forgetting.",
    "Seven good years, then seven hard years, then a year of lots of rain.",
-   "Yusuf helped everyone, even the people who had been unfair to him."
+   "Yusuf would not leave prison until everyone knew he was innocent.",
+   "Yusuf said: “Put me in charge of the stores. I am a trustworthy guardian and I know the work.”",
+   "Allah never wastes the reward of people who do good."
   ],
   "more": [
    {
@@ -837,9 +537,21 @@ const LESSONS = [
    {
     "t": "Kind to everyone",
     "p": "The people of Egypt worshipped idols, and some had treated Yusuf unfairly. Still, he gave them a plan that saved their lives. When we show mercy to others, Allah shows mercy to us."
+   },
+   {
+    "t": "A good name matters",
+    "p": "After years in prison, most people would run out as fast as they could. But Yusuf wanted everyone to know he had done nothing wrong first. So the King checked, and found out that Yusuf was innocent."
+   },
+   {
+    "t": "Trustworthy and skilled",
+    "p": "Yusuf said he was hafiz, someone who looks after things safely, and ‘alim, someone who knows the work well. To do any job well, you need both: good character and good skills."
+   },
+   {
+    "t": "The best reward",
+    "p": "Yusuf went from a well, to prison, to the palace. Allah never wastes the good that people do. But Allah says the reward of the Hereafter is even better for those who believe and are careful to obey Him."
    }
   ],
-  "home": "Is there someone who forgot about you or let you down? Do something kind for them this week, just like Yusuf did.",
+  "home": "Choose one job at home, like tidying your room or helping with dinner. Do it honestly (hafiz) and do it well (‘alim), just like Yusuf.",
   "game": {
    "type": "match",
    "title": "What does the dream mean?",
@@ -883,16 +595,6 @@ const LESSONS = [
     "w": "And seven green and seven dry ears of grain."
    },
    {
-    "q": "What did the King’s advisers say?",
-    "o": [
-     "“It is a muddled dream”",
-     "“Ask Yusuf”",
-     "“It means good news”"
-    ],
-    "a": 0,
-    "w": "They would not admit they did not know."
-   },
-   {
     "q": "What did Yusuf do when the man who forgot him came?",
     "o": [
      "Told him off",
@@ -913,104 +615,6 @@ const LESSONS = [
     "w": "Years of drought."
    },
    {
-    "q": "Why keep the grain in its ears?",
-    "o": [
-     "So it lasts longer",
-     "So it tastes sweet",
-     "So birds can eat it"
-    ],
-    "a": 0,
-    "w": "Part of Yusuf’s plan."
-   },
-   {
-    "q": "Who did Yusuf’s plan help?",
-    "o": [
-     "Only his friends",
-     "Everyone in Egypt, even those unfair to him",
-     "Only the King"
-    ],
-    "a": 1,
-    "w": "Mercy brings Allah’s mercy."
-   }
-  ]
- },
- {
-  "id": 8,
-  "verses": [
-   50,
-   57
-  ],
-  "title": "From Prisoner to Minister",
-  "short": "The truth comes out, and Yusuf is honoured",
-  "big": "The King wanted to meet Yusuf, but Yusuf would not leave prison until his name was cleared. The women said Yusuf had done nothing wrong, and the lady admitted it was her fault. The King made Yusuf a trusted minister, and Yusuf took charge of Egypt’s food stores. Allah raised him from prison to the palace.",
-  "remember": [
-   "Yusuf would not leave prison until everyone knew he was innocent.",
-   "The women said: “We know nothing bad about him.”",
-   "The lady said: “Now the truth has come out. It was my fault.”",
-   "The King said Yusuf was honoured and trusted.",
-   "Yusuf said: “Put me in charge of the stores. I am a trustworthy guardian and I know the work.”",
-   "Allah never wastes the reward of people who do good."
-  ],
-  "more": [
-   {
-    "t": "A good name matters",
-    "p": "After years in prison, most people would run out as fast as they could. But Yusuf wanted everyone to know he had done nothing wrong first. He did not even name the lady. He just said: ask about the women who cut their hands. That made the King find the truth himself."
-   },
-   {
-    "t": "The truth comes out",
-    "p": "The King asked the women, and they all said Yusuf was good. Then the lady said: “Now the truth is clear. It was I who did wrong, and he is telling the truth.” The truth always comes out in the end."
-   },
-   {
-    "t": "Born good",
-    "p": "The Prophet ﷺ said every child is born on the fitrah: a pure, good nature. Nobody is born bad. When we have iman, our heart leans to good. When we do wrong, a good heart feels sorry and turns back to Allah."
-   },
-   {
-    "t": "Trustworthy and skilled",
-    "p": "Yusuf said he was hafiz, someone who looks after things safely, and ‘alim, someone who knows the work well. To do any job well, you need both: good character and good skills."
-   },
-   {
-    "t": "The best reward",
-    "p": "Yusuf went from a well, to prison, to the palace. Allah never wastes the good that people do. But Allah says the reward of the Hereafter is even better for those who believe and are careful to obey Him."
-   }
-  ],
-  "home": "Choose one job at home, like tidying your room or helping with dinner. Do it honestly (hafiz) and do it well (‘alim), just like Yusuf.",
-  "game": {
-   "type": "sort",
-   "title": "Good character or good skills?",
-   "help": "Is each one about good character, or about good skills?",
-   "buckets": [
-    "Good character (hafiz)",
-    "Good skills (‘alim)"
-   ],
-   "items": [
-    [
-     "Being honest",
-     0
-    ],
-    [
-     "Keeping things safe",
-     0
-    ],
-    [
-     "Being fair to everyone",
-     0
-    ],
-    [
-     "Planning ahead",
-     1
-    ],
-    [
-     "Being good at your job",
-     1
-    ],
-    [
-     "Learning and studying hard",
-     1
-    ]
-   ]
-  },
-  "quiz": [
-   {
     "q": "Why didn’t Yusuf leave prison straight away?",
     "o": [
      "He wanted his name cleared first",
@@ -1019,46 +623,6 @@ const LESSONS = [
     ],
     "a": 0,
     "w": "A good name mattered to him."
-   },
-   {
-    "q": "What did the women say about Yusuf?",
-    "o": [
-     "“He is a thief”",
-     "“We know nothing bad about him”",
-     "“We never met him”"
-    ],
-    "a": 1,
-    "w": "They said he was innocent."
-   },
-   {
-    "q": "What did the lady finally admit?",
-    "o": [
-     "That it was her fault",
-     "That she was the King",
-     "Nothing"
-    ],
-    "a": 0,
-    "w": "“Now the truth has come out.”"
-   },
-   {
-    "q": "What is the fitrah?",
-    "o": [
-     "A kind of food",
-     "The pure, good nature every child is born with",
-     "A city in Egypt"
-    ],
-    "a": 1,
-    "w": "Nobody is born bad."
-   },
-   {
-    "q": "What job did Yusuf ask for?",
-    "o": [
-     "Head of the army",
-     "Looking after Egypt’s food stores",
-     "The King’s cook"
-    ],
-    "a": 1,
-    "w": "He knew the hard years were coming."
    },
    {
     "q": "What is even better than a reward in this world?",
@@ -1073,7 +637,7 @@ const LESSONS = [
   ]
  },
  {
-  "id": 9,
+  "id": 6,
   "verses": [
    58,
    68
@@ -1165,16 +729,6 @@ const LESSONS = [
     "w": "But Yusuf knew them."
    },
    {
-    "q": "What did Yusuf secretly put back in their bags?",
-    "o": [
-     "Stones",
-     "The goods they brought to pay with",
-     "Letters"
-    ],
-    "a": 1,
-    "w": "He knew the family was poor."
-   },
-   {
     "q": "Who did Yusuf ask them to bring next time?",
     "o": [
      "Their father",
@@ -1207,21 +761,21 @@ const LESSONS = [
   ]
  },
  {
-  "id": 10,
+  "id": 7,
   "verses": [
    69,
-   79
+   87
   ],
-  "title": "Binyamin and the Cup",
-  "short": "“I am your brother”, and the missing cup",
-  "big": "Yusuf secretly told Binyamin: “I am your brother! Don’t be sad.” Then, as part of Allah’s plan, the King’s cup was found in Binyamin’s bag, so he could stay in Egypt with Yusuf. The brothers asked Yusuf to take one of them instead, but Yusuf stayed calm and fair, and never told a lie.",
+  "title": "The Cup, and Never Losing Hope",
+  "short": "“I am your brother”, the missing cup, and beautiful patience",
+  "big": "Yusuf secretly told Binyamin: “I am your brother! Don’t be sad.” Then, as part of Allah’s plan, a cup was found in Binyamin’s bag, so he could stay with Yusuf. The brothers went home without him, and now Ya‘qub had lost three sons. He still said: beautiful patience, and perhaps Allah will bring them all back. He told his sons: go and search, and never lose hope in Allah’s mercy.",
   "remember": [
    "Yusuf told Binyamin: “I am your brother, so don’t be sad.”",
-   "Yusuf put the King’s measuring cup in Binyamin’s bag himself.",
-   "The brothers said they were not thieves, and they were telling the truth.",
-   "They said the one whose bag had the cup should stay: that was the law of their father Ya‘qub.",
+   "Yusuf put a cup in Binyamin’s bag himself.",
    "When the brothers said something unfair about Yusuf, he stayed calm and quiet.",
-   "Yusuf said: we will only keep the one with whom we found our things, not someone else."
+   "He said again: beautiful patience. Perhaps Allah will bring them all back.",
+   "He said: “I complain only to Allah.”",
+   "Never lose hope in Allah’s mercy!"
   ],
   "more": [
    {
@@ -1230,11 +784,7 @@ const LESSONS = [
    },
    {
     "t": "Allah’s plan",
-    "p": "Egypt did not let strangers stay forever, so Yusuf needed a way to keep Binyamin. Allah gave him a plan: the King’s cup in Binyamin’s bag. Then the brothers themselves said the rule: whoever has it in his bag stays. Allah says: “This is how We planned for Yusuf.”"
-   },
-   {
-    "t": "Stealing is very serious",
-    "p": "The brothers were upset when someone called them thieves, because stealing is a big sin. The Prophet ﷺ warned us strongly about it. We should never take what is not ours."
+    "p": "Egypt did not let strangers stay forever, so Yusuf needed a way to keep Binyamin. Allah gave him a plan: a cup in Binyamin’s bag. Then the brothers themselves said the rule: whoever has it in his bag stays. Allah says: “This is how We planned for Yusuf.”"
    },
    {
     "t": "Staying calm",
@@ -1243,9 +793,25 @@ const LESSONS = [
    {
     "t": "Always tell the truth",
     "p": "Yusuf never said Binyamin stole, because he hadn’t. He said: “We will only keep the one with whom we found our things.” Every word was true. A Muslim never lies, even when things are hard."
+   },
+   {
+    "t": "A sorry brother",
+    "p": "The eldest brother remembered the promise they made to their father, and how they had let Yusuf down before. He felt so sorry that he said: I will not go home until my father lets me, or Allah decides for me. Feeling truly sorry is the first step to changing."
+   },
+   {
+    "t": "It’s OK to cry",
+    "p": "Ya‘qub cried for Yusuf for many years. Crying does not mean you are not patient. The Prophet ﷺ also cried when his little son Ibrahim died. He said: the eyes cry and the heart is sad, but we only say what pleases Allah."
+   },
+   {
+    "t": "Tell Allah",
+    "p": "Ya‘qub said: “I complain only to Allah.” We can always tell Allah when we are sad and ask Him for help. But we never say: “Allah, why are You being unfair to me?”"
+   },
+   {
+    "t": "Never give up",
+    "p": "Ya‘qub knew Yusuf’s dream had not come true yet, so Yusuf must be alive! He told his sons: go and search with all your senses, and never lose hope in Allah’s mercy. Only people without faith give up on Allah."
    }
   ],
-  "home": "Today, try to make every single thing you say completely true, even small things. At the end of the day, check how you did.",
+  "home": "Is there something you have been hoping for a long time? Make du‘a for it again today, and do not give up.",
   "game": {
    "type": "sort",
    "title": "Who said it?",
@@ -1293,144 +859,6 @@ const LESSONS = [
     "w": "He told him not to be sad."
    },
    {
-    "q": "Where was the King’s cup found?",
-    "o": [
-     "In Yusuf’s room",
-     "In Binyamin’s bag",
-     "In the river"
-    ],
-    "a": 1,
-    "w": "Part of Allah’s plan."
-   },
-   {
-    "q": "Who said the rule that the one with the cup should stay?",
-    "o": [
-     "The King",
-     "The brothers themselves",
-     "Binyamin"
-    ],
-    "a": 1,
-    "w": "It was the law of Ya‘qub."
-   },
-   {
-    "q": "How did Yusuf react when the brothers said something unfair about him?",
-    "o": [
-     "He shouted",
-     "He stayed calm and kept it inside",
-     "He cried"
-    ],
-    "a": 1,
-    "w": "Sometimes quiet is wisest."
-   },
-   {
-    "q": "Did Yusuf ever say Binyamin stole?",
-    "o": [
-     "Yes",
-     "No, he only said where the cup was found",
-     "He said everyone stole"
-    ],
-    "a": 1,
-    "w": "Yusuf never lied."
-   },
-   {
-    "q": "Why wouldn’t Yusuf take another brother instead?",
-    "o": [
-     "He did not like them",
-     "Punishing someone else would be unfair",
-     "The King said no"
-    ],
-    "a": 1,
-    "w": "That would be unjust."
-   }
-  ]
- },
- {
-  "id": 11,
-  "verses": [
-   80,
-   87
-  ],
-  "title": "Never Lose Hope",
-  "short": "Beautiful patience, and complaining only to Allah",
-  "big": "The brothers went home without Binyamin, and the eldest brother was so sorry that he stayed behind in Egypt. Now Ya‘qub had lost three sons. His eyes turned white from crying for Yusuf, but he still said: beautiful patience, and perhaps Allah will bring them all back. He told his sons: go and search, and never lose hope in Allah’s mercy.",
-  "remember": [
-   "The eldest brother was sorry, and stayed in Egypt rather than break his promise.",
-   "Ya‘qub did not believe the brothers this time, because they had lied before.",
-   "He said again: beautiful patience. Perhaps Allah will bring them all back.",
-   "Ya‘qub cried so much for Yusuf that his eyes turned white.",
-   "He said: “I complain only to Allah.”",
-   "Never lose hope in Allah’s mercy!"
-  ],
-  "more": [
-   {
-    "t": "A sorry brother",
-    "p": "The eldest brother remembered the promise they made to their father, and how they had let Yusuf down before. He felt so sorry that he said: I will not go home until my father lets me, or Allah decides for me. Feeling truly sorry is the first step to changing."
-   },
-   {
-    "t": "The boy who cried wolf",
-    "p": "Long ago, the brothers lied: “A wolf ate Yusuf!” Now they were telling the truth about Binyamin, but their father could not believe them. When we tell lies, people stop believing us even when we tell the truth."
-   },
-   {
-    "t": "It’s OK to cry",
-    "p": "Ya‘qub cried for Yusuf for many years. Crying does not mean you are not patient. The Prophet ﷺ also cried when his little son Ibrahim died. He said: the eyes cry and the heart is sad, but we only say what pleases Allah."
-   },
-   {
-    "t": "Tell Allah",
-    "p": "Ya‘qub said: “I complain only to Allah.” We can always tell Allah when we are sad and ask Him for help. But we never say: “Allah, why are You being unfair to me?”"
-   },
-   {
-    "t": "Never give up",
-    "p": "Ya‘qub knew Yusuf’s dream had not come true yet, so Yusuf must be alive! He told his sons: go and search with all your senses, and never lose hope in Allah’s mercy. Only people without faith give up on Allah."
-   }
-  ],
-  "home": "Is there something you have been hoping for a long time? Make du‘a for it again today, and do not give up.",
-  "game": {
-   "type": "sort",
-   "title": "Hope or giving up?",
-   "help": "Is each one keeping hope, or giving up?",
-   "buckets": [
-    "Keeping hope",
-    "Giving up"
-   ],
-   "items": [
-    [
-     "Making du‘a again and again",
-     0
-    ],
-    [
-     "Saying: maybe Allah will make it better",
-     0
-    ],
-    [
-     "Trying again and searching",
-     0
-    ],
-    [
-     "Saying: it will never get better",
-     1
-    ],
-    [
-     "Stopping trying",
-     1
-    ],
-    [
-     "Saying: Allah, it’s not fair!",
-     1
-    ]
-   ]
-  },
-  "quiz": [
-   {
-    "q": "Why did the eldest brother stay in Egypt?",
-    "o": [
-     "He liked it there",
-     "He felt sorry and would not break his promise",
-     "The King asked him to"
-    ],
-    "a": 1,
-    "w": "Feeling sorry is the first step to changing."
-   },
-   {
     "q": "Why didn’t Ya‘qub believe his sons this time?",
     "o": [
      "They had lied to him before",
@@ -1439,16 +867,6 @@ const LESSONS = [
     ],
     "a": 0,
     "w": "Lies make people stop believing us."
-   },
-   {
-    "q": "How many sons had Ya‘qub lost now?",
-    "o": [
-     "One",
-     "Two",
-     "Three"
-    ],
-    "a": 2,
-    "w": "Yusuf, Binyamin and the eldest."
    },
    {
     "q": "Is it OK to cry when we are sad?",
@@ -1483,7 +901,7 @@ const LESSONS = [
   ]
  },
  {
-  "id": 12,
+  "id": 8,
   "verses": [
    88,
    93
@@ -1517,10 +935,9 @@ const LESSONS = [
     "p": "The brothers said: “We did wrong.” Yusuf said: “No blame on you today. Allah will forgive you.” Many years later, when the Prophet ﷺ returned to Makkah in victory, he said the very same words to the people who had hurt him: “No blame on you today. Go, you are free.”"
    },
    {
-    "t": "Three special shirts",
+    "t": "Two special shirts",
     "l": [
      "The shirt with fake blood, when the brothers lied.",
-     "The shirt torn from the back, which showed Yusuf was telling the truth.",
      "The shirt Yusuf sent home, which made his father see again."
     ]
    }
@@ -1542,16 +959,6 @@ const LESSONS = [
    ]
   },
   "quiz": [
-   {
-    "q": "Why did the brothers come to Egypt the third time?",
-    "o": [
-     "For a holiday",
-     "They were poor and hungry",
-     "To find Yusuf"
-    ],
-    "a": 1,
-    "w": "The famine had made them poor."
-   },
    {
     "q": "What did the brothers ask when they understood?",
     "o": [
@@ -1605,7 +1012,7 @@ const LESSONS = [
   ]
  },
  {
-  "id": 13,
+  "id": 9,
   "verses": [
    94,
    101
@@ -1660,16 +1067,6 @@ const LESSONS = [
   },
   "quiz": [
    {
-    "q": "What did Ya‘qub smell from far away?",
-    "o": [
-     "Bread",
-     "Yusuf’s scent",
-     "Flowers"
-    ],
-    "a": 1,
-    "w": "He never gave up hope."
-   },
-   {
     "q": "What happened when the shirt touched Ya‘qub’s face?",
     "o": [
      "He fell asleep",
@@ -1722,142 +1119,12 @@ const LESSONS = [
   ]
  },
  {
-  "id": 14,
+  "id": 10,
   "verses": [
-   102,
-   111
-  ],
-  "title": "A Lesson for People Who Think",
-  "short": "The end of the surah",
-  "big": "Allah tells the Prophet ﷺ: this story is news only Allah knew. Most people will not believe, but you ask them for nothing; it is a reminder for everyone. He tells him to say: this is my way, I call to Allah. The surah ends: in their stories is a lesson for people who think.",
-  "remember": [
-   "Only Allah knew this story: the Prophet ﷺ could not have learned it anywhere else.",
-   "Most people will not believe, even when we try our best.",
-   "The Prophet ﷺ never asked for any reward.",
-   "Allah’s signs are all around us: we should stop and think about them.",
-   "There is one straight path to Allah.",
-   "In their stories is a lesson for people who think."
-  ],
-  "more": [
-   {
-    "t": "Only Allah knew",
-    "p": "In Makkah there were no books about Yusuf, and almost nobody could read. So how did the Prophet ﷺ know all these details, even what the brothers said in secret? Allah told him. That is one sign that the Qur’an is from Allah."
-   },
-   {
-    "t": "Do your best",
-    "p": "The Prophet ﷺ wanted everyone to believe, but most people did not. Allah told him: your job is to do your best; the results are up to Allah. When we invite people to good, we do our best and leave the rest to Allah."
-   },
-   {
-    "t": "Nothing in return",
-    "p": "The Prophet ﷺ never asked for money or rewards. Once ‘Umar saw him sleeping on a rough mat that left marks on his side, and cried. The Prophet ﷺ said: kings have this world, and we have the Hereafter."
-   },
-   {
-    "t": "Look around",
-    "p": "The sun, the moon, the stars, the oceans, the mountains, and even you yourself: these are all signs of Allah. Many people walk right past them without thinking. Let’s stop and think!"
-   },
-   {
-    "t": "One straight path",
-    "p": "The Prophet ﷺ once drew one straight line in the sand and said: this is Allah’s path. Then he drew lots of lines to the sides: these are other paths, with Shaytan calling on each one. We stay on the one straight path. The best way to invite others to it is with good manners, just like Yusuf."
-   }
-  ],
-  "home": "Go outside with a grown-up and find five signs of Allah: the sky, a tree, a bird, the clouds, and you! Say “SubhanAllah” for each one.",
-  "game": {
-   "type": "match",
-   "title": "Lessons at the end",
-   "help": "Tap a word on the left, then what it means on the right.",
-   "pairs": [
-    [
-     "News of the unseen",
-     "Things only Allah knew"
-    ],
-    [
-     "No reward",
-     "The Prophet ﷺ asked for nothing"
-    ],
-    [
-     "Signs of Allah",
-     "The sun, the moon, the stars, and us"
-    ],
-    [
-     "The straight path",
-     "The one way to Allah"
-    ],
-    [
-     "Good manners",
-     "The best way to invite people to Allah"
-    ],
-    [
-     "‘Ibrah",
-     "A lesson for people who think"
-    ]
-   ]
-  },
-  "quiz": [
-   {
-    "q": "How did the Prophet ﷺ know the story of Yusuf?",
-    "o": [
-     "From a book in Makkah",
-     "Allah told him",
-     "A traveller told him"
-    ],
-    "a": 1,
-    "w": "Only Allah knew."
-   },
-   {
-    "q": "What should we do if people don’t listen when we invite them to good?",
-    "o": [
-     "Give up",
-     "Do our best and leave the results to Allah",
-     "Get angry"
-    ],
-    "a": 1,
-    "w": "Just like the Prophet ﷺ."
-   },
-   {
-    "q": "What reward did the Prophet ﷺ ask for?",
-    "o": [
-     "Gold",
-     "Nothing at all",
-     "A palace"
-    ],
-    "a": 1,
-    "w": "He slept on a simple mat."
-   },
-   {
-    "q": "Which of these is a sign of Allah?",
-    "o": [
-     "The sun and the moon",
-     "A video game",
-     "A toy"
-    ],
-    "a": 0,
-    "w": "Signs are all around us."
-   },
-   {
-    "q": "How many straight paths to Allah are there?",
-    "o": [
-     "One",
-     "Two",
-     "Lots"
-    ],
-    "a": 0,
-    "w": "The Prophet ﷺ drew one straight line."
-   },
-   {
-    "q": "Who is the lesson of these stories for?",
-    "o": [
-     "People who think",
-     "Only kings",
-     "Nobody"
-    ],
-    "a": 0,
-    "w": "Let’s be people who think!"
-   }
-  ]
- },
- {
-  "id": 15,
-  "verses": [
+   [
+    102,
+    111
+   ],
    [
     3,
     3
@@ -1879,18 +1146,30 @@ const LESSONS = [
     101
    ]
   ],
-  "title": "Lessons from Surah Yusuf",
-  "short": "Lessons for our homes, our hearts and our ending",
-  "big": "Allah says there are lessons in this story for people who think. Surah Yusuf teaches us to be patient, to tell Allah our worries, to forgive, to honour our parents, to stay away from jealousy, and never to give up. And the whole surah is built like a mirror around the King’s dream: another sign that it is from Allah.",
+  "title": "Lessons for People Who Think",
+  "short": "The end of the surah, and its lessons for us",
+  "big": "Allah tells the Prophet ﷺ: this story is news only Allah knew, and in it is a lesson for people who think. Surah Yusuf teaches us to be patient, to tell Allah our worries, to forgive, to honour our parents, to stay away from jealousy, and never to give up. And the whole surah is built like a mirror around the King’s dream: another sign that it is from Allah.",
   "remember": [
-   "Read the story again and again: every time you will find new lessons.",
-   "Beautiful patience means telling our worries to Allah.",
+   "Only Allah knew this story: the Prophet ﷺ could not have learned it anywhere else.",
+   "Allah’s signs are all around us: we should stop and think about them.",
+   "In their stories is a lesson for people who think.",
    "Jealousy is like fire: it eats up good deeds.",
    "Forgive people who say sorry, and don’t remind them of their mistakes.",
-   "Honour your parents, like Yusuf did.",
    "What matters most is how we end: Yusuf asked Allah to let him die as a Muslim."
   ],
   "more": [
+   {
+    "t": "Only Allah knew",
+    "p": "In Makkah there were no books about Yusuf, and almost nobody could read. So how did the Prophet ﷺ know all these details, even what the brothers said in secret? Allah told him. That is one sign that the Qur’an is from Allah."
+   },
+   {
+    "t": "Look around",
+    "p": "The sun, the moon, the stars, the oceans, the mountains, and even you yourself: these are all signs of Allah. Many people walk right past them without thinking. Let’s stop and think!"
+   },
+   {
+    "t": "One straight path",
+    "p": "The Prophet ﷺ once drew one straight line in the sand and said: this is Allah’s path. Then he drew lots of lines to the sides: these are other paths, with Shaytan calling on each one. We stay on the one straight path. The best way to invite others to it is with good manners, just like Yusuf."
+   },
    {
     "t": "Lessons for our homes",
     "l": [
@@ -1975,24 +1254,24 @@ const LESSONS = [
   },
   "quiz": [
    {
-    "q": "How many times should we read the story of Yusuf?",
+    "q": "How did the Prophet ﷺ know the story of Yusuf?",
     "o": [
-     "Just once",
-     "Again and again: there are always new lessons",
-     "Never"
+     "From a book in Makkah",
+     "Allah told him",
+     "A traveller told him"
     ],
     "a": 1,
-    "w": "Lessons for people who think."
+    "w": "Only Allah knew."
    },
    {
-    "q": "What is jealousy like?",
+    "q": "How many straight paths to Allah are there?",
     "o": [
-     "Water",
-     "A fire that eats up good deeds",
-     "A flower"
+     "One",
+     "Two",
+     "Lots"
     ],
-    "a": 1,
-    "w": "So we say “ma sha’ Allah” instead."
+    "a": 0,
+    "w": "The Prophet ﷺ drew one straight line."
    },
    {
     "q": "What did Yusuf say when he forgave his brothers?",
@@ -2015,16 +1294,6 @@ const LESSONS = [
     "w": "Tell Allah your worries."
    },
    {
-    "q": "What is in the middle of Surah Yusuf’s mirror?",
-    "o": [
-     "The well",
-     "The King’s dream",
-     "The banquet"
-    ],
-    "a": 1,
-    "w": "Everything mirrors around it."
-   },
-   {
     "q": "What did Yusuf ask for at the end of his life?",
     "o": [
      "A bigger palace",
@@ -2038,8 +1307,8 @@ const LESSONS = [
  }
 ];
 
-// Old lesson id -> new chapter id (version 2 of this course).
-const REMAP = {"1":1,"2":1,"3":2,"4":3,"5":3,"6":4,"7":4,"8":5,"9":6,"10":6,"11":7,"12":7,"13":8,"14":8,"15":9,"16":9,"17":9,"18":10,"19":10,"20":10,"21":11,"22":11,"23":12,"24":12,"25":13,"26":13,"27":13,"28":14,"29":14,"30":14,"31":15,"32":15,"33":15,"34":15};
+// Old lesson id -> new chapter id, by the version the learner's progress was saved under.
+const REMAPS = { 1: {"1":1,"2":1,"3":2,"4":3,"5":3,"9":4,"10":4,"11":5,"12":5,"13":5,"14":5,"15":6,"16":6,"17":6,"18":7,"19":7,"20":7,"21":7,"22":7,"23":8,"24":8,"25":9,"26":9,"27":9,"28":10,"29":10,"30":10,"31":10,"32":10,"33":10,"34":10}, 2: {"1":1,"2":2,"3":3,"6":4,"7":5,"8":5,"9":6,"10":7,"11":7,"12":8,"13":9,"14":10,"15":10} };
 
 // 20 mixed questions: [question, options, index of the right answer]
 const FINAL = [
@@ -2048,30 +1317,31 @@ const FINAL = [
  ["Where did the brothers put Yusuf?", ["In a well", "In a cave", "On a ship"], 0],
  ["What kind of patience did Ya‘qub have?", ["Beautiful patience", "No patience", "Angry patience"], 0],
  ["In which land was Yusuf sold?", ["Egypt", "Yemen", "Makkah"], 0],
- ["What did Yusuf say when he was called to do wrong?", ["Allah is my refuge", "Maybe later", "Ask me tomorrow"], 0],
- ["Where was Yusuf’s shirt torn?", ["From the back", "From the front", "On the sleeve"], 0],
- ["What did Yusuf say was dearer to him than sin?", ["Prison", "Gold", "A palace"], 0],
  ["What did Yusuf teach the prisoners first?", ["Allah is One", "How to escape", "How to cook"], 0],
  ["What did the seven fat cows stand for?", ["Seven years of good harvests", "Seven kings", "Seven rivers"], 0],
  ["What job did Yusuf ask for?", ["In charge of the storehouses", "Captain of the army", "Chief gardener"], 0],
  ["Which brother did Yusuf ask them to bring?", ["Binyamin", "The eldest", "None"], 0],
- ["What did Ya‘qub tell his sons to use when entering the city?", ["Different gates", "One gate", "No gate"], 0],
- ["What was found in Binyamin’s bag?", ["The King’s measuring cup", "A letter", "A ring"], 0],
+ ["What did Yusuf secretly put back in his brothers’ bags?", ["The goods they paid with", "Stones", "Letters"], 0],
+ ["What is tawakkul?", ["Doing your best, then trusting Allah", "Doing nothing", "Worrying a lot"], 0],
+ ["What do we say when something impresses us?", ["Ma sha’ Allah", "I want that", "Nothing"], 0],
+ ["What was found in Binyamin’s bag?", ["A cup", "A letter", "A ring"], 0],
  ["To whom did Ya‘qub complain about his sadness?", ["Only to Allah", "To the King", "To his neighbours"], 0],
+ ["What did Ya‘qub tell his sons never to lose?", ["Hope in Allah’s mercy", "Their camels", "Their money"], 0],
  ["What did Yusuf say to his brothers when they said sorry?", ["No blame on you today", "Go away", "Pay me back"], 0],
  ["What brought back Ya‘qub’s sight?", ["Yusuf’s shirt", "Medicine", "Rain"], 0],
  ["What did Yusuf ask Allah for at the end?", ["To die as a Muslim and be with the righteous", "More gold", "A bigger palace"], 0],
  ["How did the Prophet ﷺ know the story?", ["Allah revealed it to him", "He read it in a book", "His friends told him"], 0],
- ["What is in the middle of the ring of the surah?", ["The King’s dream", "The well", "The banquet"], 0]
+ ["What does jealousy do to good deeds?", ["Eats them up, like fire eats wood", "Makes them bigger", "Nothing at all"], 0]
 ].map(([q,o,a]) => ({q, o, a, w:"The answer is: "+o[a]+"."}));
 
 export default {
-  version: 2,
-  remap: REMAP,
+  version: 3,
+  remaps: REMAPS,
   name: "Surah Yusuf",
   lines: ["Allah calls this the best of stories.","Patience is beautiful. Keep going!","Allah is the best of planners.","A little every day, like drops filling a well.","Evil never wins in the end."],
   versesSource: SOURCE,
   // verses is [from, to], or a list of ranges such as [[3,3],[18,18]] for lessons that draw on several places.
-  lessons: LESSONS.map((l) => ({ ...l, ayat: (Array.isArray(l.verses[0]) ? l.verses : [l.verses]).flatMap(([a, b]) => ayat(a, b)) })),
+  // The Play tab uses the same questions as the quiz, in a random order; it is practice and is never graded.
+  lessons: LESSONS.map((l) => ({ ...l, play: l.quiz, ayat: (Array.isArray(l.verses[0]) ? l.verses : [l.verses]).flatMap(([a, b]) => ayat(a, b)) })),
   final: FINAL,
 };
