@@ -68,16 +68,16 @@ const LESSONS = [
      "A story, like following footprints"
     ],
     [
-     "Ya‘qub",
-     "Yusuf’s father, a prophet"
+     "Ya‘qub (pbuh)",
+     "Yusuf’s (pbuh) father, a prophet"
     ],
     [
      "The eleven stars",
-     "Yusuf’s brothers"
+     "Yusuf’s (pbuh) brothers"
     ],
     [
      "The sun and the moon",
-     "Yusuf’s parents"
+     "Yusuf’s (pbuh) parents"
     ],
     [
      "Shaytan",
@@ -87,7 +87,7 @@ const LESSONS = [
   },
   "quiz": [
    {
-    "q": "What does Allah call the story of Yusuf?",
+    "q": "What does Allah call the story of Yusuf (pbuh)?",
     "o": [
      "A short story",
      "The best of stories",
@@ -109,7 +109,7 @@ const LESSONS = [
    {
     "q": "In the dream, who were the eleven stars?",
     "o": [
-     "Yusuf’s brothers",
+     "Yusuf’s (pbuh) brothers",
      "Kings of Egypt",
      "Angels"
     ],
@@ -117,14 +117,14 @@ const LESSONS = [
     "w": "The stars were his brothers; the sun and moon were his parents."
    },
    {
-    "q": "Why did Ya‘qub tell Yusuf to keep the dream secret?",
+    "q": "Why did Ya‘qub (pbuh) tell Yusuf (pbuh) to keep the dream secret?",
     "o": [
      "It was a bad dream",
      "The brothers might become jealous and plot",
      "Dreams are always silly"
     ],
     "a": 1,
-    "w": "He wanted to protect Yusuf and keep the family at peace."
+    "w": "He wanted to protect Yusuf (pbuh) and keep the family at peace."
    },
    {
     "q": "What does jealousy do to good deeds?",
@@ -180,10 +180,10 @@ const LESSONS = [
   "home": "The next time you feel jealous of a brother, sister or friend, make a du‘a for them and give them salam. The Prophet ﷺ taught us that spreading salam makes love grow.",
   "game": {
    "type": "sort",
-   "title": "Ya‘qub’s way or the brothers’ way?",
-   "help": "Who did each thing: Ya‘qub, or the jealous brothers?",
+   "title": "Ya‘qub’s (pbuh) way or the brothers’ way?",
+   "help": "Who did each thing: Ya‘qub (pbuh), or the jealous brothers?",
    "buckets": [
-    "Ya‘qub’s way",
+    "Ya‘qub’s (pbuh) way",
     "The brothers’ way"
    ],
    "items": [
@@ -192,7 +192,7 @@ const LESSONS = [
      0
     ],
     [
-     "Feeling jealous of Yusuf",
+     "Feeling jealous of Yusuf (pbuh)",
      1
     ],
     [
@@ -208,7 +208,7 @@ const LESSONS = [
      0
     ],
     [
-     "Making a plan to hurt Yusuf",
+     "Making a plan to hurt Yusuf (pbuh)",
      1
     ]
    ]
@@ -217,12 +217,12 @@ const LESSONS = [
    {
     "q": "Why were the brothers jealous?",
     "o": [
-     "Yusuf had more money",
-     "They thought their father loved Yusuf more",
-     "Yusuf was taller than them"
+     "Yusuf (pbuh) had more money",
+     "They thought their father loved Yusuf (pbuh) more",
+     "Yusuf (pbuh) was taller than them"
     ],
     "a": 1,
-    "w": "They thought their father loved Yusuf more than them."
+    "w": "They thought their father loved Yusuf (pbuh) more than them."
    },
    {
     "q": "Should parents be fair with the gifts they give their children?",
@@ -244,7 +244,7 @@ const LESSONS = [
     "w": "One wrong leads to another."
    },
    {
-    "q": "What did one brother suggest instead of killing Yusuf?",
+    "q": "What did one brother suggest instead of killing Yusuf (pbuh)?",
     "o": [
      "Sending him to school",
      "Putting him in a well",
@@ -254,14 +254,14 @@ const LESSONS = [
     "w": "He said: put him at the bottom of a well."
    },
    {
-    "q": "What did Ya‘qub say he was afraid of?",
+    "q": "What did Ya‘qub (pbuh) say he was afraid of?",
     "o": [
      "A lion",
      "A storm",
      "A wolf"
     ],
     "a": 2,
-    "w": "He feared a wolf might eat Yusuf."
+    "w": "He feared a wolf might eat Yusuf (pbuh)."
    }
   ]
  },
@@ -307,21 +307,21 @@ const LESSONS = [
   "home": "Learn the words Ya‘qub said: “wa-llahu al-musta‘an”, which means Allah is the One whose help I seek. Say them the next time something feels too hard.",
   "game": {
    "type": "order",
-   "title": "Yusuf’s journey",
+   "title": "Yusuf’s (pbuh) journey",
    "help": "Tap the events in the order they happened.",
    "items": [
-    "The brothers put Yusuf in the well",
-    "Allah fills Yusuf’s heart with calm",
+    "The brothers put Yusuf (pbuh) in the well",
+    "Allah fills Yusuf’s (pbuh) heart with calm",
     "The brothers come home crying fake tears",
-    "Ya‘qub says: beautiful patience",
+    "Ya‘qub (pbuh) says: beautiful patience",
     "A caravan stops for water",
-    "Yusuf is sold for a few silver coins",
+    "Yusuf (pbuh) is sold for a few silver coins",
     "Al-‘Aziz takes him into his home"
    ]
   },
   "quiz": [
    {
-    "q": "What did Allah put in Yusuf’s heart in the well?",
+    "q": "What did Allah put in Yusuf’s (pbuh) heart in the well?",
     "o": [
      "Anger",
      "Calm",
@@ -331,14 +331,14 @@ const LESSONS = [
     "w": "Allah gave him calm and a promise."
    },
    {
-    "q": "Who took Yusuf into his home in Egypt?",
+    "q": "Who took Yusuf (pbuh) into his home in Egypt?",
     "o": [
      "A poor farmer",
      "Al-‘Aziz, an important man in Egypt",
      "The prison guard"
     ],
     "a": 1,
-    "w": "Al-‘Aziz, an important man in Egypt, took Yusuf into his home."
+    "w": "Al-‘Aziz, an important man in Egypt, took Yusuf (pbuh) into his home."
    },
    {
     "q": "What is “beautiful patience”?",
@@ -351,7 +351,7 @@ const LESSONS = [
     "w": "Beautiful patience means not complaining to people, but telling your sadness to Allah."
    },
    {
-    "q": "How did the water-drawer find Yusuf?",
+    "q": "How did the water-drawer find Yusuf (pbuh)?",
     "o": [
      "In his bucket",
      "Behind a tree",
@@ -361,7 +361,7 @@ const LESSONS = [
     "w": "He let down his bucket and found a boy!"
    },
    {
-    "q": "What did Allah give Yusuf when he grew up?",
+    "q": "What did Allah give Yusuf (pbuh) when he grew up?",
     "o": [
      "Gold and silver",
      "Wisdom and knowledge",
@@ -445,7 +445,7 @@ const LESSONS = [
   },
   "quiz": [
    {
-    "q": "Why did the two young men trust Yusuf?",
+    "q": "Why did the two young men trust Yusuf (pbuh)?",
     "o": [
      "He was the strongest",
      "Because of his good character",
@@ -455,7 +455,7 @@ const LESSONS = [
     "w": "“We see you are one of the good-doers.”"
    },
    {
-    "q": "Where did Yusuf say his knowledge came from?",
+    "q": "Where did Yusuf (pbuh) say his knowledge came from?",
     "o": [
      "From books",
      "From his own cleverness",
@@ -465,7 +465,7 @@ const LESSONS = [
     "w": "He said: this is from what my Lord taught me."
    },
    {
-    "q": "What did Yusuf talk about first?",
+    "q": "What did Yusuf (pbuh) talk about first?",
     "o": [
      "Allah, the One",
      "The prison food",
@@ -475,7 +475,7 @@ const LESSONS = [
     "w": "Always start with Allah."
    },
    {
-    "q": "Did Yusuf complain about his hard life?",
+    "q": "Did Yusuf (pbuh) complain about his hard life?",
     "o": [
      "Yes, all the time",
      "No, he was thankful for Allah’s kindness",
@@ -485,7 +485,7 @@ const LESSONS = [
     "w": "He thought about his blessings."
    },
    {
-    "q": "What did Yusuf ask the man who was set free?",
+    "q": "What did Yusuf (pbuh) ask the man who was set free?",
     "o": [
      "To bring him food",
      "To mention him to the king",
@@ -579,7 +579,7 @@ const LESSONS = [
     ],
     [
      "The year of rain",
-     "Yusuf worked it out himself"
+     "Yusuf (pbuh) worked it out himself"
     ]
    ]
   },
@@ -595,7 +595,7 @@ const LESSONS = [
     "w": "And seven green and seven dry ears of grain."
    },
    {
-    "q": "What did Yusuf do when the man who forgot him came?",
+    "q": "What did Yusuf (pbuh) do when the man who forgot him came?",
     "o": [
      "Told him off",
      "Helped him straight away",
@@ -615,7 +615,7 @@ const LESSONS = [
     "w": "Years of drought."
    },
    {
-    "q": "Why didn’t Yusuf leave prison straight away?",
+    "q": "Why didn’t Yusuf (pbuh) leave prison straight away?",
     "o": [
      "He wanted his name cleared first",
      "He was asleep",
@@ -687,7 +687,7 @@ const LESSONS = [
     ],
     [
      "Their goods in the bags",
-     "Yusuf’s secret gift"
+     "Yusuf’s (pbuh) secret gift"
     ],
     [
      "“Ma sha’ Allah”",
@@ -699,7 +699,7 @@ const LESSONS = [
     ],
     [
      "A promise by Allah",
-     "What Ya‘qub made his sons give"
+     "What Ya‘qub (pbuh) made his sons give"
     ],
     [
      "Tawakkul",
@@ -711,25 +711,25 @@ const LESSONS = [
    {
     "q": "Why did the brothers come to Egypt?",
     "o": [
-     "To find Yusuf",
+     "To find Yusuf (pbuh)",
      "To buy food in the famine",
      "To visit the King"
     ],
     "a": 1,
-    "w": "Egypt had food thanks to Yusuf’s plan."
+    "w": "Egypt had food thanks to Yusuf’s (pbuh) plan."
    },
    {
-    "q": "Did the brothers recognise Yusuf?",
+    "q": "Did the brothers recognise Yusuf (pbuh)?",
     "o": [
      "Yes, straight away",
      "No, they had last seen him as a little boy",
      "Only Binyamin did"
     ],
     "a": 1,
-    "w": "But Yusuf knew them."
+    "w": "But Yusuf (pbuh) knew them."
    },
    {
-    "q": "Who did Yusuf ask them to bring next time?",
+    "q": "Who did Yusuf (pbuh) ask them to bring next time?",
     "o": [
      "Their father",
      "Their youngest brother, Binyamin",
@@ -756,7 +756,7 @@ const LESSONS = [
      "Worrying a lot"
     ],
     "a": 1,
-    "w": "Ya‘qub planned, then trusted Allah."
+    "w": "Ya‘qub (pbuh) planned, then trusted Allah."
    }
   ]
  },
@@ -815,9 +815,9 @@ const LESSONS = [
   "game": {
    "type": "sort",
    "title": "Who said it?",
-   "help": "Did Yusuf say it, or the brothers?",
+   "help": "Did Yusuf (pbuh) say it, or the brothers?",
    "buckets": [
-    "Yusuf",
+    "Yusuf (pbuh)",
     "The brothers"
    ],
    "items": [
@@ -849,7 +849,7 @@ const LESSONS = [
   },
   "quiz": [
    {
-    "q": "What did Yusuf tell Binyamin in secret?",
+    "q": "What did Yusuf (pbuh) tell Binyamin in secret?",
     "o": [
      "“I am your brother”",
      "“You are in trouble”",
@@ -859,7 +859,7 @@ const LESSONS = [
     "w": "He told him not to be sad."
    },
    {
-    "q": "Why didn’t Ya‘qub believe his sons this time?",
+    "q": "Why didn’t Ya‘qub (pbuh) believe his sons this time?",
     "o": [
      "They had lied to him before",
      "They spoke too quietly",
@@ -879,7 +879,7 @@ const LESSONS = [
     "w": "Crying is not being impatient."
    },
    {
-    "q": "Who did Ya‘qub complain to?",
+    "q": "Who did Ya‘qub (pbuh) complain to?",
     "o": [
      "His neighbours",
      "Only Allah",
@@ -889,11 +889,11 @@ const LESSONS = [
     "w": "“I complain only to Allah.”"
    },
    {
-    "q": "What did Ya‘qub tell his sons?",
+    "q": "What did Ya‘qub (pbuh) tell his sons?",
     "o": [
      "Stay at home",
      "Go and search, and never lose hope in Allah’s mercy",
-     "Forget about Yusuf"
+     "Forget about Yusuf (pbuh)"
     ],
     "a": 1,
     "w": "Never give up on Allah."
@@ -949,13 +949,13 @@ const LESSONS = [
    "help": "Tap the events in the order they happened.",
    "items": [
     "The brothers come a third time, poor and hungry",
-    "They ask Yusuf for charity",
-    "Yusuf asks: do you know what you did to Yusuf?",
-    "They ask: are you really Yusuf?",
-    "“I am Yusuf, and this is my brother”",
+    "They ask Yusuf (pbuh) for charity",
+    "Yusuf (pbuh) asks: do you know what you did to Yusuf?",
+    "They ask: are you really Yusuf (pbuh)?",
+    "“I am Yusuf (pbuh), and this is my brother”",
     "The brothers say: we did wrong",
-    "Yusuf: “No blame on you today”",
-    "Yusuf sends his shirt home"
+    "Yusuf (pbuh): “No blame on you today”",
+    "Yusuf (pbuh) sends his shirt home"
    ]
   },
   "quiz": [
@@ -963,14 +963,14 @@ const LESSONS = [
     "q": "What did the brothers ask when they understood?",
     "o": [
      "“Where is the King?”",
-     "“Are you really Yusuf?”",
+     "“Are you really Yusuf (pbuh)?”",
      "“Can we go home?”"
     ],
     "a": 1,
     "w": "They could hardly believe it."
    },
    {
-    "q": "Who did Yusuf say his success came from?",
+    "q": "Who did Yusuf (pbuh) say his success came from?",
     "o": [
      "Himself",
      "Allah",
@@ -980,7 +980,7 @@ const LESSONS = [
     "w": "“Allah has been kind to us.”"
    },
    {
-    "q": "What did Yusuf say when the brothers said sorry?",
+    "q": "What did Yusuf (pbuh) say when the brothers said sorry?",
     "o": [
      "“Go away!”",
      "“No blame on you today”",
@@ -994,13 +994,13 @@ const LESSONS = [
     "o": [
      "The Prophet ﷺ, to the people of Makkah",
      "The King of Egypt",
-     "Ya‘qub"
+     "Ya‘qub (pbuh)"
     ],
     "a": 0,
     "w": "“No blame on you today. Go, you are free.”"
    },
    {
-    "q": "What did Yusuf’s shirt do for his father?",
+    "q": "What did Yusuf’s (pbuh) shirt do for his father?",
     "o": [
      "Kept him warm",
      "Made him see again",
@@ -1056,25 +1056,25 @@ const LESSONS = [
    "title": "The happy ending",
    "help": "Tap the events in the order they happened.",
    "items": [
-    "Ya‘qub smells Yusuf’s scent",
+    "Ya‘qub (pbuh) smells Yusuf’s (pbuh) scent",
     "The shirt touches his face",
     "He can see again!",
     "The brothers ask him to pray for forgiveness",
     "The family travels to Egypt",
-    "They bow to Yusuf, like the stars, sun and moon",
-    "Yusuf makes his du‘a"
+    "They bow to Yusuf (pbuh), like the stars, sun and moon",
+    "Yusuf (pbuh) makes his du‘a"
    ]
   },
   "quiz": [
    {
-    "q": "What happened when the shirt touched Ya‘qub’s face?",
+    "q": "What happened when the shirt touched Ya‘qub’s (pbuh) face?",
     "o": [
      "He fell asleep",
      "He could see again",
      "Nothing"
     ],
     "a": 1,
-    "w": "Just as Yusuf said."
+    "w": "Just as Yusuf (pbuh) said."
    },
    {
     "q": "What did the brothers ask their father?",
@@ -1087,17 +1087,17 @@ const LESSONS = [
     "w": "Saying sorry is the first step."
    },
    {
-    "q": "Which dream came true when the family bowed to Yusuf?",
+    "q": "Which dream came true when the family bowed to Yusuf (pbuh)?",
     "o": [
      "The King’s dream",
-     "Yusuf’s dream of the stars, sun and moon",
+     "Yusuf’s (pbuh) dream of the stars, sun and moon",
      "The baker’s dream"
     ],
     "a": 1,
     "w": "The dream from when he was a boy."
    },
    {
-    "q": "Why didn’t Yusuf mention the well?",
+    "q": "Why didn’t Yusuf (pbuh) mention the well?",
     "o": [
      "He forgot",
      "So his brothers would not feel bad",
@@ -1107,7 +1107,7 @@ const LESSONS = [
     "w": "He chose kind words."
    },
    {
-    "q": "What did Yusuf ask for in his du‘a?",
+    "q": "What did Yusuf (pbuh) ask for in his du‘a?",
     "o": [
      "A bigger palace",
      "To die as a Muslim and be with the good people",
@@ -1211,7 +1211,7 @@ const LESSONS = [
   "home": "Choose your favourite lesson from Surah Yusuf. Draw a picture of it, and tell your family why you chose it.",
   "game": {
    "type": "sort",
-   "title": "Yusuf’s way",
+   "title": "Yusuf’s (pbuh) way",
    "help": "Is each one something to do, or something to avoid?",
    "buckets": [
     "Do it",
@@ -1254,7 +1254,7 @@ const LESSONS = [
   },
   "quiz": [
    {
-    "q": "How did the Prophet ﷺ know the story of Yusuf?",
+    "q": "How did the Prophet ﷺ know the story of Yusuf (pbuh)?",
     "o": [
      "From a book in Makkah",
      "Allah told him",
@@ -1274,7 +1274,7 @@ const LESSONS = [
     "w": "The Prophet ﷺ drew one straight line."
    },
    {
-    "q": "What did Yusuf say when he forgave his brothers?",
+    "q": "What did Yusuf (pbuh) say when he forgave his brothers?",
     "o": [
      "“Never come back”",
      "“No blame on you today”",
@@ -1294,7 +1294,7 @@ const LESSONS = [
     "w": "Tell Allah your worries."
    },
    {
-    "q": "What did Yusuf ask for at the end of his life?",
+    "q": "What did Yusuf (pbuh) ask for at the end of his life?",
     "o": [
      "A bigger palace",
      "To die as a Muslim and be with the good people",
@@ -1312,26 +1312,26 @@ const REMAPS = { 1: {"1":1,"2":1,"3":2,"4":3,"5":3,"9":4,"10":4,"11":5,"12":5,"1
 
 // 20 mixed questions: [question, options, index of the right answer]
 const FINAL = [
- ["What does Allah call the story of Yusuf?", ["The best of stories", "A short story", "A sad story"], 0],
- ["How many stars did Yusuf see in his dream?", ["Eleven", "Seven", "Twelve"], 0],
- ["Where did the brothers put Yusuf?", ["In a well", "In a cave", "On a ship"], 0],
- ["What kind of patience did Ya‘qub have?", ["Beautiful patience", "No patience", "Angry patience"], 0],
- ["In which land was Yusuf sold?", ["Egypt", "Yemen", "Makkah"], 0],
- ["What did Yusuf teach the prisoners first?", ["Allah is One", "How to escape", "How to cook"], 0],
- ["What did the seven fat cows stand for?", ["Seven years of good harvests", "Seven kings", "Seven rivers"], 0],
- ["What job did Yusuf ask for?", ["In charge of the storehouses", "Captain of the army", "Chief gardener"], 0],
- ["Which brother did Yusuf ask them to bring?", ["Binyamin", "The eldest", "None"], 0],
- ["What did Yusuf secretly put back in his brothers’ bags?", ["The goods they paid with", "Stones", "Letters"], 0],
- ["What is tawakkul?", ["Doing your best, then trusting Allah", "Doing nothing", "Worrying a lot"], 0],
- ["What do we say when something impresses us?", ["Ma sha’ Allah", "I want that", "Nothing"], 0],
- ["What was found in Binyamin’s bag?", ["A cup", "A letter", "A ring"], 0],
- ["To whom did Ya‘qub complain about his sadness?", ["Only to Allah", "To the King", "To his neighbours"], 0],
- ["What did Ya‘qub tell his sons never to lose?", ["Hope in Allah’s mercy", "Their camels", "Their money"], 0],
- ["What did Yusuf say to his brothers when they said sorry?", ["No blame on you today", "Go away", "Pay me back"], 0],
- ["What brought back Ya‘qub’s sight?", ["Yusuf’s shirt", "Medicine", "Rain"], 0],
- ["What did Yusuf ask Allah for at the end?", ["To die as a Muslim and be with the righteous", "More gold", "A bigger palace"], 0],
- ["How did the Prophet ﷺ know the story?", ["Allah revealed it to him", "He read it in a book", "His friends told him"], 0],
- ["What does jealousy do to good deeds?", ["Eats them up, like fire eats wood", "Makes them bigger", "Nothing at all"], 0]
+ ["What does Allah call the story of Yusuf (pbuh)?",["The best of stories", "A short story", "A sad story"], 0],
+ ["How many stars did Yusuf (pbuh) see in his dream?",["Eleven", "Seven", "Twelve"], 0],
+ ["Where did the brothers put Yusuf (pbuh)?",["In a well", "In a cave", "On a ship"], 0],
+ ["What kind of patience did Ya‘qub (pbuh) have?",["Beautiful patience", "No patience", "Angry patience"], 0],
+ ["In which land was Yusuf (pbuh) sold?",["Egypt", "Yemen", "Makkah"], 0],
+ ["What did Yusuf (pbuh) teach the prisoners first?",["Allah is One", "How to escape", "How to cook"], 0],
+ ["What did the seven fat cows stand for?",["Seven years of good harvests", "Seven kings", "Seven rivers"], 0],
+ ["What job did Yusuf (pbuh) ask for?",["In charge of the storehouses", "Captain of the army", "Chief gardener"], 0],
+ ["Which brother did Yusuf (pbuh) ask them to bring?",["Binyamin", "The eldest", "None"], 0],
+ ["What did Yusuf (pbuh) secretly put back in his brothers’ bags?",["The goods they paid with", "Stones", "Letters"], 0],
+ ["What is tawakkul?",["Doing your best, then trusting Allah", "Doing nothing", "Worrying a lot"], 0],
+ ["What do we say when something impresses us?",["Ma sha’ Allah", "I want that", "Nothing"], 0],
+ ["What was found in Binyamin’s bag?",["A cup", "A letter", "A ring"], 0],
+ ["To whom did Ya‘qub (pbuh) complain about his sadness?",["Only to Allah", "To the King", "To his neighbours"], 0],
+ ["What did Ya‘qub (pbuh) tell his sons never to lose?",["Hope in Allah’s mercy", "Their camels", "Their money"], 0],
+ ["What did Yusuf (pbuh) say to his brothers when they said sorry?",["No blame on you today", "Go away", "Pay me back"], 0],
+ ["What brought back Ya‘qub’s (pbuh) sight?",["Yusuf’s (pbuh) shirt", "Medicine", "Rain"], 0],
+ ["What did Yusuf (pbuh) ask Allah for at the end?",["To die as a Muslim and be with the righteous", "More gold", "A bigger palace"], 0],
+ ["How did the Prophet ﷺ know the story?",["Allah revealed it to him", "He read it in a book", "His friends told him"], 0],
+ ["What does jealousy do to good deeds?",["Eats them up, like fire eats wood", "Makes them bigger", "Nothing at all"], 0]
 ].map(([q,o,a]) => ({q, o, a, w:"The answer is: "+o[a]+"."}));
 
 export default {
