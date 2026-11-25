@@ -293,22 +293,38 @@ th{font-family:var(--font-display);color:var(--primary-text)}
 /* my groups */
 .mygroups{display:grid;gap:14px}
 .ggrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px;align-items:start}
-.gcard{display:grid;gap:12px;border-radius:24px}
-.gcard h3{font-size:1.4rem;font-weight:800;margin-top:6px}
+.gcard{display:grid;gap:10px;border-radius:24px;padding:16px 18px}
+.ghead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.gcard h3{font-size:1.15rem;font-weight:800;margin-top:4px}
 .gcard .ptag{background:var(--primary-soft)}
+.gcount{font-size:.85rem;font-weight:700;white-space:nowrap}
+.gsay{margin:0;font-weight:800;color:var(--primary-text)}
+.caravan{position:relative;height:96px;border-radius:16px;background:linear-gradient(#F8E9C2,#EFD49A);overflow:hidden}
+.ctrack{position:absolute;left:12px;right:40px;top:62%;border-top:3px dashed #C79B62}
+.coasis{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:54px}
+.coasis svg{display:block;width:100%}
+.ccamel{position:absolute;width:34px;bottom:34px;margin-left:8px;transition:left .6s}
+.ccamel.l1{bottom:8px}
+.ccamel .camel{width:100%;display:block}
+.ccamel.me{width:44px;z-index:2;filter:drop-shadow(0 0 3px #fff)}
+.ctag{position:absolute;left:50%;top:-12px;transform:translateX(-50%);background:var(--ink);color:var(--surface);border-radius:999px;padding:0 7px;font-size:.7rem;line-height:1.5}
+.ggoal{display:grid;gap:6px}
+.ggtxt{font-size:.92rem}
+.gall summary{cursor:pointer;font-weight:800;color:var(--primary-text);width:max-content}
+.gall[open] summary{margin-bottom:8px}
 .gmembers{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .gmembers li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:8px 12px;border-radius:14px;border:2px solid transparent}
 .gmembers li.me{background:var(--sun-soft);border-color:var(--sun)}
 .gname{font-weight:800;overflow-wrap:anywhere}
 .youtag{display:inline-block;margin-left:8px;background:var(--ink);color:var(--surface);border-radius:999px;padding:1px 9px;font-size:.78rem;vertical-align:middle}
 .gnum{font-weight:700;font-size:.9rem;white-space:nowrap}
-.gbar{grid-column:1 / -1;grid-row:2;height:12px;border-radius:99px;background:var(--surface2);overflow:hidden}
+.gbar{height:12px;border-radius:99px;background:var(--surface2);overflow:hidden}
+.gmembers .gbar{grid-column:1 / -1;grid-row:2}
 .gbar i{display:block;height:100%;min-width:0;background:var(--leaf);border-radius:99px}
-.gempty{display:flex;gap:14px;align-items:center;border-radius:24px;border-style:dashed}
-.gempty .gico{width:56px;height:56px;border-radius:18px;background:var(--surface2);color:var(--muted);display:grid;place-items:center;flex:none}
-.gempty .gico svg{width:34px;height:34px}
-.gempty b{font-family:var(--font-display);font-size:1.25rem}
-.gempty p{margin:2px 0 0}
+.gempty{display:flex;gap:10px;align-items:center;margin:0;color:var(--muted);font-size:.95rem}
+.gempty .gico{width:28px;height:28px;flex:none;display:grid;place-items:center}
+.gempty .gico svg{width:22px;height:22px}
+.gempty b{color:var(--ink)}
 /* Qur'an verses */
 .ayat{list-style:none!important;padding:0!important;margin:0;display:grid;gap:12px}
 .ayat li{background:var(--surface2);border-radius:16px;padding:12px 16px}
@@ -676,16 +692,28 @@ function hubView(){
 function loadGroups(){S.groups=null;S.groupsErr=false;
   return fetch("/api/groups",{credentials:"same-origin"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){S.groups=j.groups||[]})
    .catch(function(){S.groups=[];S.groupsErr=true}).then(function(){var el=document.getElementById("mygroups");if(el&&S.user&&!S.track)el.outerHTML=groupsView()})}
-function groupsView(){
-  var h='<section id="mygroups" class="mygroups" aria-labelledby="mgh"><h2 id="mgh" class="pathtitle">My groups</h2>';
-  if(S.groups==null)h+='<p class="card muted" role="status">Loading your groups…</p>';
-  else if(S.groupsErr)h+='<p class="card muted" role="status">We couldn’t load your groups just now. Try again in a little while.</p>';
-  else if(!S.groups.length)h+='<div class="card gempty"><div class="gico">'+pathIcon("lock")+'</div><div><b>You’re not in a group yet</b><p>When your teacher adds you to a group, you’ll see how you and your classmates are doing right here.</p></div></div>';
-  else h+='<div class="ggrid">'+S.groups.map(function(g){
-    return '<div class="card gcard"><div><span class="ptag">'+esc(g.courseName)+'</span><h3>'+esc(g.name)+'</h3></div><ol class="gmembers">'+g.members.map(function(m){
+/* A group as a caravan: each classmate is a camel on the way to the oasis. Only "you" and the person just ahead are named. */
+function caravanCard(g){var ms=g.members.slice().sort(function(x,y){return x.pct-y.pct}),me=null,ahead=null,lane=[],last=-99,done=0,total=0;
+  ms.forEach(function(m,i){if(m.me)me=m;done+=m.done;total+=m.total;var L=m.pct-last<9?(lane[i-1]?0:1):0;lane.push(L);last=m.pct});
+  if(me)ms.forEach(function(m){if(!m.me&&m.pct>me.pct&&(!ahead||m.pct<ahead.pct))ahead=m});
+  var say=!me?'':me.pct>=100?'You reached the oasis! Cheer your caravan on.':!ahead?'You’re leading the caravan! 🐪':(ahead.done-me.done>0?(ahead.done-me.done)+' lesson'+(ahead.done-me.done===1?'':'s')+' to catch up with '+esc(ahead.name)+'. You can do it!':'You’re right behind '+esc(ahead.name)+'. Keep going!');
+  var gp=total?Math.round(done/total*100):0;
+  return '<div class="card gcard"><div class="ghead"><div><span class="ptag">'+esc(g.courseName)+'</span><h3>'+esc(g.name)+'</h3></div><span class="muted gcount">'+g.members.length+' in the caravan</span></div>'+
+   (say?'<p class="gsay">'+say+'</p>':'')+
+   '<div class="caravan" role="img" aria-label="'+esc(g.name)+': '+(me?'you are '+me.pct+' percent of the way':'')+'"><span class="ctrack"></span><span class="coasis" aria-hidden="true">'+oasisMini()+'</span>'+
+   ms.map(function(m,i){var x=Math.min(m.pct,100)*.86;return '<span class="ccamel l'+lane[i]+(m.me?' me':'')+'" style="left:'+x+'%" title="'+esc(m.name)+(m.me?' (you)':'')+': '+m.pct+'%">'+camel(m.me?"cheer":"happy")+(m.me?'<b class="ctag">You</b>':'')+'</span>'}).join("")+'</div>'+
+   '<div class="ggoal"><div class="ggtxt"><b>Together:</b> '+done+' of '+total+' lessons. Help your group reach the oasis!</div><span class="gbar" role="progressbar" aria-label="Group progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+gp+'"><i style="width:'+gp+'%"></i></span></div>'+
+   '<details class="gall"><summary>See everyone</summary><ol class="gmembers">'+g.members.map(function(m){
       return '<li class="'+(m.me?'me':'')+'"'+(m.me?' aria-current="true"':'')+'><span class="gname">'+esc(m.name)+(m.me?'<span class="youtag">You</span>':'')+'</span>'+
        '<span class="gbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+m.pct+'" aria-label="'+esc(m.name)+(m.me?' (you)':'')+': '+m.pct+' percent of the course"><i style="width:'+m.pct+'%"></i></span>'+
-       '<span class="gnum">'+m.pct+'% · '+m.done+' of '+m.total+' lessons</span></li>'}).join("")+'</ol></div>'}).join("")+'</div>';
+       '<span class="gnum">'+m.pct+'% · '+m.done+' of '+m.total+' lessons</span></li>'}).join("")+'</ol></details></div>'}
+function oasisMini(){return '<svg viewBox="0 0 60 44"><path d="M14 30q-2-12 3-22" stroke="#8A5A3B" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M17 8q-9-4-14 3q7-2 14-3zM17 8q9-4 14 3q-7-2-14-3zM17 8q-2-8-10-8q6 3 10 8z" fill="#3E9B4F"/><ellipse cx="34" cy="34" rx="24" ry="8" fill="#7CC36A"/><ellipse cx="34" cy="34" rx="17" ry="5" fill="#3FA7DD"/></svg>'}
+function groupsView(){
+  var h='<section id="mygroups" class="mygroups" aria-labelledby="mgh"><h2 id="mgh" class="pathtitle">My caravan</h2>';
+  if(S.groups==null)h+='<p class="card muted" role="status">Loading your groups…</p>';
+  else if(S.groupsErr)h+='<p class="card muted" role="status">We couldn’t load your groups just now. Try again in a little while.</p>';
+  else if(!S.groups.length)h+='<p class="gempty"><span class="gico">'+pathIcon("lock")+'</span><span><b>Not in a group yet.</b> When your teacher adds you, your class caravan will appear here.</span></p>';
+  else h+='<div class="ggrid">'+S.groups.map(caravanCard).join("")+'</div>';
   return h+'</section>'}
 function pcardSoon(c){return '<li class="pcard soon" aria-disabled="true"><div class="pico">'+pathIcon("lock")+'</div><div class="pbody"><span class="ptag">Coming soon</span><h2>'+esc(c.name)+'</h2><p>'+esc(c.desc)+'</p></div><span class="pbtn" aria-hidden="true">Locked</span></li>'}
 function pathsView(){return S.subject&&subjectCfg(S.subject)?agesView(subjectCfg(S.subject)):subjectsView()}
