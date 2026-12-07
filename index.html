@@ -63,7 +63,7 @@ h1,h2,h3{font-family:"Fraunces",Georgia,serif;line-height:1.15;letter-spacing:-.
 /* HERO */
 .hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(900px 500px at 10% 20%,rgba(255,180,50,.28),transparent 60%),radial-gradient(700px 500px at 90% 10%,rgba(80,180,200,.35),transparent 60%),radial-gradient(700px 500px at 75% 95%,rgba(120,200,140,.25),transparent 60%),linear-gradient(140deg,#0B2633 0%,#16485A 55%,#0E3324 100%)}
 .hero::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.14) 1px,transparent 1px);background-size:26px 26px;mask-image:linear-gradient(180deg,#000,transparent 85%);-webkit-mask-image:linear-gradient(180deg,#000,transparent 85%);pointer-events:none}
-.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding-top:84px;padding-bottom:110px}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:stretch;padding-top:84px;padding-bottom:110px}
 .pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);padding:7px 14px;border-radius:999px;font-size:13px;font-weight:600;color:var(--mint2)}
 .pill i{width:8px;height:8px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 4px rgba(255,180,50,.25)}
 .hero h1{font-size:clamp(38px,5.6vw,64px);margin:20px 0 18px;font-weight:700}
@@ -73,30 +73,13 @@ h1,h2,h3{font-family:"Fraunces",Georgia,serif;line-height:1.15;letter-spacing:-.
 .pillars{display:flex;flex-wrap:wrap;gap:8px;margin-top:34px}
 .pillars span{font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:rgba(255,255,255,.88)}
 
-/* floating photos */
-.float-stage{position:relative;height:460px}
-.polaroid{position:absolute;background:#fff;padding:10px 10px 38px;border-radius:14px;box-shadow:0 30px 60px -20px rgba(0,0,0,.55);color:var(--ink);width:min(62%,300px);animation:drift 7s ease-in-out infinite}
-.polaroid .ph{position:relative;aspect-ratio:4/3;border-radius:8px;overflow:hidden;background:var(--sand)}
-.polaroid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease}
-.polaroid img.on{opacity:1}
-.polaroid figcaption{position:absolute;left:12px;right:12px;bottom:9px;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#3B4A52}
-.p1{top:0;left:4%;transform:rotate(-6deg);--r:-6deg}
-.p2{top:22%;right:0;transform:rotate(5deg);--r:5deg;animation-delay:-2.3s}
-.p3{bottom:0;left:18%;transform:rotate(-2deg);--r:-2deg;animation-delay:-4.6s;z-index:2}
 @keyframes drift{0%,100%{transform:translateY(0) rotate(var(--r))}50%{transform:translateY(-14px) rotate(calc(var(--r) + 1.5deg))}}
-.jamal-card{position:absolute;inset:40px 6% auto auto;width:min(80%,360px);background:#fff;color:var(--ink);border-radius:28px;padding:26px 26px 22px;box-shadow:0 30px 60px -20px rgba(0,0,0,.55);animation:drift 7s ease-in-out infinite;--r:3deg}
-.jamal-card svg{width:150px;margin:-70px auto 4px;display:block;filter:drop-shadow(0 8px 10px rgba(0,0,0,.18))}
-.jamal-card b{display:block;font-family:"Fraunces",serif;font-size:22px;margin-bottom:4px}
-.jamal-card p{font-size:14px;color:var(--muted)}
-.badge-float{position:absolute;bottom:26px;right:2%;z-index:3;display:flex;align-items:center;gap:10px;background:#fff;color:var(--ink);padding:10px 16px 10px 10px;border-radius:999px;box-shadow:0 16px 30px -14px rgba(0,0,0,.5);font-size:13.5px;font-weight:700;animation:drift 6s ease-in-out infinite;--r:0deg;animation-delay:-1s;text-decoration:none}
-.badge-float svg{width:44px;height:40px;flex:none}
 .hero-wave{position:absolute;left:0;right:0;bottom:-1px;z-index:1;color:var(--cream)}
 .hero-wave svg{display:block;width:100%;height:70px}
 @media (max-width:900px){
   .hero .wrap{grid-template-columns:1fr;padding-top:56px;padding-bottom:90px;gap:30px}
-  .float-stage{height:360px;max-width:520px;width:100%;margin:0 auto}
+  .hero-learn{max-width:560px;width:100%;margin:0 auto}
 }
-@media (max-width:520px){.float-stage{height:300px}.polaroid{padding:7px 7px 30px}.polaroid figcaption{font-size:11.5px;bottom:7px}.badge-float{font-size:12px}}
 
 /* MISSION */
 .mission .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
@@ -138,6 +121,27 @@ h1,h2,h3{font-family:"Fraunces",Georgia,serif;line-height:1.15;letter-spacing:-.
 .learn-art .camel{width:min(100%,300px);animation:drift 6s ease-in-out infinite;--r:0deg}
 .learn-art .bubble{position:absolute;top:0;right:4%;background:#fff;border-radius:18px 18px 18px 4px;padding:10px 14px;font-weight:700;font-size:14px;color:#3A2600;box-shadow:0 10px 20px -10px rgba(0,0,0,.3)}
 @media (max-width:860px){.learn-box{grid-template-columns:1fr;padding:36px 26px}.learn-art{order:-1}.learn-art .camel{width:200px}.feats{grid-template-columns:1fr}}
+
+.hero-main{position:relative;overflow:hidden;background:linear-gradient(135deg,#F2FAF6,#D7EFE5);color:var(--ink);border-radius:30px;padding:34px 36px 36px;box-shadow:0 30px 60px -24px rgba(0,0,0,.55)}
+.hero-main::before{content:"";position:absolute;right:-80px;bottom:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.7),transparent 70%);pointer-events:none}
+.hero-main>*{position:relative}
+.hero-main .pill{background:#fff;border-color:rgba(14,47,59,.12);color:var(--teal)}
+.hero .hero-main h1{font-size:clamp(32px,3.6vw,46px);margin:16px 0 14px;color:#0E2F3B}
+.hero .hero-main h1 em{background:linear-gradient(90deg,#C97A00,#E59A12);-webkit-background-clip:text;background-clip:text}
+.hero .hero-main p.lead{font-size:16px;color:#3F4C54;margin-bottom:22px}
+.hero-main .btn-ghost{background:var(--teal);color:#fff;border-color:var(--teal)}
+.hero-main .btn-ghost:hover{background:#244b59}
+.hero-main .pillars{margin-top:24px}
+.hero-main .pillars span{background:#fff;border-color:rgba(14,47,59,.12);color:#24404B}
+@media (max-width:520px){.hero-main{padding:26px 20px 28px}}
+.hero-learn{grid-template-columns:1fr;align-content:center;gap:6px;padding:30px 32px 34px;border-radius:30px;color:#3A2600;box-shadow:0 30px 60px -24px rgba(0,0,0,.55)}
+.hero-learn .learn-art{order:-1;justify-items:start}
+.hero-learn .learn-art .camel{width:150px}
+.hero-learn .learn-art .bubble{top:6px;left:150px;right:auto}
+.hero-learn h2{font-size:clamp(26px,3vw,34px);margin:6px 0 10px}
+.hero-learn p{font-size:15.5px;margin-bottom:16px}
+.hero-learn .feats{margin-bottom:22px}
+@media (max-width:520px){.hero-learn{padding:24px 20px 26px}.hero-learn .feats{grid-template-columns:1fr}.hero-learn .learn-art .camel{width:120px}.hero-learn .learn-art .bubble{left:118px}}
 
 /* WORK / GALLERY */
 .work{background:var(--navy);color:#fff;overflow:hidden}
@@ -235,24 +239,31 @@ footer nav a:hover{color:#fff}
 <!-- HERO -->
 <section class="hero">
   <div class="wrap">
-    <div>
+    <div class="hero-main">
       <span class="pill"><i></i>Working on 501(c)(3) status</span>
       <h1>Empowering every mind, <em>uplifting every life</em></h1>
       <p class="lead">To empower individuals and strengthen families through accessible education, medical support, veteran services, and essential community resources, fostering holistic growth locally and globally.</p>
       <div class="hero-btns">
-        <a class="btn btn-amber" href="/learn/">Start learning with Jamal →</a>
         <a class="btn btn-ghost" href="#about">Our mission</a>
       </div>
       <div class="pillars" aria-label="Our five pillars">
         <span>🎓 Education</span><span>🏥 Medical &amp; Health</span><span>🎖️ Veterans</span><span>🌱 Relief</span><span>🏘️ Community</span>
       </div>
     </div>
-    <div class="float-stage" id="stage" aria-live="polite">
-      <div class="jamal-card" id="jamalCard">
-        <svg class="camel" viewBox="0 0 200 184" role="img" aria-label="Jamal the camel"><ellipse cx="96" cy="174" rx="72" ry="7" fill="#3B2A12" opacity=".1"/><path class="spark" d="M24 34l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#FFD84D"/><path class="spark s2" d="M186 20l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="#FFD84D"/><path class="spark s3" d="M52 14l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#E8505B"/><g class="all"><g class="bob"><rect x="60" y="122" width="19" height="46" rx="9.5" fill="#F2A60C"/><rect x="118" y="122" width="19" height="46" rx="9.5" fill="#F2A60C"/><path class="tail" d="M36 100q-14 8-10 26" stroke="#F2A60C" stroke-width="7" fill="none" stroke-linecap="round"/><ellipse class="tail" cx="26" cy="130" rx="6.5" ry="8.5" fill="#C77F0A"/><ellipse cx="74" cy="68" rx="29" ry="30" fill="#FFC933"/><ellipse cx="64" cy="52" rx="10" ry="6" fill="#FFE9A8" opacity=".85"/><ellipse cx="88" cy="110" rx="58" ry="36" fill="#FFC933"/><ellipse cx="88" cy="132" rx="34" ry="12" fill="#FFE9A8"/><rect x="42" y="124" width="21" height="46" rx="10.5" fill="#FFC933"/><rect x="100" y="124" width="21" height="46" rx="10.5" fill="#FFC933"/><path d="M42 160h21v0a10.5 10.5 0 0 1-21 0z" fill="#C77F0A"/><path d="M100 160h21v0a10.5 10.5 0 0 1-21 0z" fill="#C77F0A"/><g class="head"><ellipse cx="116" cy="34" rx="9" ry="15" transform="rotate(-24 116 34)" fill="#F2A60C"/><ellipse cx="117" cy="36" rx="4.5" ry="9" transform="rotate(-24 117 36)" fill="#F7A3A8"/><ellipse cx="150" cy="30" rx="7.5" ry="13" transform="rotate(14 150 30)" fill="#F2A60C"/><circle cx="136" cy="76" r="40" fill="#FFC933"/><path d="M124 39q2-12 10-6q3-10 11-2q7-6 9 5" stroke="#C77F0A" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M104 104c14 12 38 14 58 4l-2 13c-18 9-42 7-58-5z" fill="var(--scarf,#0B7F86)"/><path d="M112 114l-9 24 12-4 6-17z" fill="var(--scarf,#0B7F86)"/><ellipse cx="162" cy="98" rx="27" ry="20" fill="#FFE9A8"/><ellipse cx="170" cy="88" rx="2.6" ry="2" fill="#3B2A12"/><ellipse cx="180" cy="91" rx="2.4" ry="1.9" fill="#3B2A12"/><path d="M146 102q16 22 32 0z" fill="#7A2A2A"/><path d="M154 111q8 7 16 0q-8-5-16 0z" fill="#F0738A"/><path d="M117 68q15 -22.1 30 0" stroke="#3B2A12" stroke-width="4.5" stroke-linecap="round" fill="none"/><path d="M155.5 68q10.5 -16.900000000000002 21 0" stroke="#3B2A12" stroke-width="4.5" stroke-linecap="round" fill="none"/><ellipse cx="128" cy="94" rx="8" ry="4.5" fill="var(--coral,#E8505B)" opacity=".4"/></g></g></g></svg>
-        <b>Meet Jamal</b>
-        <p>Our camel guide walks children and adults through Islamic learning with stories, games, quizzes and badges.</p>
+    <div class="learn-box hero-learn" id="learn">
+      <div style="position:relative;z-index:1">
+        <span class="eyebrow" style="color:#9A5B00">GAIDEUS Learn · free</span>
+        <h2>Learn with Jamal the camel</h2>
+        <p>Short, story-based lessons for every age, with a separate path for ages 15 and under and for 16 and over.</p>
+        <ul class="feats">
+          <li>Surah Yusuf, verse by verse</li>
+          <li>‘Aqeedah: what Muslims believe</li>
+          <li>Games, quizzes &amp; badges</li>
+          <li>Class groups with teachers</li>
+        </ul>
+        <a class="btn btn-teal" href="/learn/">Start learning →</a>
       </div>
+      <div class="learn-art"><span class="bubble">Assalamu alaykum! 👋</span><svg class="camel" viewBox="0 0 200 184" role="img" aria-label="Jamal the camel"><ellipse cx="96" cy="174" rx="72" ry="7" fill="#3B2A12" opacity=".1"/><path class="spark" d="M24 34l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#FFD84D"/><path class="spark s2" d="M186 20l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="#FFD84D"/><path class="spark s3" d="M52 14l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#E8505B"/><g class="all"><g class="bob"><rect x="60" y="122" width="19" height="46" rx="9.5" fill="#F2A60C"/><rect x="118" y="122" width="19" height="46" rx="9.5" fill="#F2A60C"/><path class="tail" d="M36 100q-14 8-10 26" stroke="#F2A60C" stroke-width="7" fill="none" stroke-linecap="round"/><ellipse class="tail" cx="26" cy="130" rx="6.5" ry="8.5" fill="#C77F0A"/><ellipse cx="74" cy="68" rx="29" ry="30" fill="#FFC933"/><ellipse cx="64" cy="52" rx="10" ry="6" fill="#FFE9A8" opacity=".85"/><ellipse cx="88" cy="110" rx="58" ry="36" fill="#FFC933"/><ellipse cx="88" cy="132" rx="34" ry="12" fill="#FFE9A8"/><rect x="42" y="124" width="21" height="46" rx="10.5" fill="#FFC933"/><rect x="100" y="124" width="21" height="46" rx="10.5" fill="#FFC933"/><path d="M42 160h21v0a10.5 10.5 0 0 1-21 0z" fill="#C77F0A"/><path d="M100 160h21v0a10.5 10.5 0 0 1-21 0z" fill="#C77F0A"/><g class="head"><ellipse cx="116" cy="34" rx="9" ry="15" transform="rotate(-24 116 34)" fill="#F2A60C"/><ellipse cx="117" cy="36" rx="4.5" ry="9" transform="rotate(-24 117 36)" fill="#F7A3A8"/><ellipse cx="150" cy="30" rx="7.5" ry="13" transform="rotate(14 150 30)" fill="#F2A60C"/><circle cx="136" cy="76" r="40" fill="#FFC933"/><path d="M124 39q2-12 10-6q3-10 11-2q7-6 9 5" stroke="#C77F0A" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M104 104c14 12 38 14 58 4l-2 13c-18 9-42 7-58-5z" fill="var(--scarf,#0B7F86)"/><path d="M112 114l-9 24 12-4 6-17z" fill="var(--scarf,#0B7F86)"/><ellipse cx="162" cy="98" rx="27" ry="20" fill="#FFE9A8"/><ellipse cx="170" cy="88" rx="2.6" ry="2" fill="#3B2A12"/><ellipse cx="180" cy="91" rx="2.4" ry="1.9" fill="#3B2A12"/><path d="M146 102q16 22 32 0z" fill="#7A2A2A"/><path d="M154 111q8 7 16 0q-8-5-16 0z" fill="#F0738A"/><path d="M117 68q15 -22.1 30 0" stroke="#3B2A12" stroke-width="4.5" stroke-linecap="round" fill="none"/><path d="M155.5 68q10.5 -16.900000000000002 21 0" stroke="#3B2A12" stroke-width="4.5" stroke-linecap="round" fill="none"/><ellipse cx="128" cy="94" rx="8" ry="4.5" fill="var(--coral,#E8505B)" opacity=".4"/></g></g></g></svg></div>
     </div>
   </div>
   <div class="hero-wave" aria-hidden="true"><svg viewBox="0 0 1440 70" preserveAspectRatio="none"><path d="M0 40C240 80 480 0 720 22s480 52 720 10V70H0Z" fill="currentColor"/></svg></div>
@@ -294,26 +305,6 @@ footer nav a:hover{color:#fff}
   </div>
 </section>
 
-<!-- LEARN -->
-<section class="sec learn" id="learn">
-  <div class="wrap">
-    <div class="learn-box reveal">
-      <div style="position:relative;z-index:1">
-        <span class="eyebrow" style="color:#9A5B00">GAIDEUS Learn · free</span>
-        <h2>Learn with Jamal the camel</h2>
-        <p>Short, story-based lessons for every age, with a separate path for ages 15 and under and for 16 and over.</p>
-        <ul class="feats">
-          <li>Surah Yusuf, verse by verse</li>
-          <li>‘Aqeedah: what Muslims believe</li>
-          <li>Games, quizzes &amp; badges</li>
-          <li>Class groups with teachers</li>
-        </ul>
-        <a class="btn btn-teal" href="/learn/">Start learning →</a>
-      </div>
-      <div class="learn-art"><span class="bubble">Assalamu alaykum! 👋</span><svg class="camel" viewBox="0 0 200 184" role="img" aria-label="Jamal the camel"><ellipse cx="96" cy="174" rx="72" ry="7" fill="#3B2A12" opacity=".1"/><path class="spark" d="M24 34l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#FFD84D"/><path class="spark s2" d="M186 20l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="#FFD84D"/><path class="spark s3" d="M52 14l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#E8505B"/><g class="all"><g class="bob"><rect x="60" y="122" width="19" height="46" rx="9.5" fill="#F2A60C"/><rect x="118" y="122" width="19" height="46" rx="9.5" fill="#F2A60C"/><path class="tail" d="M36 100q-14 8-10 26" stroke="#F2A60C" stroke-width="7" fill="none" stroke-linecap="round"/><ellipse class="tail" cx="26" cy="130" rx="6.5" ry="8.5" fill="#C77F0A"/><ellipse cx="74" cy="68" rx="29" ry="30" fill="#FFC933"/><ellipse cx="64" cy="52" rx="10" ry="6" fill="#FFE9A8" opacity=".85"/><ellipse cx="88" cy="110" rx="58" ry="36" fill="#FFC933"/><ellipse cx="88" cy="132" rx="34" ry="12" fill="#FFE9A8"/><rect x="42" y="124" width="21" height="46" rx="10.5" fill="#FFC933"/><rect x="100" y="124" width="21" height="46" rx="10.5" fill="#FFC933"/><path d="M42 160h21v0a10.5 10.5 0 0 1-21 0z" fill="#C77F0A"/><path d="M100 160h21v0a10.5 10.5 0 0 1-21 0z" fill="#C77F0A"/><g class="head"><ellipse cx="116" cy="34" rx="9" ry="15" transform="rotate(-24 116 34)" fill="#F2A60C"/><ellipse cx="117" cy="36" rx="4.5" ry="9" transform="rotate(-24 117 36)" fill="#F7A3A8"/><ellipse cx="150" cy="30" rx="7.5" ry="13" transform="rotate(14 150 30)" fill="#F2A60C"/><circle cx="136" cy="76" r="40" fill="#FFC933"/><path d="M124 39q2-12 10-6q3-10 11-2q7-6 9 5" stroke="#C77F0A" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M104 104c14 12 38 14 58 4l-2 13c-18 9-42 7-58-5z" fill="var(--scarf,#0B7F86)"/><path d="M112 114l-9 24 12-4 6-17z" fill="var(--scarf,#0B7F86)"/><ellipse cx="162" cy="98" rx="27" ry="20" fill="#FFE9A8"/><ellipse cx="170" cy="88" rx="2.6" ry="2" fill="#3B2A12"/><ellipse cx="180" cy="91" rx="2.4" ry="1.9" fill="#3B2A12"/><path d="M146 102q16 22 32 0z" fill="#7A2A2A"/><path d="M154 111q8 7 16 0q-8-5-16 0z" fill="#F0738A"/><path d="M117 68q15 -22.1 30 0" stroke="#3B2A12" stroke-width="4.5" stroke-linecap="round" fill="none"/><path d="M155.5 68q10.5 -16.900000000000002 21 0" stroke="#3B2A12" stroke-width="4.5" stroke-linecap="round" fill="none"/><ellipse cx="128" cy="94" rx="8" ry="4.5" fill="var(--coral,#E8505B)" opacity=".4"/></g></g></g></svg></div>
-    </div>
-  </div>
-</section>
 
 <!-- OUR WORK (photos from the GitHub gallery folder) -->
 <section class="sec work" id="work" hidden>
@@ -395,21 +386,6 @@ footer nav a:hover{color:#fff}
       lb.querySelector('img').src = p.src; lb.querySelector('img').alt = label(p); lb.querySelector('p').textContent = [p.caption, p.date].filter(Boolean).join(' · ');
       if (lb.showModal) lb.showModal(); });
     lb.addEventListener('click', function (e) { if (e.target === lb) lb.close(); });
-    /* floating polaroids in the hero, cycling through the photos */
-    var stage = document.getElementById('stage'), n = Math.min(3, ph.length);
-    var html = '';
-    for (var k = 0; k < n; k++) html += '<figure class="polaroid p' + (k + 1) + '"><div class="ph"><img class="on" src="' + esc(ph[k].src) + '" alt="' + esc(label(ph[k])) + '"></div><figcaption>' + esc(label(ph[k])) + '</figcaption></figure>';
-    document.getElementById('jamalCard').remove();
-    stage.insertAdjacentHTML('afterbegin', html + '<a class="badge-float" href="/learn/">' + document.querySelector('.learn-art .camel').outerHTML + 'Learn with Jamal →</a>');
-    if (ph.length > n && !reduce) {
-      var next = n, frames = stage.querySelectorAll('.polaroid'), f = 0;
-      setInterval(function () {
-        var fig = frames[f], p = ph[next], old = fig.querySelector('img.on'), img = new Image();
-        img.onload = function () { img.className = ''; fig.querySelector('.ph').appendChild(img); requestAnimationFrame(function () { requestAnimationFrame(function () { img.className = 'on'; if (old) old.className = ''; fig.querySelector('figcaption').textContent = label(p); setTimeout(function () { if (old) old.remove(); }, 1300); }); }); };
-        img.alt = label(p); img.src = p.src;
-        next = (next + 1) % ph.length; f = (f + 1) % frames.length;
-      }, 3500);
-    }
   }).catch(function () { document.querySelectorAll('.work-link').forEach(function (a) { a.remove(); }); });
 })();
 </script>
