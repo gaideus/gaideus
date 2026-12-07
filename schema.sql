@@ -56,3 +56,8 @@ CREATE TABLE IF NOT EXISTS group_members (
 );
 
 CREATE INDEX IF NOT EXISTS idx_group_members_user ON group_members(user_id);
+
+CREATE TABLE IF NOT EXISTS contact_messages (   -- messages from the /contact/ form (also emailed to info@gaideus.org)
+  id INTEGER PRIMARY KEY AUTOINCREMENT, first_name TEXT NOT NULL, last_name TEXT, email TEXT NOT NULL,
+  subject TEXT, message TEXT NOT NULL, ip TEXT, emailed INTEGER NOT NULL DEFAULT 0, created_at INTEGER NOT NULL
+);

@@ -3,433 +3,415 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GAIDEUS</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<title>GAIDEUS | Empowering Every Mind, Uplifting Every Life</title>
+<meta name="description" content="GAIDEUS INC is a nonprofit (501(c)(3) status pending) empowering individuals and strengthening families through education, medical support, veteran services and community resources.">
+<link rel="icon" href="gaideus_logo.jpeg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-* { margin: 0; padding: 0; box-sizing: border-box; }
-body { font-family: 'DM Sans', sans-serif; color: #1a1a1a; background: #ffffff; font-size: 15px; line-height: 1.7; }
-nav { display: flex; justify-content: space-between; align-items: center; padding: 0.5rem 2rem; border-bottom: 0.5px solid #e0e0e0; background: #ffffff; }
-.nav-logo img { height: 64px; width: auto; display: block; }
-.nav-links { display: flex; gap: 1.5rem; }
-.nav-links a { font-size: 14px; color: #555; text-decoration: none; }
-.nav-links a:hover { color: #4A7D8C; }
+:root{
+  --navy:#0E2F3B; --teal:#2E5B6B; --teal2:#4A7D8C; --mint:#DDF3EA; --mint2:#9FE1CB;
+  --amber:#FFB432; --amber2:#FFC860; --cream:#FBF7EF; --sand:#F4E6C8; --ink:#17222A; --muted:#55636B; --line:#E6E1D6; --white:#fff;
+  --r:22px; --shadow:0 18px 40px -18px rgba(14,47,59,.35);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:var(--ink);background:var(--cream);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;line-height:1.15;letter-spacing:-.01em}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--teal2)}
+.eyebrow::before{content:"";width:22px;height:2px;background:currentColor;border-radius:2px}
+.sec{padding:96px 0}
+.sec-head{max-width:640px;margin-bottom:44px}
+.sec-head h2{font-size:clamp(30px,4vw,44px);margin:10px 0 12px}
+.sec-head p{color:var(--muted);font-size:17px}
+.center{text-align:center;margin-left:auto;margin-right:auto}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 26px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;border:2px solid transparent;cursor:pointer;font-family:inherit;transition:transform .15s,background .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn-amber{background:var(--amber);color:#2B1C00;box-shadow:0 10px 24px -10px rgba(255,180,50,.9)}
+.btn-amber:hover{background:var(--amber2)}
+.btn-ghost{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.45)}
+.btn-ghost:hover{background:rgba(255,255,255,.16)}
+.btn-teal{background:var(--teal);color:#fff}
+.btn-teal:hover{background:var(--teal2)}
+
+/* NAV */
+.nav{position:sticky;top:0;z-index:50;background:rgba(251,247,239,.82);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid rgba(230,225,214,.7)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;letter-spacing:.06em;color:var(--navy)}
+.brand img{height:46px;width:46px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #fff,0 4px 12px -4px rgba(0,0,0,.3)}
+.links{display:flex;align-items:center;gap:26px}
+.links a{text-decoration:none;font-size:14.5px;font-weight:600;color:#3B4A52}
+.links a:hover{color:var(--teal)}
+.links .btn{padding:10px 20px;font-size:14px;color:#2B1C00}
+.menu-btn{display:none;background:none;border:0;width:44px;height:44px;border-radius:12px;cursor:pointer}
+.menu-btn span{display:block;width:22px;height:2px;background:var(--navy);margin:5px auto;border-radius:2px;transition:transform .2s,opacity .2s}
+@media (max-width:860px){
+  .menu-btn{display:block}
+  .links{position:absolute;top:72px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--cream);border-bottom:1px solid var(--line);padding:8px 24px 18px;display:none}
+  .links a{padding:12px 0;border-bottom:1px solid var(--line)}
+  .links .btn{margin-top:12px;justify-content:center;border:0}
+  .nav.open .links{display:flex}
+  .nav.open .menu-btn span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .nav.open .menu-btn span:nth-child(2){opacity:0}
+  .nav.open .menu-btn span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+}
 
 /* HERO */
-.hero { position: relative; padding: 4rem 2rem; text-align: center; overflow: hidden; background: #1a3a4a; }
-.hero-bg { position: absolute; inset: 0; background: radial-gradient(ellipse at 15% 50%, rgba(255,180,50,0.35) 0%, transparent 55%), radial-gradient(ellipse at 85% 20%, rgba(80,180,200,0.4) 0%, transparent 50%), radial-gradient(ellipse at 70% 80%, rgba(120,200,120,0.3) 0%, transparent 50%), radial-gradient(ellipse at 30% 10%, rgba(200,100,180,0.25) 0%, transparent 45%), linear-gradient(135deg, #0d2b3e 0%, #1a4a5a 50%, #0f3320 100%); z-index: 0; }
-.hero-floats { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
-.float { position: absolute; border-radius: 50%; opacity: 0.18; }
-.f1 { width: 120px; height: 120px; background: #FFB432; top: 8%; left: 5%; }
-.f2 { width: 80px; height: 80px; background: #50B4C8; top: 60%; left: 2%; }
-.f3 { width: 60px; height: 60px; background: #78C878; top: 20%; right: 8%; }
-.f4 { width: 100px; height: 100px; background: #E06090; bottom: 10%; right: 4%; }
-.f5 { width: 50px; height: 50px; background: #FFB432; bottom: 15%; left: 20%; }
-.f6 { width: 70px; height: 70px; background: #50B4C8; top: 5%; right: 30%; }
-.hero-icons { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
-.edu-icon { position: absolute; font-size: 22px; opacity: 0.55; }
-.ei1 { top: 12%; left: 8%; } .ei2 { top: 25%; left: 18%; } .ei3 { bottom: 18%; left: 10%; }
-.ei4 { top: 10%; right: 10%; } .ei5 { top: 35%; right: 6%; } .ei6 { bottom: 12%; right: 18%; }
-.ei7 { bottom: 20%; right: 35%; } .ei8 { top: 8%; left: 40%; }
-.hero-content { position: relative; z-index: 2; }
-.hero-logo { margin: 0 auto 1.5rem; }
-.hero-logo img { height: 130px; width: auto; border-radius: 50%; background: rgba(255,255,255,0.92); padding: 8px; box-shadow: 0 0 0 4px rgba(255,255,255,0.2); }
-.hero h1 { font-family: 'Playfair Display', serif; font-size: 40px; font-weight: 600; color: #ffffff; max-width: 600px; margin: 0 auto 1rem; line-height: 1.25; text-shadow: 0 1px 12px rgba(0,0,0,0.3); }
-.hero p { color: rgba(255,255,255,0.82); max-width: 560px; margin: 0 auto 2rem; font-size: 16px; }
-.hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
-.btn-solid { background: #FFB432; color: #1a1a1a; padding: 12px 28px; border-radius: 6px; font-size: 14px; font-weight: 600; border: 1.5px solid #FFB432; cursor: pointer; text-decoration: none; display: inline-block; }
-.btn-solid:hover { background: #ffc356; border-color: #ffc356; }
-.btn-outline { background: transparent; color: #fff; padding: 12px 28px; border-radius: 6px; font-size: 14px; font-weight: 500; border: 1.5px solid rgba(255,255,255,0.6); cursor: pointer; }
+.hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(900px 500px at 10% 20%,rgba(255,180,50,.28),transparent 60%),radial-gradient(700px 500px at 90% 10%,rgba(80,180,200,.35),transparent 60%),radial-gradient(700px 500px at 75% 95%,rgba(120,200,140,.25),transparent 60%),linear-gradient(140deg,#0B2633 0%,#16485A 55%,#0E3324 100%)}
+.hero::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.14) 1px,transparent 1px);background-size:26px 26px;mask-image:linear-gradient(180deg,#000,transparent 85%);-webkit-mask-image:linear-gradient(180deg,#000,transparent 85%);pointer-events:none}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding-top:84px;padding-bottom:110px}
+.pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);padding:7px 14px;border-radius:999px;font-size:13px;font-weight:600;color:var(--mint2)}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 4px rgba(255,180,50,.25)}
+.hero h1{font-size:clamp(38px,5.6vw,64px);margin:20px 0 18px;font-weight:700}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--amber),#FFD98A);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:18px;color:rgba(255,255,255,.82);max-width:540px;margin-bottom:30px}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+.pillars{display:flex;flex-wrap:wrap;gap:8px;margin-top:34px}
+.pillars span{font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:rgba(255,255,255,.88)}
+
+/* floating photos */
+.float-stage{position:relative;height:460px}
+.polaroid{position:absolute;background:#fff;padding:10px 10px 38px;border-radius:14px;box-shadow:0 30px 60px -20px rgba(0,0,0,.55);color:var(--ink);width:min(62%,300px);animation:drift 7s ease-in-out infinite}
+.polaroid .ph{position:relative;aspect-ratio:4/3;border-radius:8px;overflow:hidden;background:var(--sand)}
+.polaroid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.2s ease}
+.polaroid img.on{opacity:1}
+.polaroid figcaption{position:absolute;left:12px;right:12px;bottom:9px;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#3B4A52}
+.p1{top:0;left:4%;transform:rotate(-6deg);--r:-6deg}
+.p2{top:22%;right:0;transform:rotate(5deg);--r:5deg;animation-delay:-2.3s}
+.p3{bottom:0;left:18%;transform:rotate(-2deg);--r:-2deg;animation-delay:-4.6s;z-index:2}
+@keyframes drift{0%,100%{transform:translateY(0) rotate(var(--r))}50%{transform:translateY(-14px) rotate(calc(var(--r) + 1.5deg))}}
+.jamal-card{position:absolute;inset:40px 6% auto auto;width:min(80%,360px);background:#fff;color:var(--ink);border-radius:28px;padding:26px 26px 22px;box-shadow:0 30px 60px -20px rgba(0,0,0,.55);animation:drift 7s ease-in-out infinite;--r:3deg}
+.jamal-card svg{width:150px;margin:-70px auto 4px;display:block;filter:drop-shadow(0 8px 10px rgba(0,0,0,.18))}
+.jamal-card b{display:block;font-family:"Fraunces",serif;font-size:22px;margin-bottom:4px}
+.jamal-card p{font-size:14px;color:var(--muted)}
+.badge-float{position:absolute;bottom:26px;right:2%;z-index:3;display:flex;align-items:center;gap:10px;background:#fff;color:var(--ink);padding:10px 16px 10px 10px;border-radius:999px;box-shadow:0 16px 30px -14px rgba(0,0,0,.5);font-size:13.5px;font-weight:700;animation:drift 6s ease-in-out infinite;--r:0deg;animation-delay:-1s;text-decoration:none}
+.badge-float svg{width:44px;height:40px;flex:none}
+.hero-wave{position:absolute;left:0;right:0;bottom:-1px;z-index:1;color:var(--cream)}
+.hero-wave svg{display:block;width:100%;height:70px}
+@media (max-width:900px){
+  .hero .wrap{grid-template-columns:1fr;padding-top:56px;padding-bottom:90px;gap:30px}
+  .float-stage{height:360px;max-width:520px;width:100%;margin:0 auto}
+}
+@media (max-width:520px){.float-stage{height:300px}.polaroid{padding:7px 7px 30px}.polaroid figcaption{font-size:11.5px;bottom:7px}.badge-float{font-size:12px}}
 
 /* MISSION */
-.mission { padding: 3rem 2rem; background: #ffffff; }
-.mission-label { font-size: 12px; font-weight: 500; color: #4A7D8C; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.5rem; }
-.mission h2 { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 600; color: #1a1a1a; margin-bottom: 1rem; }
-.mission-statement { color: #333; font-size: 15px; max-width: 760px; line-height: 1.9; margin-bottom: 1.5rem; border-left: 3px solid #4A7D8C; padding-left: 1.25rem; font-style: italic; }
-.mission-purpose { color: #555; font-size: 14px; max-width: 760px; line-height: 1.8; }
-.mission-purpose strong { color: #2E5B6B; }
+.mission .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.quote{font-family:"Fraunces",serif;font-size:clamp(22px,2.6vw,30px);line-height:1.35;color:var(--navy);position:relative;padding-left:28px;border-left:4px solid var(--amber);margin:14px 0 22px}
+.mission .purpose{color:var(--muted);font-size:15.5px}
+.mission .purpose strong{color:var(--teal)}
+.mission-art{position:relative;background:linear-gradient(150deg,var(--mint),#F3FBF7);border-radius:32px;padding:34px;display:grid;grid-template-columns:1fr 1fr;gap:14px;box-shadow:var(--shadow)}
+.stat{background:#fff;border-radius:18px;padding:18px;border:1px solid #DCEFE6}
+.stat b{display:block;font-family:"Fraunces",serif;font-size:30px;color:var(--teal)}
+.stat span{font-size:13.5px;color:var(--muted);font-weight:600}
+@media (max-width:860px){.mission .wrap{grid-template-columns:1fr;gap:36px}}
 
 /* PROGRAMS */
-.programs { padding: 3rem 2rem; background: #f7f7f5; }
-.programs h2 { font-family: 'Playfair Display', serif; font-size: 28px; margin-bottom: 0.5rem; text-align: center; }
-.programs-sub { text-align: center; color: #555; margin-bottom: 2rem; font-size: 14px; }
-.programs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 18px; }
-.program-card { background: #ffffff; border: 0.5px solid #e0e0e0; border-radius: 12px; overflow: hidden; }
-.program-card img { width: 100%; height: 140px; object-fit: cover; display: block; }
-.program-card-body { padding: 1rem 1.25rem 1.25rem; }
-.program-icon { width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 15px; margin-bottom: 0.6rem; }
-.icon-teal { background: #E1F5EE; } .icon-green { background: #EAF3DE; }
-.icon-amber { background: #FAEEDA; } .icon-blue { background: #E6F1FB; } .icon-pink { background: #FDE8F0; }
-.program-card h3 { font-size: 14px; font-weight: 500; margin-bottom: 6px; color: #1a1a1a; }
-.program-card p { font-size: 13px; color: #555; line-height: 1.5; }
+.programs{background:#fff}
+.pgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
+.pcard{grid-column:span 2;position:relative;border-radius:var(--r);overflow:hidden;background:var(--cream);border:1px solid var(--line);transition:transform .2s,box-shadow .2s}
+.pcard:nth-child(4),.pcard:nth-child(5){grid-column:span 3}
+.pcard:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.pcard .pimg{height:190px;overflow:hidden}
+.pcard img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.pcard:hover img{transform:scale(1.05)}
+.pcard .pbody{padding:20px 22px 24px}
+.picon{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:12px;font-size:20px;margin:-42px 0 10px;position:relative;background:#fff;box-shadow:0 8px 18px -8px rgba(0,0,0,.3)}
+.pcard h3{font-size:21px;margin-bottom:6px}
+.pcard p{color:var(--muted);font-size:14.5px}
+@media (max-width:900px){.pgrid{grid-template-columns:1fr 1fr}.pcard,.pcard:nth-child(4),.pcard:nth-child(5){grid-column:span 1}.pcard:nth-child(5){grid-column:1/-1}}
+@media (max-width:560px){.pgrid{grid-template-columns:1fr}.pcard:nth-child(5){grid-column:auto}}
+
+/* LEARN */
+.learn{position:relative;overflow:hidden}
+.learn-box{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;background:linear-gradient(135deg,#FFF3D6,#FFE3B0);border-radius:36px;padding:56px;box-shadow:var(--shadow);overflow:hidden}
+.learn-box::before{content:"";position:absolute;right:-80px;bottom:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.7),transparent 70%)}
+.learn-box h2{font-size:clamp(30px,4vw,44px);margin:10px 0 14px;color:#3A2600}
+.learn-box p{color:#5C4A2A;font-size:16.5px;margin-bottom:22px}
+.feats{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin-bottom:28px}
+.feats li{display:flex;gap:10px;align-items:flex-start;font-weight:600;font-size:14.5px;color:#3A2600}
+.feats li::before{content:"✓";flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#2E9E6B;color:#fff;font-size:12px;margin-top:2px}
+.learn-art{position:relative;z-index:1;display:grid;place-items:center}
+.learn-art .camel{width:min(100%,300px);animation:drift 6s ease-in-out infinite;--r:0deg}
+.learn-art .bubble{position:absolute;top:0;right:4%;background:#fff;border-radius:18px 18px 18px 4px;padding:10px 14px;font-weight:700;font-size:14px;color:#3A2600;box-shadow:0 10px 20px -10px rgba(0,0,0,.3)}
+@media (max-width:860px){.learn-box{grid-template-columns:1fr;padding:36px 26px}.learn-art{order:-1}.learn-art .camel{width:200px}.feats{grid-template-columns:1fr}}
+
+/* WORK / GALLERY */
+.work{background:var(--navy);color:#fff;overflow:hidden}
+.work .sec-head p{color:rgba(255,255,255,.72)}
+.work .eyebrow{color:var(--mint2)}
+.marquee{display:grid;gap:18px;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.track{display:flex;gap:18px;width:max-content;animation:scroll var(--dur,60s) linear infinite}
+.track.rev{animation-direction:reverse}
+.marquee:hover .track{animation-play-state:paused}
+@keyframes scroll{to{transform:translateX(-50%)}}
+.shot{position:relative;flex:none;width:300px;height:220px;border-radius:18px;overflow:hidden;background:#1B4656;cursor:zoom-in;border:0;padding:0;color:#fff;text-align:left}
+.shot img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.shot:hover img{transform:scale(1.06)}
+.shot .cap{position:absolute;inset:auto 0 0 0;padding:28px 14px 12px;background:linear-gradient(transparent,rgba(0,0,0,.65));font-weight:700;font-size:14px}
+.shot .cap small{display:block;font-weight:600;font-size:12px;color:var(--mint2)}
+.grid-few{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.grid-few .shot{width:auto}
+.work-note{margin-top:26px;color:rgba(255,255,255,.6);font-size:13.5px;text-align:center}
+@media (max-width:560px){.shot{width:240px;height:180px}}
+dialog.lightbox{border:0;padding:0;background:transparent;max-width:min(92vw,1100px);max-height:90vh;margin:auto}
+dialog.lightbox::backdrop{background:rgba(6,20,26,.86)}
+dialog.lightbox img{max-width:100%;max-height:80vh;border-radius:14px;margin:0 auto}
+dialog.lightbox p{color:#fff;text-align:center;font-weight:700;margin-top:10px}
+dialog.lightbox button{position:fixed;top:16px;right:18px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;font-size:22px;cursor:pointer}
 
 /* CTA */
-.cta { padding: 3rem 2rem; text-align: center; background: #2E5B6B; }
-.cta h2 { font-family: 'Playfair Display', serif; font-size: 28px; color: #E1F5EE; margin-bottom: 0.75rem; }
-.cta p { color: #9FE1CB; margin-bottom: 2rem; font-size: 15px; }
-.cta .btn-light { background: white; color: #2E5B6B; padding: 12px 28px; border-radius: 6px; font-size: 14px; font-weight: 500; border: none; cursor: pointer; }
-
-/* SMS OPT-IN SECTION */
-.sms-section { padding: 3rem 2rem; background: #EAF3FB; }
-.sms-section h2 { font-family: 'Playfair Display', serif; font-size: 28px; text-align: center; margin-bottom: 0.4rem; color: #1a1a1a; }
-.sms-sub { text-align: center; color: #555; font-size: 14px; margin-bottom: 2rem; }
-.sms-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 2rem; max-width: 860px; margin: 0 auto; align-items: start; }
-@media (max-width: 640px) { .sms-grid { grid-template-columns: 1fr; } }
-.sms-info { display: flex; flex-direction: column; gap: 1rem; }
-.sms-info-item { display: flex; gap: 0.75rem; align-items: flex-start; }
-.sms-info-item span { font-size: 22px; flex-shrink: 0; margin-top: 2px; }
-.sms-info-item div strong { display: block; font-size: 13px; color: #2E5B6B; margin-bottom: 2px; }
-.sms-info-item div p { font-size: 13px; color: #444; line-height: 1.5; }
-.sms-disclaimer { font-size: 11px; color: #777; margin-top: 1rem; line-height: 1.6; }
-.sms-disclaimer a { color: #4A7D8C; text-decoration: none; }
-.sms-form { background: white; border: 0.5px solid #c5dcef; border-radius: 12px; padding: 1.5rem; }
-.sms-form h3 { font-size: 15px; font-weight: 500; color: #2E5B6B; margin-bottom: 0.4rem; }
-.sms-form p { font-size: 13px; color: #555; margin-bottom: 1.25rem; }
-.form-group { margin-bottom: 1rem; }
-.form-group label { display: block; font-size: 12px; font-weight: 500; color: #4A7D8C; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 5px; }
-.form-group input, .form-group select { width: 100%; padding: 9px 12px; border: 1px solid #e0e0e0; border-radius: 6px; font-family: 'DM Sans', sans-serif; font-size: 14px; color: #1a1a1a; background: #fafafa; outline: none; transition: border 0.2s; }
-.form-group input:focus, .form-group select:focus { border-color: #4A7D8C; background: white; }
-.checkbox-group { display: flex; align-items: flex-start; gap: 0.6rem; margin-bottom: 1rem; }
-.checkbox-group input[type="checkbox"] { margin-top: 3px; width: 16px; height: 16px; accent-color: #2E5B6B; flex-shrink: 0; }
-.checkbox-group label { font-size: 12px; color: #444; line-height: 1.5; }
-.checkbox-group a { color: #4A7D8C; text-decoration: none; }
-.sms-submit { width: 100%; padding: 11px; background: #2E5B6B; color: white; border: none; border-radius: 6px; font-size: 14px; font-weight: 500; cursor: pointer; }
-.sms-submit:hover { background: #4A7D8C; }
-.sms-success { display: none; text-align: center; color: #1D9E75; font-size: 14px; padding: 1.25rem; }
+.cta{padding:0 0 96px}
+.cta-box{border-radius:36px;padding:56px;background:linear-gradient(120deg,var(--teal),#1F4756);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap;box-shadow:var(--shadow)}
+.cta-box h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:6px}
+.cta-box p{color:var(--mint2)}
 
 /* CONTACT */
-.contact { padding: 3rem 2rem; background: #f7f7f5; }
-.contact h2 { font-family: 'Playfair Display', serif; font-size: 28px; text-align: center; margin-bottom: 0.4rem; }
-.contact-sub { text-align: center; color: #555; font-size: 14px; margin-bottom: 2.5rem; }
-.contact-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 2rem; max-width: 860px; margin: 0 auto; }
-@media (max-width: 620px) { .contact-grid { grid-template-columns: 1fr; } }
-.contact-info { display: flex; flex-direction: column; gap: 1.25rem; }
-.contact-item { display: flex; align-items: flex-start; gap: 0.75rem; }
-.contact-item-icon { font-size: 20px; margin-top: 2px; flex-shrink: 0; }
-.contact-item-text { font-size: 14px; color: #333; }
-.contact-item-text strong { display: block; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; color: #4A7D8C; margin-bottom: 2px; }
-.contact-item-text a { color: #333; text-decoration: none; }
-.contact-item-text a:hover { color: #4A7D8C; }
-.coming-soon { display: inline-block; font-size: 11px; background: #FFB432; color: #5a3500; padding: 1px 8px; border-radius: 10px; margin-top: 3px; }
-.social-links { display: flex; gap: 0.75rem; margin-top: 0.25rem; }
-.social-btn { display: flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 20px; font-size: 13px; font-weight: 500; text-decoration: none; border: 1px solid #e0e0e0; color: #333; background: white; }
-.social-btn:hover { border-color: #4A7D8C; color: #4A7D8C; }
-.contact-form { background: white; border: 0.5px solid #e0e0e0; border-radius: 12px; padding: 1.5rem; }
-.contact-form-group { margin-bottom: 1rem; }
-.contact-form-group label { display: block; font-size: 12px; font-weight: 500; color: #4A7D8C; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 5px; }
-.contact-form-group input, .contact-form-group select, .contact-form-group textarea { width: 100%; padding: 9px 12px; border: 1px solid #e0e0e0; border-radius: 6px; font-family: 'DM Sans', sans-serif; font-size: 14px; color: #1a1a1a; background: #fafafa; outline: none; transition: border 0.2s; }
-.contact-form-group input:focus, .contact-form-group select:focus, .contact-form-group textarea:focus { border-color: #4A7D8C; background: white; }
-.contact-form-group textarea { resize: vertical; min-height: 100px; }
-.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
-.form-submit { width: 100%; padding: 11px; background: #2E5B6B; color: white; border: none; border-radius: 6px; font-size: 14px; font-weight: 500; cursor: pointer; margin-top: 0.5rem; }
-.form-submit:hover { background: #4A7D8C; }
-.form-success { display: none; text-align: center; color: #1D9E75; font-size: 14px; padding: 1rem; }
+.two{display:grid;grid-template-columns:1fr 1.15fr;gap:36px;align-items:start}
+@media (max-width:860px){.two{grid-template-columns:1fr}}
+.info{display:grid;gap:18px}
+.info-item{display:flex;gap:14px;align-items:flex-start}
+.info-item .ic{flex:none;width:44px;height:44px;border-radius:14px;background:#fff;display:grid;place-items:center;font-size:20px;box-shadow:0 6px 14px -8px rgba(0,0,0,.25)}
+.info-item strong{display:block;color:var(--teal);font-size:14.5px}
+.info-item p,.info-item div{font-size:14.5px;color:#3F4C54}
+.disclaimer{font-size:12px;color:#6B777E;line-height:1.6}
+.disclaimer a,.info a{color:var(--teal);font-weight:600}
+.panel{background:#fff;border-radius:26px;padding:30px;box-shadow:var(--shadow);border:1px solid #E3EDF3}
+.panel h3{font-family:"Plus Jakarta Sans",sans-serif;font-size:19px;color:var(--teal);margin-bottom:4px}
+.panel>p,.panel .sub{font-size:14.5px;color:var(--muted);margin-bottom:20px}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:12px;font-weight:700;color:var(--teal2);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+.field input,.field select,.field textarea{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;font:inherit;font-size:15px;background:#FCFBF8;color:var(--ink);outline:none;transition:border .2s,background .2s}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--teal2);background:#fff}
+.field textarea{resize:vertical;min-height:110px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:480px){.row{grid-template-columns:1fr}}
+.check{display:flex;gap:10px;align-items:flex-start;margin:6px 0 16px}
+.check input{margin-top:4px;width:18px;height:18px;accent-color:var(--teal);flex:none}
+.check label{font-size:12.5px;color:#4A565D;line-height:1.55}
+.check a{color:var(--teal)}
+.submit{width:100%;justify-content:center;border-radius:14px}
+.success{display:none;text-align:center;color:#1D8E68;font-size:15px;padding:18px}
+.contact{background:var(--cream)}
+.social{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);text-decoration:none;font-weight:600;font-size:14px;background:#fff;margin-top:6px}
+.social:hover{border-color:var(--teal2);color:var(--teal)}
+.soon{display:inline-block;font-size:11.5px;background:var(--amber);color:#5a3500;padding:2px 9px;border-radius:999px;margin-top:4px;font-weight:700}
 
 /* FOOTER */
-.footer { padding: 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; border-top: 0.5px solid #e0e0e0; background: #1a3a4a; }
-.footer-logo img { height: 48px; width: auto; display: block; }
-.footer-links { display: flex; gap: 1.5rem; flex-wrap: wrap; }
-.footer-links a { font-size: 13px; color: #9FE1CB; text-decoration: none; }
-.footer-links a:hover { color: #fff; }
-.footer-copy { font-size: 12px; color: #9FE1CB; width: 100%; text-align: center; margin-top: 0.5rem; }
+footer{background:var(--navy);color:var(--mint2);padding:48px 0 30px}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+footer .brand{color:#fff}
+footer nav{display:flex;gap:22px;flex-wrap:wrap}
+footer nav a{text-decoration:none;font-size:14px;color:var(--mint2)}
+footer nav a:hover{color:#fff}
+.copy{width:100%;text-align:center;font-size:13px;color:rgba(159,225,203,.8);border-top:1px solid rgba(255,255,255,.1);padding-top:22px;margin-top:10px}
+
+/* reveal on scroll */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
-<!-- NAV -->
-<nav>
-  <div class="nav-logo"><img src="gaideus_logo.jpeg" alt="GAIDEUS logo" /></div>
-  <div class="nav-links">
-    <a href="/learn/">Learn</a>
-    <a href="#about">About</a>
-    <a href="#programs">Programs</a>
-    <a href="#sms">SMS Alerts</a>
-    <a href="#contact">Contact</a>
+<header class="nav" id="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="gaideus_logo.jpeg" alt="">GAIDEUS</a>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="links"><span></span><span></span><span></span></button>
+    <nav class="links" id="links" aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#programs">Programs</a>
+      <a href="#work" class="work-link">Our work</a>
+      <a href="/contact/">Contact</a>
+      <a class="btn btn-amber" href="/learn/">Start learning</a>
+    </nav>
   </div>
-</nav>
+</header>
 
+<main>
 <!-- HERO -->
 <section class="hero">
-  <div class="hero-bg"></div>
-  <div class="hero-floats">
-    <div class="float f1"></div><div class="float f2"></div><div class="float f3"></div>
-    <div class="float f4"></div><div class="float f5"></div><div class="float f6"></div>
-  </div>
-  <div class="hero-icons">
-    <span class="edu-icon ei1">🎓</span><span class="edu-icon ei2">📚</span>
-    <span class="edu-icon ei3">✏️</span><span class="edu-icon ei4">🌱</span>
-    <span class="edu-icon ei5">🤝</span><span class="edu-icon ei6">💡</span>
-    <span class="edu-icon ei7">🏫</span><span class="edu-icon ei8">⭐</span>
-  </div>
-  <div class="hero-content">
-    <div class="hero-logo"><img src="gaideus_logo.jpeg" alt="GAIDEUS" /></div>
-    <h1>Empowering Every Mind, Uplifting Every Life</h1>
-    <p>To empower individuals and strengthen families through accessible education, medical support, veteran services, and essential community resources, fostering holistic growth locally and globally.</p>
-    <div class="hero-btns">
-      <a class="btn-solid" href="/learn/">Learn</a>
-      <button class="btn-outline">Our Mission</button>
+  <div class="wrap">
+    <div>
+      <span class="pill"><i></i>Working on 501(c)(3) status</span>
+      <h1>Empowering every mind, <em>uplifting every life</em></h1>
+      <p class="lead">To empower individuals and strengthen families through accessible education, medical support, veteran services, and essential community resources, fostering holistic growth locally and globally.</p>
+      <div class="hero-btns">
+        <a class="btn btn-amber" href="/learn/">Start learning with Jamal →</a>
+        <a class="btn btn-ghost" href="#about">Our mission</a>
+      </div>
+      <div class="pillars" aria-label="Our five pillars">
+        <span>🎓 Education</span><span>🏥 Medical &amp; Health</span><span>🎖️ Veterans</span><span>🌱 Relief</span><span>🏘️ Community</span>
+      </div>
+    </div>
+    <div class="float-stage" id="stage" aria-live="polite">
+      <div class="jamal-card" id="jamalCard">
+        <svg class="camel" viewBox="0 0 200 184" role="img" aria-label="Jamal the camel"><ellipse cx="96" cy="174" rx="72" ry="7" fill="#3B2A12" opacity=".1"/><path class="spark" d="M24 34l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#FFD84D"/><path class="spark s2" d="M186 20l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="#FFD84D"/><path class="spark s3" d="M52 14l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#E8505B"/><g class="all"><g class="bob"><rect x="60" y="122" width="19" height="46" rx="9.5" fill="#F2A60C"/><rect x="118" y="122" width="19" height="46" rx="9.5" fill="#F2A60C"/><path class="tail" d="M36 100q-14 8-10 26" stroke="#F2A60C" stroke-width="7" fill="none" stroke-linecap="round"/><ellipse class="tail" cx="26" cy="130" rx="6.5" ry="8.5" fill="#C77F0A"/><ellipse cx="74" cy="68" rx="29" ry="30" fill="#FFC933"/><ellipse cx="64" cy="52" rx="10" ry="6" fill="#FFE9A8" opacity=".85"/><ellipse cx="88" cy="110" rx="58" ry="36" fill="#FFC933"/><ellipse cx="88" cy="132" rx="34" ry="12" fill="#FFE9A8"/><rect x="42" y="124" width="21" height="46" rx="10.5" fill="#FFC933"/><rect x="100" y="124" width="21" height="46" rx="10.5" fill="#FFC933"/><path d="M42 160h21v0a10.5 10.5 0 0 1-21 0z" fill="#C77F0A"/><path d="M100 160h21v0a10.5 10.5 0 0 1-21 0z" fill="#C77F0A"/><g class="head"><ellipse cx="116" cy="34" rx="9" ry="15" transform="rotate(-24 116 34)" fill="#F2A60C"/><ellipse cx="117" cy="36" rx="4.5" ry="9" transform="rotate(-24 117 36)" fill="#F7A3A8"/><ellipse cx="150" cy="30" rx="7.5" ry="13" transform="rotate(14 150 30)" fill="#F2A60C"/><circle cx="136" cy="76" r="40" fill="#FFC933"/><path d="M124 39q2-12 10-6q3-10 11-2q7-6 9 5" stroke="#C77F0A" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M104 104c14 12 38 14 58 4l-2 13c-18 9-42 7-58-5z" fill="var(--scarf,#0B7F86)"/><path d="M112 114l-9 24 12-4 6-17z" fill="var(--scarf,#0B7F86)"/><ellipse cx="162" cy="98" rx="27" ry="20" fill="#FFE9A8"/><ellipse cx="170" cy="88" rx="2.6" ry="2" fill="#3B2A12"/><ellipse cx="180" cy="91" rx="2.4" ry="1.9" fill="#3B2A12"/><path d="M146 102q16 22 32 0z" fill="#7A2A2A"/><path d="M154 111q8 7 16 0q-8-5-16 0z" fill="#F0738A"/><path d="M117 68q15 -22.1 30 0" stroke="#3B2A12" stroke-width="4.5" stroke-linecap="round" fill="none"/><path d="M155.5 68q10.5 -16.900000000000002 21 0" stroke="#3B2A12" stroke-width="4.5" stroke-linecap="round" fill="none"/><ellipse cx="128" cy="94" rx="8" ry="4.5" fill="var(--coral,#E8505B)" opacity=".4"/></g></g></g></svg>
+        <b>Meet Jamal</b>
+        <p>Our camel guide walks children and adults through Islamic learning with stories, games, quizzes and badges.</p>
+      </div>
     </div>
   </div>
+  <div class="hero-wave" aria-hidden="true"><svg viewBox="0 0 1440 70" preserveAspectRatio="none"><path d="M0 40C240 80 480 0 720 22s480 52 720 10V70H0Z" fill="currentColor"/></svg></div>
 </section>
 
 <!-- MISSION -->
-<section class="mission" id="about">
-  <div class="mission-label">Who we are</div>
-  <h2>Our Mission</h2>
-  <p class="mission-statement">To empower individuals and strengthen families through accessible education, medical support, veteran services, and essential community resources, fostering holistic growth locally and globally.</p>
-  <p class="mission-purpose"><strong>Purpose & Unlimited Scope:</strong> GAIDEUS INC is organized exclusively for charitable and educational purposes under Section 501(c)(3) of the Internal Revenue Code. The Corporation is intentionally structured to be adaptive and scalable — built to grow alongside the communities it serves.</p>
+<section class="sec mission" id="about">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">Who we are</span>
+      <h2 style="font-size:clamp(30px,4vw,44px);margin-top:10px">Our Mission</h2>
+      <p class="quote">To empower individuals and strengthen families through accessible education, medical support, veteran services, and essential community resources, fostering holistic growth locally and globally.</p>
+      <p class="purpose"><strong>Purpose &amp; Unlimited Scope:</strong> GAIDEUS INC is organized exclusively for charitable and educational purposes and is applying for tax-exempt status under Section 501(c)(3) of the Internal Revenue Code. The Corporation is intentionally structured to be adaptive and scalable — built to grow alongside the communities it serves.</p>
+    </div>
+    <div class="mission-art reveal">
+      <div class="stat"><b>5</b><span>program pillars</span></div>
+      <div class="stat"><b>All ages</b><span>children, families &amp; adults</span></div>
+      <div class="stat"><b>Local</b><span>rooted in Alpharetta, GA</span></div>
+      <div class="stat"><b>Global</b><span>growing with our communities</span></div>
+    </div>
+  </div>
 </section>
 
 <!-- PROGRAMS -->
-<section class="programs" id="programs">
-  <h2>Our Programs</h2>
-  <p class="programs-sub">Five pillars that guide everything we do</p>
-  <div class="programs-grid">
-    <div class="program-card">
-      <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=600&h=280&fit=crop&q=80" alt="Education" loading="lazy" />
-      <div class="program-card-body">
-        <div class="program-icon icon-teal">🎓</div>
-        <h3>Education</h3>
-        <p>Value-based family services and educational resource development to help communities thrive.</p>
-      </div>
+<section class="sec programs" id="programs">
+  <div class="wrap">
+    <div class="sec-head center reveal" style="text-align:center">
+      <span class="eyebrow">What we do</span>
+      <h2>Our Programs</h2>
+      <p>Five pillars that guide everything we do</p>
     </div>
-    <div class="program-card">
-      <img src="https://images.unsplash.com/photo-1505751172876-fa1923c5c528?w=600&h=280&fit=cover&q=80" alt="Medical and Health" loading="lazy" />
-      <div class="program-card-body">
-        <div class="program-icon icon-blue">🏥</div>
-        <h3>Medical & Health</h3>
-        <p>Supporting medical requests and wellness accessibility for underserved individuals and families.</p>
-      </div>
-    </div>
-    <div class="program-card">
-      <img src="https://images.unsplash.com/photo-1607619056574-7b8d3ee536b2?w=600&h=280&fit=cover&q=80" alt="Veteran Support" loading="lazy" />
-      <div class="program-card-body">
-        <div class="program-icon icon-amber">🎖️</div>
-        <h3>Veteran Support</h3>
-        <p>Reintegration programs and essential services for those who have served our country.</p>
-      </div>
-    </div>
-    <div class="program-card">
-      <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=600&h=280&fit=cover&q=80" alt="Humanitarian Relief" loading="lazy" />
-      <div class="program-card-body">
-        <div class="program-icon icon-green">🌱</div>
-        <h3>Humanitarian Relief</h3>
-        <p>Providing food, groceries, and daily necessities to those in need across our community.</p>
-      </div>
-    </div>
-    <div class="program-card">
-      <img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?w=600&h=280&fit=cover&q=80" alt="Community Development" loading="lazy" />
-      <div class="program-card-body">
-        <div class="program-icon icon-pink">🏘️</div>
-        <h3>Community Development</h3>
-        <p>Building local infrastructure and social support systems for lasting, sustainable impact.</p>
-      </div>
+    <div class="pgrid">
+      <article class="pcard reveal"><div class="pimg"><img src="https://images.unsplash.com/photo-1629273229664-11fabc0becc0?w=1000&h=500&fit=crop&q=80" alt="Children reading the Quran together" loading="lazy"></div><div class="pbody"><span class="picon">🎓</span><h3>Education</h3><p>Value-based family services and educational resource development to help communities thrive.</p></div></article>
+      <article class="pcard reveal"><div class="pimg"><img src="https://images.unsplash.com/photo-1685022036574-12bffde5e2b7?w=1000&h=500&fit=crop&q=80" alt="Muslim women doctors in a clinic" loading="lazy"></div><div class="pbody"><span class="picon">🏥</span><h3>Medical &amp; Health</h3><p>Supporting medical requests and wellness accessibility for underserved individuals and families.</p></div></article>
+      <article class="pcard reveal"><div class="pimg"><img src="https://images.unsplash.com/photo-1508433957232-3107f5fd5995?w=1000&h=500&fit=crop&q=80" alt="American flag" loading="lazy"></div><div class="pbody"><span class="picon">🎖️</span><h3>Veteran Support</h3><p>Reintegration programs and essential services for those who have served our country.</p></div></article>
+      <article class="pcard reveal"><div class="pimg"><img src="https://images.unsplash.com/photo-1640222495180-60a907961fa2?w=1000&h=500&fit=crop&q=80" alt="A volunteer serving food to families" loading="lazy"></div><div class="pbody"><span class="picon">🌱</span><h3>Humanitarian Relief</h3><p>Providing food, groceries, and daily necessities to those in need across our community.</p></div></article>
+      <article class="pcard reveal"><div class="pimg"><img src="https://images.unsplash.com/photo-1547119879-c379a507fd2a?w=1000&h=500&fit=crop&q=80" alt="Families gathered together at the masjid" loading="lazy"></div><div class="pbody"><span class="picon">🏘️</span><h3>Community Development</h3><p>Building local infrastructure and social support systems for lasting, sustainable impact.</p></div></article>
     </div>
   </div>
 </section>
+
+<!-- LEARN -->
+<section class="sec learn" id="learn">
+  <div class="wrap">
+    <div class="learn-box reveal">
+      <div style="position:relative;z-index:1">
+        <span class="eyebrow" style="color:#9A5B00">GAIDEUS Learn · free</span>
+        <h2>Learn with Jamal the camel</h2>
+        <p>Short, story-based lessons for every age, with a separate path for ages 15 and under and for 16 and over.</p>
+        <ul class="feats">
+          <li>Surah Yusuf, verse by verse</li>
+          <li>‘Aqeedah: what Muslims believe</li>
+          <li>Games, quizzes &amp; badges</li>
+          <li>Class groups with teachers</li>
+        </ul>
+        <a class="btn btn-teal" href="/learn/">Start learning →</a>
+      </div>
+      <div class="learn-art"><span class="bubble">Assalamu alaykum! 👋</span><svg class="camel" viewBox="0 0 200 184" role="img" aria-label="Jamal the camel"><ellipse cx="96" cy="174" rx="72" ry="7" fill="#3B2A12" opacity=".1"/><path class="spark" d="M24 34l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#FFD84D"/><path class="spark s2" d="M186 20l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="#FFD84D"/><path class="spark s3" d="M52 14l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#E8505B"/><g class="all"><g class="bob"><rect x="60" y="122" width="19" height="46" rx="9.5" fill="#F2A60C"/><rect x="118" y="122" width="19" height="46" rx="9.5" fill="#F2A60C"/><path class="tail" d="M36 100q-14 8-10 26" stroke="#F2A60C" stroke-width="7" fill="none" stroke-linecap="round"/><ellipse class="tail" cx="26" cy="130" rx="6.5" ry="8.5" fill="#C77F0A"/><ellipse cx="74" cy="68" rx="29" ry="30" fill="#FFC933"/><ellipse cx="64" cy="52" rx="10" ry="6" fill="#FFE9A8" opacity=".85"/><ellipse cx="88" cy="110" rx="58" ry="36" fill="#FFC933"/><ellipse cx="88" cy="132" rx="34" ry="12" fill="#FFE9A8"/><rect x="42" y="124" width="21" height="46" rx="10.5" fill="#FFC933"/><rect x="100" y="124" width="21" height="46" rx="10.5" fill="#FFC933"/><path d="M42 160h21v0a10.5 10.5 0 0 1-21 0z" fill="#C77F0A"/><path d="M100 160h21v0a10.5 10.5 0 0 1-21 0z" fill="#C77F0A"/><g class="head"><ellipse cx="116" cy="34" rx="9" ry="15" transform="rotate(-24 116 34)" fill="#F2A60C"/><ellipse cx="117" cy="36" rx="4.5" ry="9" transform="rotate(-24 117 36)" fill="#F7A3A8"/><ellipse cx="150" cy="30" rx="7.5" ry="13" transform="rotate(14 150 30)" fill="#F2A60C"/><circle cx="136" cy="76" r="40" fill="#FFC933"/><path d="M124 39q2-12 10-6q3-10 11-2q7-6 9 5" stroke="#C77F0A" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M104 104c14 12 38 14 58 4l-2 13c-18 9-42 7-58-5z" fill="var(--scarf,#0B7F86)"/><path d="M112 114l-9 24 12-4 6-17z" fill="var(--scarf,#0B7F86)"/><ellipse cx="162" cy="98" rx="27" ry="20" fill="#FFE9A8"/><ellipse cx="170" cy="88" rx="2.6" ry="2" fill="#3B2A12"/><ellipse cx="180" cy="91" rx="2.4" ry="1.9" fill="#3B2A12"/><path d="M146 102q16 22 32 0z" fill="#7A2A2A"/><path d="M154 111q8 7 16 0q-8-5-16 0z" fill="#F0738A"/><path d="M117 68q15 -22.1 30 0" stroke="#3B2A12" stroke-width="4.5" stroke-linecap="round" fill="none"/><path d="M155.5 68q10.5 -16.900000000000002 21 0" stroke="#3B2A12" stroke-width="4.5" stroke-linecap="round" fill="none"/><ellipse cx="128" cy="94" rx="8" ry="4.5" fill="var(--coral,#E8505B)" opacity=".4"/></g></g></g></svg></div>
+    </div>
+  </div>
+</section>
+
+<!-- OUR WORK (photos from the GitHub gallery folder) -->
+<section class="sec work" id="work" hidden>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">What we’ve done so far</span>
+      <h2>Our work in the community</h2>
+      <p>Moments from our programs, events and volunteers. Tap a photo to see it larger.</p>
+    </div>
+  </div>
+  <div id="gallery"></div>
+</section>
+<dialog class="lightbox" id="lightbox"><button aria-label="Close" onclick="this.closest('dialog').close()">×</button><img alt=""><p></p></dialog>
 
 <!-- CTA -->
-<section class="cta">
-  <h2>Ready to make a difference?</h2>
-  <p>Volunteer, partner with us, or spread the word — every action counts.</p>
-  <button class="btn-light" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Contact Us</button>
-</section>
-
-<!-- SMS OPT-IN -->
-<section class="sms-section" id="sms">
-  <h2>Stay Connected via SMS</h2>
-  <p class="sms-sub">Sign up to receive text notifications when support and services are available for you.</p>
-  <div class="sms-grid">
-
-    <div class="sms-info">
-      <div class="sms-info-item">
-        <span>📱</span>
-        <div>
-          <strong>What you'll receive</strong>
-          <p>Notifications about available support, program updates, food distribution dates, and service delivery alerts — directly to your phone.</p>
-        </div>
-      </div>
-      <div class="sms-info-item">
-        <span>🔔</span>
-        <div>
-          <strong>Message frequency</strong>
-          <p>Up to 4 messages per month. We only message when it matters.</p>
-        </div>
-      </div>
-      <div class="sms-info-item">
-        <span>🚫</span>
-        <div>
-          <strong>Easy to stop</strong>
-          <p>Text <strong>STOP</strong> to <strong>(844) 542-5862</strong> at any time to unsubscribe. Text <strong>HELP</strong> for assistance.</p>
-        </div>
-      </div>
-      <div class="sms-info-item">
-        <span>🔒</span>
-        <div>
-          <strong>Your privacy is protected</strong>
-          <p>We never sell or share your phone number. Read our <a href="gaideus_privacy_policy.html" style="color:#2E5B6B; font-weight:500;">Privacy Policy</a>.</p>
-        </div>
-      </div>
-      <p class="sms-disclaimer">
-        By opting in, you consent to receive recurring automated text messages from GAIDEUS INC at the number provided. Consent is not a condition of receiving services. Message &amp; data rates may apply. Text STOP to cancel, HELP for help. View our <a href="gaideus_privacy_policy.html">Privacy Policy</a>.
-      </p>
-    </div>
-
-    <div class="sms-form">
-      <h3>📲 Sign Up for SMS Alerts</h3>
-      <p>Enter your details below and we'll add you to our notification list.</p>
-      <div id="sms-form-fields">
-        <div class="form-group">
-          <label>Full Name</label>
-          <input type="text" id="sms-name" placeholder="Jane Doe" />
-        </div>
-        <div class="form-group">
-          <label>Mobile Phone Number</label>
-          <input type="tel" id="sms-phone" placeholder="(555) 000-0000" />
-        </div>
-        <div class="form-group">
-          <label>Program of Interest</label>
-          <select id="sms-program">
-            <option value="">Select a program...</option>
-            <option>Education</option>
-            <option>Medical & Health</option>
-            <option>Veteran Support</option>
-            <option>Humanitarian Relief</option>
-            <option>Community Development</option>
-            <option>All Programs</option>
-          </select>
-        </div>
-        <div class="checkbox-group">
-          <input type="checkbox" id="sms-consent" />
-          <label for="sms-consent">I agree to receive text message notifications from GAIDEUS INC at the number above. I understand message &amp; data rates may apply and I can text STOP at any time to unsubscribe. View our <a href="gaideus_privacy_policy.html">Privacy Policy</a>.</label>
-        </div>
-        <button class="sms-submit" onclick="submitSMS()">Sign Me Up for Alerts</button>
-      </div>
-      <div class="sms-success" id="sms-success">
-        ✅ <strong>You're signed up!</strong> You'll receive a confirmation text from <strong>(844) 542-5862</strong> shortly. Reply STOP anytime to unsubscribe.
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section class="contact" id="contact">
-  <h2>Get in Touch</h2>
-  <p class="contact-sub">We'd love to hear from you — whether you want to volunteer, partner, or just learn more.</p>
-  <div class="contact-grid">
-    <div class="contact-info">
-      <div class="contact-item">
-        <span class="contact-item-icon">📧</span>
-        <div class="contact-item-text">
-          <strong>Email</strong>
-          <a href="mailto:info@gaideus.org">info@gaideus.org</a>
-        </div>
-      </div>
-      <div class="contact-item">
-        <span class="contact-item-icon">📞</span>
-        <div class="contact-item-text">
-          <strong>Phone / SMS</strong>
-          <a href="tel:8445425862">(844) 542-5862</a>
-        </div>
-      </div>
-      <div class="contact-item">
-        <span class="contact-item-icon">📍</span>
-        <div class="contact-item-text">
-          <strong>Address</strong>
-          Alpharetta, GA
-          <span class="coming-soon">📌 Full address coming soon</span>
-        </div>
-      </div>
-      <div class="contact-item">
-        <span class="contact-item-icon">📱</span>
-        <div class="contact-item-text">
-          <strong>Follow Us</strong>
-          <div class="social-links">
-            <a class="social-btn" href="https://instagram.com/gaideus" target="_blank">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
-              @gaideus
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="contact-form">
-      <div id="contact-form-fields">
-        <div class="form-row">
-          <div class="contact-form-group">
-            <label>First Name</label>
-            <input type="text" id="fname" placeholder="Jane" />
-          </div>
-          <div class="contact-form-group">
-            <label>Last Name</label>
-            <input type="text" id="lname" placeholder="Doe" />
-          </div>
-        </div>
-        <div class="contact-form-group">
-          <label>Email</label>
-          <input type="email" id="email" placeholder="jane@example.com" />
-        </div>
-        <div class="contact-form-group">
-          <label>Subject</label>
-          <select id="subject">
-            <option value="">Select a topic...</option>
-            <option>General Inquiry</option>
-            <option>Volunteer</option>
-            <option>Partnership</option>
-            <option>Education Program</option>
-            <option>Medical & Health Program</option>
-            <option>Veteran Support Program</option>
-            <option>Humanitarian Relief</option>
-            <option>Community Development</option>
-            <option>Media / Press</option>
-          </select>
-        </div>
-        <div class="contact-form-group">
-          <label>Message</label>
-          <textarea id="message" placeholder="Tell us how we can help or how you'd like to get involved..."></textarea>
-        </div>
-        <button class="form-submit" onclick="submitContact()">Send Message</button>
-      </div>
-      <div class="form-success" id="contact-success">
-        ✅ Thank you for reaching out! We'll get back to you at <strong>info@gaideus.org</strong> within 2–3 business days.
-      </div>
+<section class="sec cta" style="padding-top:96px">
+  <div class="wrap">
+    <div class="cta-box reveal">
+      <div><h2>Ready to make a difference?</h2><p>Volunteer, partner with us, or spread the word — every action counts.</p></div>
+      <a class="btn btn-amber" href="/contact/">Contact Us</a>
     </div>
   </div>
 </section>
 
-<!-- FOOTER -->
-<footer class="footer">
-  <div class="footer-logo"><img src="gaideus_logo.jpeg" alt="GAIDEUS logo" /></div>
-  <div class="footer-links">
-    <a href="gaideus_privacy_policy.html">Privacy Policy</a>
-    <a href="gaideus_privacy_policy.html#sms-optin">SMS Opt-In Terms</a>
-    <a href="#contact">Contact</a>
-    <a href="#sms">SMS Alerts</a>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="gaideus_logo.jpeg" alt="">GAIDEUS</a>
+    <nav aria-label="Footer">
+      <a href="/learn/">Learn</a>
+      <a href="gaideus_privacy_policy.html">Privacy Policy</a>
+      <a href="gaideus_privacy_policy.html#sms-optin">SMS Opt-In Terms</a>
+      <a href="/contact/">Contact</a>
+    </nav>
+    <p class="copy">© 2026 GAIDEUS INC. All rights reserved. | Nonprofit Organization (501(c)(3) pending)</p>
   </div>
-  <p class="footer-copy">© 2026 GAIDEUS INC. All rights reserved. | 501(c)(3) Nonprofit Organization</p>
 </footer>
 
 <script>
-function submitSMS() {
-  const name = document.getElementById('sms-name').value.trim();
-  const phone = document.getElementById('sms-phone').value.trim();
-  const consent = document.getElementById('sms-consent').checked;
-  if (!name || !phone) { alert('Please enter your name and phone number.'); return; }
-  if (!consent) { alert('Please check the consent box to sign up for SMS alerts.'); return; }
-  document.getElementById('sms-form-fields').style.display = 'none';
-  document.getElementById('sms-success').style.display = 'block';
-}
+/* mobile menu */
+(function () {
+  var nav = document.querySelector('.nav'), btn = nav.querySelector('.menu-btn');
+  btn.addEventListener('click', function () { var o = nav.classList.toggle('open'); btn.setAttribute('aria-expanded', o); });
+  nav.querySelectorAll('.links a').forEach(function (a) { a.addEventListener('click', function () { nav.classList.remove('open'); btn.setAttribute('aria-expanded', false); }); });
+})();
 
-function submitContact() {
-  const fname = document.getElementById('fname').value.trim();
-  const email = document.getElementById('email').value.trim();
-  const message = document.getElementById('message').value.trim();
-  if (!fname || !email || !message) { alert('Please fill in your name, email, and message before submitting.'); return; }
-  document.getElementById('contact-form-fields').style.display = 'none';
-  document.getElementById('contact-success').style.display = 'block';
-}
+/* reveal on scroll */
+(function () {
+  var els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: .12 });
+  els.forEach(function (e) { io.observe(e); });
+})();
+
+/* photos from the GitHub gallery folder: they float in the hero and fill "Our work" */
+(function () {
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function esc(s) { return String(s || '').replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function label(p) { return p.caption || 'GAIDEUS in the community'; }
+  function shot(p, i) { return '<button class="shot" data-i="' + i + '" aria-label="View photo: ' + esc(label(p)) + '"><img src="' + esc(p.src) + '" alt="' + esc(label(p)) + '" loading="lazy">' + (p.caption || p.date ? '<span class="cap">' + esc(p.caption) + (p.date ? '<small>' + esc(p.date) + '</small>' : '') + '</span>' : '') + '</button>'; }
+  fetch('/api/gallery').then(function (r) { return r.ok ? r.json() : { photos: [] }; }).then(function (j) {
+    var ph = (j && j.photos) || [];
+    if (!ph.length) { document.querySelectorAll('.work-link').forEach(function (a) { a.remove(); }); return; }
+    /* Our work section */
+    var sec = document.getElementById('work'), g = document.getElementById('gallery');
+    sec.hidden = false;
+    if (ph.length < 5 || reduce) g.innerHTML = '<div class="wrap"><div class="grid-few">' + ph.map(shot).join('') + '</div></div>';
+    else {
+      var half = Math.ceil(ph.length / 2), rows = ph.length >= 10 ? [ph.slice(0, half), ph.slice(half)] : [ph];
+      g.innerHTML = '<div class="marquee">' + rows.map(function (row, r) {
+        var off = r ? half : 0, items = row.map(function (p, i) { return shot(p, i + off); }).join('');
+        return '<div class="track' + (r ? ' rev' : '') + '" style="--dur:' + Math.max(30, row.length * 7) + 's">' + items + items.replace(/<button class="shot"/g, '<button class="shot" tabindex="-1" aria-hidden="true"') + '</div>';
+      }).join('') + '</div>';
+    }
+    sec.querySelectorAll('.reveal').forEach(function (e) { e.classList.add('in'); });
+    var lb = document.getElementById('lightbox');
+    g.addEventListener('click', function (e) { var b = e.target.closest('.shot'); if (!b) return; var p = ph[+b.dataset.i];
+      lb.querySelector('img').src = p.src; lb.querySelector('img').alt = label(p); lb.querySelector('p').textContent = [p.caption, p.date].filter(Boolean).join(' · ');
+      if (lb.showModal) lb.showModal(); });
+    lb.addEventListener('click', function (e) { if (e.target === lb) lb.close(); });
+    /* floating polaroids in the hero, cycling through the photos */
+    var stage = document.getElementById('stage'), n = Math.min(3, ph.length);
+    var html = '';
+    for (var k = 0; k < n; k++) html += '<figure class="polaroid p' + (k + 1) + '"><div class="ph"><img class="on" src="' + esc(ph[k].src) + '" alt="' + esc(label(ph[k])) + '"></div><figcaption>' + esc(label(ph[k])) + '</figcaption></figure>';
+    document.getElementById('jamalCard').remove();
+    stage.insertAdjacentHTML('afterbegin', html + '<a class="badge-float" href="/learn/">' + document.querySelector('.learn-art .camel').outerHTML + 'Learn with Jamal →</a>');
+    if (ph.length > n && !reduce) {
+      var next = n, frames = stage.querySelectorAll('.polaroid'), f = 0;
+      setInterval(function () {
+        var fig = frames[f], p = ph[next], old = fig.querySelector('img.on'), img = new Image();
+        img.onload = function () { img.className = ''; fig.querySelector('.ph').appendChild(img); requestAnimationFrame(function () { requestAnimationFrame(function () { img.className = 'on'; if (old) old.className = ''; fig.querySelector('figcaption').textContent = label(p); setTimeout(function () { if (old) old.remove(); }, 1300); }); }); };
+        img.alt = label(p); img.src = p.src;
+        next = (next + 1) % ph.length; f = (f + 1) % frames.length;
+      }, 3500);
+    }
+  }).catch(function () { document.querySelectorAll('.work-link').forEach(function (a) { a.remove(); }); });
+})();
 </script>
-
 </body>
 </html>
