@@ -4,6 +4,7 @@
 import study from "../_content/study.js";
 import yusufKids from "../_content/yusuf-kids.js";
 import yusufStudy from "../_content/yusuf-study.js";
+import * as events from "../_lib/events.js";
 
 // Learning paths. Learners pick their own path on the course menu; age only decides which card is
 // marked "Recommended for you". To add a path: add its id here, add its content to CONTENT below
@@ -319,7 +320,7 @@ async function groupRemoveMember(env, id, userId) {
 }
 
 /* ---------- router ---------- */
-export async function onRequest({ request, env, params }) {
+export async function onRequest({ request, env, params, waitUntil }) {
   try {
     if (!env.DB) return fail(500, "The database is not connected yet.");
     const method = request.method;
@@ -366,8 +367,15 @@ export async function onRequest({ request, env, params }) {
       return await saveProgress(env, session, request);
     }
 
+    // Public RSVP pages (/rsvp/<slug>)
+    if (a === "events" && /^[a-z0-9-]{1,60}$/.test(b || "")) {
+      if (!c && method === "GET") return await events.publicGet(env, b);
+      if (c === "rsvp" && path.length === 3 && method === "POST") return await events.publicRsvp(env, request, b, waitUntil);
+    }
+
     if (a === "admin") {
       if (!(await getSession(env, request, "admin"))) return fail(401, "Admins only.");
+      if (b === "events") return await events.admin(env, request, method, path);
       if (b === "users" && !c && method === "GET") return await adminList(env);
       const id = /^\d+$/.test(c || "") ? +c : null;
       if (b === "users" && id) {
