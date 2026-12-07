@@ -84,6 +84,14 @@ h3.sec{font-size:1.3rem;margin:22px 0 10px}
 .btn.sm{min-height:40px;padding:6px 12px;box-shadow:none}
 .gnew{display:flex;gap:8px;flex-wrap:wrap}.gnew input{flex:1;min-width:160px}
 .gcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin-top:16px;align-items:start}
+.evform{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.evform label{display:grid;gap:4px;font-weight:800;font-size:.9rem}
+.evform .wide{grid-column:1/-1}
+textarea,select{font:inherit;color:inherit;border:2px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);width:100%}
+textarea{min-height:90px;resize:vertical}
+.linkbox{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.linkbox input{flex:1;min-width:220px;font-weight:700}
+.pillst{display:inline-block;padding:3px 10px;border-radius:999px;font-weight:800;font-size:.8rem}
+.pillst.on{background:#DDF3E8;color:#1D6B4B}.pillst.off{background:#F3E1DD;color:#8A2D1F}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:800;z-index:9}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -121,7 +129,7 @@ function showLogin(msg){
 function loadList(){
   return api("GET","admin/users").then(function(j){USERS=j.users;renderList()}).catch(function(x){if(x.message!=="401"){app.innerHTML='<div class="card login"><p class="err">'+esc(x.message)+'</p></div>'}})}
 
-function topBar(){return '<div class="top"><h1>GAIDEUS Admin</h1><span class="badge">'+USERS.length+' learner'+(USERS.length===1?'':'s')+'</span><button class="btn alt" id="grp">Groups</button><button class="btn alt" id="csv">Download CSV</button><button class="btn alt" id="out">Log out</button></div>'}
+function topBar(){return '<div class="top"><h1>GAIDEUS Admin</h1><span class="badge">'+USERS.length+' learner'+(USERS.length===1?'':'s')+'</span><button class="btn alt" id="grp">Groups</button><button class="btn alt" id="evb">Events &amp; RSVPs</button><button class="btn alt" id="csv">Download CSV</button><button class="btn alt" id="out">Log out</button></div>'}
 function stats(){
   var week=Date.now()/1000-7*86400,active=USERS.filter(function(u){return u.last_active&&u.last_active>week}).length,
       avg=USERS.length?Math.round(USERS.reduce(function(a,u){return a+u.pct},0)/USERS.length):0,
@@ -144,7 +152,7 @@ function rowsHtml(){
 function renderList(){
   app.innerHTML=topBar()+stats()+'<div class="card"><div class="tools"><input id="q" type="search" placeholder="Search by name or email" aria-label="Search learners" value="'+esc(QUERY)+'"></div><div class="tw"><table><thead><tr>'+
    COLS.map(function(c){return '<th scope="col"><button data-sort="'+c[0]+'" '+(SORT.k===c[0]?'data-dir="'+SORT.dir+'"':'')+'>'+c[1]+'</button></th>'}).join("")+'<th scope="col">Actions</th></tr></thead><tbody id="tb">'+rowsHtml()+'</tbody></table></div></div>';
-  document.getElementById("out").onclick=logout;document.getElementById("csv").onclick=exportCsv;document.getElementById("grp").onclick=loadGroups;
+  document.getElementById("out").onclick=logout;document.getElementById("csv").onclick=exportCsv;document.getElementById("grp").onclick=loadGroups;document.getElementById("evb").onclick=loadEvents;
   document.getElementById("q").oninput=function(e){QUERY=e.target.value;document.getElementById("tb").innerHTML=rowsHtml()};
   app.querySelectorAll("th button").forEach(function(b){b.onclick=function(){var k=b.dataset.sort;SORT=SORT.k===k?{k:k,dir:SORT.dir==="asc"?"desc":"asc"}:{k:k,dir:k==="name"||k==="age"?"asc":"desc"};renderList()}});
   var tb=document.getElementById("tb");
@@ -234,6 +242,57 @@ function exportCsv(){
   var head=["Name","Age","Email","Journey %","Lessons mastered","Stars","XP","Streak (days)","Last active","Joined"];
   var lines=[head.map(cell).join(",")].concat(sorted().map(function(u){return [u.name,u.age,u.email,u.pct,u.mastered,u.stars,u.xp,u.streak,u.last_active?new Date(u.last_active*1000).toISOString():"",new Date(u.created_at*1000).toISOString()].map(cell).join(",")}));
   var a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["﻿"+lines.join("\r\n")],{type:"text/csv"}));a.download="gaideus-learners-"+new Date().toISOString().slice(0,10)+".csv";document.body.appendChild(a);a.click();a.remove()}
+
+/* ---------- events & RSVPs ---------- */
+function evWhen(s){return s?new Date(s+":00Z").toLocaleString("en-US",{timeZone:"UTC",weekday:"short",month:"short",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit"}):""}
+function evLink(e){return location.origin+"/rsvp/"+e.slug}
+function evFormHtml(e){e=e||{};
+  function f(id,label,val,type,extra){return '<label'+(extra||"")+'>'+label+'<input id="'+id+'" type="'+(type||"text")+'" value="'+esc(val==null?"":val)+'"></label>'}
+  return '<div class="evform">'+f("ev-title","Title *",e.title)+f("ev-speaker","Speaker / scholar",e.speaker)+f("ev-when","Date &amp; time (Georgia time) *",e.starts_at,"datetime-local")+
+   f("ev-cap","Seat limit (0 = no limit)",e.capacity==null?0:e.capacity,"number")+f("ev-venue","Venue",e.venue)+f("ev-address","Address",e.address)+
+   (e.id?'':f("ev-slug","Link name (optional, e.g. scholar-night)",""))+
+   '<label class="wide">Details shown on the RSVP page<textarea id="ev-details">'+esc(e.details||"")+'</textarea></label></div>'}
+function evFormData(){function v(id){var el=document.getElementById(id);return el?el.value.trim():""}
+  var d={title:v("ev-title"),speaker:v("ev-speaker"),starts_at:v("ev-when").slice(0,16),capacity:+v("ev-cap")||0,venue:v("ev-venue"),address:v("ev-address"),details:document.getElementById("ev-details").value};
+  if(document.getElementById("ev-slug"))d.slug=v("ev-slug");return d}
+function loadEvents(){api("GET","admin/events").then(function(j){renderEvents(j.events)}).catch(fail)}
+function renderEvents(list){
+  var h='<div class="top"><button class="btn alt" id="bk">‹ All learners</button><h1 style="margin-left:6px">Events &amp; RSVPs</h1><button class="btn alt" id="out">Log out</button></div>'+
+   '<div class="card" style="margin-bottom:16px"><div class="tw"><table><thead><tr><th scope="col">Event</th><th scope="col">When</th><th scope="col">RSVPs</th><th scope="col">People</th><th scope="col">Status</th></tr></thead><tbody id="evtb">'+
+   (list.length?list.map(function(e){return '<tr tabindex="0" data-ev="'+e.id+'"><td class="who"><b>'+esc(e.title)+'</b><small>'+esc(e.speaker||"")+'</small></td><td>'+esc(evWhen(e.starts_at))+'</td><td>'+e.rsvps+'</td><td>'+e.people+(e.capacity?' / '+e.capacity:'')+'</td><td><span class="pillst '+(e.open?'on">Open':'off">Closed')+'</span></td></tr>'}).join(""):'<tr><td colspan="5" class="muted">No events yet. Create one below.</td></tr>')+
+   '</tbody></table></div></div>'+
+   '<section class="card"><h2 style="font-size:1.3rem;margin-bottom:10px">New event</h2>'+evFormHtml()+'<div style="margin-top:14px"><button class="btn" id="evnew">Create event &amp; RSVP link</button></div></section>';
+  app.innerHTML=h;
+  document.getElementById("bk").onclick=loadList;document.getElementById("out").onclick=logout;
+  var tb=document.getElementById("evtb");
+  tb.onclick=function(e){var tr=e.target.closest("tr[data-ev]");if(tr)openEvent(+tr.dataset.ev)};
+  tb.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){var tr=e.target.closest("tr[data-ev]");if(tr){e.preventDefault();openEvent(+tr.dataset.ev)}}};
+  document.getElementById("evnew").onclick=function(){var b=this;b.disabled=true;
+    api("POST","admin/events",evFormData()).then(function(j){toast("Event created.");openEvent(j.id)}).catch(function(x){b.disabled=false;fail(x)})}}
+function openEvent(id){api("GET","admin/events/"+id+"/rsvps").then(function(j){renderEvent(j.event,j.rsvps)}).catch(fail)}
+function renderEvent(e,rs){
+  var people=rs.reduce(function(a,r){return a+r.guests},0);
+  function t(n,l){return '<div class="card stat"><b>'+esc(n)+'</b><span>'+l+'</span></div>'}
+  var h='<div class="top"><button class="btn alt" id="bk">‹ All events</button><h1 style="margin-left:6px">'+esc(e.title)+'</h1><span class="pillst '+(e.open?'on">Open':'off">Closed')+'</span></div>'+
+   '<div class="card" style="margin-bottom:16px"><div class="muted" style="font-weight:800;margin-bottom:6px">RSVP link to share</div><div class="linkbox"><input id="evlink" readonly value="'+esc(evLink(e))+'"><button class="btn" id="cp">Copy link</button><a class="btn alt" href="'+esc(evLink(e))+'" target="_blank" rel="noopener">Open page</a></div></div>'+
+   '<div class="stats">'+t(rs.length,"RSVPs")+t(people+(e.capacity?' / '+e.capacity:''),e.capacity?"People / seats":"People coming")+t(evWhen(e.starts_at),"When")+'</div>'+
+   '<div class="card" style="margin:16px 0"><div class="tools" style="justify-content:space-between"><h2 style="font-size:1.2rem">Who’s coming</h2><button class="btn alt" id="evcsv"'+(rs.length?'':' disabled')+'>Download CSV</button></div><div class="tw"><table><thead><tr><th scope="col">Name</th><th scope="col">Email</th><th scope="col">Phone</th><th scope="col">People</th><th scope="col">Note</th><th scope="col">RSVP’d</th><th scope="col">Actions</th></tr></thead><tbody id="rtb">'+
+   (rs.length?rs.map(function(r){return '<tr><td><b>'+esc(r.name)+'</b></td><td>'+esc(r.email)+'</td><td>'+esc(r.phone)+'</td><td>'+r.guests+'</td><td>'+esc(r.note||"")+'</td><td>'+esc(fmt(r.created_at))+'</td><td><button class="btn danger sm" data-rdel="'+r.id+'">Remove</button></td></tr>'}).join(""):'<tr><td colspan="7" class="muted">No RSVPs yet. Share the link above.</td></tr>')+
+   '</tbody></table></div></div>'+
+   '<section class="card"><h2 style="font-size:1.2rem;margin-bottom:10px">Edit event</h2>'+evFormHtml(e)+
+   '<div class="actions" style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="evsave">Save changes</button><button class="btn alt" id="evtoggle">'+(e.open?'Close RSVPs':'Reopen RSVPs')+'</button><button class="btn danger" id="evdel">Delete event</button></div></section>';
+  app.innerHTML=h;
+  document.getElementById("bk").onclick=loadEvents;
+  document.getElementById("cp").onclick=function(){var i=document.getElementById("evlink");i.select();(navigator.clipboard?navigator.clipboard.writeText(i.value):Promise.reject()).then(function(){toast("Link copied.")}).catch(function(){document.execCommand("copy");toast("Link copied.")})};
+  document.getElementById("evcsv").onclick=function(){
+    var head=["Name","Email","Phone","People","Note","RSVP'd","Updated"];
+    var lines=[head.map(cell).join(",")].concat(rs.map(function(r){return [r.name,r.email,r.phone,r.guests,r.note,new Date(r.created_at*1000).toISOString(),new Date(r.updated_at*1000).toISOString()].map(cell).join(",")}));
+    var a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["﻿"+lines.join("\r\n")],{type:"text/csv"}));a.download="rsvps-"+e.slug+".csv";document.body.appendChild(a);a.click();a.remove()};
+  document.getElementById("rtb").onclick=function(ev){var b=ev.target.closest("[data-rdel]");if(!b)return;var r=rs.filter(function(x){return x.id===+b.dataset.rdel})[0];
+    if(r&&confirm("Remove "+r.name+"’s RSVP?"))api("DELETE","admin/events/"+e.id+"/rsvps/"+r.id).then(function(){toast("RSVP removed.");openEvent(e.id)}).catch(fail)};
+  document.getElementById("evsave").onclick=function(){api("PATCH","admin/events/"+e.id,evFormData()).then(function(){toast("Saved.");openEvent(e.id)}).catch(fail)};
+  document.getElementById("evtoggle").onclick=function(){api("PATCH","admin/events/"+e.id,{open:!e.open}).then(function(){toast(e.open?"RSVPs closed.":"RSVPs reopened.");openEvent(e.id)}).catch(fail)};
+  document.getElementById("evdel").onclick=function(){if(confirm("Delete “"+e.title+"” and all "+rs.length+" RSVPs? This can’t be undone."))api("DELETE","admin/events/"+e.id).then(function(){toast("Event deleted.");loadEvents()}).catch(fail)}}
 
 /* ---------- start ---------- */
 fetch("/api/me?as=admin",{credentials:"same-origin"}).then(function(r){return r.json()}).then(function(d){

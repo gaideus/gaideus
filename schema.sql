@@ -61,3 +61,17 @@ CREATE TABLE IF NOT EXISTS contact_messages (   -- messages from the /contact/ f
   id INTEGER PRIMARY KEY AUTOINCREMENT, first_name TEXT NOT NULL, last_name TEXT, email TEXT NOT NULL,
   subject TEXT, message TEXT NOT NULL, ip TEXT, emailed INTEGER NOT NULL DEFAULT 0, created_at INTEGER NOT NULL
 );
+
+CREATE TABLE IF NOT EXISTS events (            -- events people RSVP to at /rsvp/<slug>
+  id INTEGER PRIMARY KEY AUTOINCREMENT, slug TEXT NOT NULL UNIQUE, title TEXT NOT NULL, speaker TEXT,
+  starts_at TEXT NOT NULL, venue TEXT, address TEXT, details TEXT,
+  capacity INTEGER NOT NULL DEFAULT 0, open INTEGER NOT NULL DEFAULT 1, created_at INTEGER NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS rsvps (
+  id INTEGER PRIMARY KEY AUTOINCREMENT, event_id INTEGER NOT NULL REFERENCES events(id) ON DELETE CASCADE,
+  name TEXT NOT NULL, email TEXT NOT NULL, phone TEXT NOT NULL, guests INTEGER NOT NULL DEFAULT 1, note TEXT,
+  ip TEXT, created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL, UNIQUE (event_id, email)
+);
+
+CREATE INDEX IF NOT EXISTS idx_rsvps_event ON rsvps(event_id);
