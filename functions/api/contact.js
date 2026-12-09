@@ -2,7 +2,7 @@
 // Email goes through Resend (resend.com). Settings (Cloudflare Pages > Settings > Variables and Secrets):
 //   RESEND_API_KEY  (secret, required to send email)
 //   CONTACT_TO      optional, default info@gaideus.org
-//   CONTACT_FROM    optional, default "GAIDEUS Website <website@gaideus.org>" (its domain must be verified in Resend)
+//   CONTACT_FROM    optional, default "GAIDEUS Website <support@gaideus.org>" (its domain must be verified in Resend)
 // Without RESEND_API_KEY the message is still saved, so nothing is lost.
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -23,7 +23,7 @@ async function sendEmail(env, m) {
     method: "POST",
     headers: { authorization: "Bearer " + env.RESEND_API_KEY, "content-type": "application/json" },
     body: JSON.stringify({
-      from: env.CONTACT_FROM || "GAIDEUS Website <website@gaideus.org>",
+      from: env.CONTACT_FROM || "GAIDEUS Website <support@gaideus.org>",
       to: [env.CONTACT_TO || "info@gaideus.org"],
       reply_to: m.email,
       subject: `Website: ${m.subject || "Message"} from ${name}`,

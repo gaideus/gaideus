@@ -1,4 +1,5 @@
 // Events and RSVPs: public RSVP pages at /rsvp/<slug>, and the "Events & RSVPs" screens in /admin/.
+// Confirmation emails go out from support@gaideus.org (set RSVP_FROM in Cloudflare to change it); replies go back to that address.
 // Tables are created on first use, so no manual database step is needed (they are also in schema.sql).
 
 const now = () => Math.floor(Date.now() / 1000);
@@ -70,7 +71,7 @@ async function sendConfirmation(env, e, r) {
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: { authorization: "Bearer " + env.RESEND_API_KEY, "content-type": "application/json" },
-      body: JSON.stringify({ from: env.CONTACT_FROM || "GAIDEUS Website <website@gaideus.org>", to: [r.email], reply_to: env.CONTACT_TO || "info@gaideus.org", subject: "You're registered: " + e.title, text }),
+      body: JSON.stringify({ from: env.RSVP_FROM || "GAIDEUS <support@gaideus.org>", to: [r.email], subject: "You're registered: " + e.title, text }),
     });
     if (!res.ok) console.log("Resend error", res.status, (await res.text()).slice(0, 300));
   } catch (err) { console.log("confirmation failed", err.message); }
