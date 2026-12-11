@@ -371,7 +371,7 @@ footer nav a:hover{color:#fff}
                : '<div class="zid"><b id="zid">' + esc(e.zelle) + '</b><button type="button" class="btn zcopy" id="zcopy">Copy</button></div><p class="sub" style="margin:10px 0 0">' + (e.zelle_qr ? 'Or open' : 'Open') + ' your bank app, choose <b>Zelle</b>, and send to the ' + (/@/.test(e.zelle) ? 'email' : 'number') + ' above.</p>') +
         '</div>';
     }
-    box.innerHTML = '<div class="rsvp-grid">' + info + '<div class="rcol">' + right + zbox + '</div></div>';
+    box.innerHTML = '<div class="rsvp-grid">' + (zbox ? '<div class="rcol">' + zbox + info + '</div>' : info) + right + '</div>';
     function wireCopy() {
       var zc = document.getElementById('zcopy');
       if (zc) zc.onclick = function () { var t = document.getElementById('zid').textContent; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { zc.textContent = 'Copied ✓'; }).catch(function () { var r = document.createRange(); r.selectNodeContents(document.getElementById('zid')); var sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); zc.textContent = 'Selected – copy it'; }); setTimeout(function () { zc.textContent = 'Copy'; }, 2500); };
