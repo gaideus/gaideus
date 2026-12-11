@@ -237,7 +237,7 @@ footer nav a:hover{color:#fff}
 .rsvp-grid.after{align-items:stretch}
 .rsvp-grid.solo{grid-template-columns:minmax(0,620px);justify-content:center}
 .zhot{background:#0F3D33;border:0;color:#fff;box-shadow:0 30px 60px -24px rgba(9,40,33,.7)}
-.zelle.zhot h3{color:#fff;font-size:22px}
+.zelle.zhot h3{color:#D9B25F}
 .zelle.zhot .zmark{background:#D9B25F;color:#0F3D33}
 .zelle.zhot .sub{color:rgba(255,255,255,.86)}
 .zelle.zhot .sub b{color:#fff}
@@ -258,7 +258,10 @@ footer nav a:hover{color:#fff}
 .zmark{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:#6D1ED4;color:#fff;font-weight:800;font-size:17px}
 .zbtn{background:#6D1ED4;color:#fff;width:100%;justify-content:center;border-radius:14px}
 .zbtn:hover{background:#5A17B3}
-.znote{margin-bottom:16px}
+.zelle h3{justify-content:center;font-size:14px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}
+.zelle h3 .zmark{width:24px;height:24px;font-size:13px;border-radius:7px}
+.zelle .sub.znote{font-size:18px;font-weight:700;line-height:1.5;color:var(--ink);margin-bottom:18px}
+.zelle.zhot .sub.znote{color:#fff}
 .zbody{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;margin-bottom:18px}
 .zqr img{display:block;width:230px;height:230px;object-fit:contain;background:#fff;border-radius:16px;border:1px solid #E3EDF3;padding:10px}
 .zside{display:grid;gap:10px;align-content:center}
@@ -359,12 +362,12 @@ footer nav a:hover{color:#fff}
       var isUrl = /^https:\/\//i.test(e.zelle);
       var side = (e.zelle_name ? '<p class="zline"><span>Recipient</span><b>' + esc(e.zelle_name) + '</b></p>' : '') +
         '<p class="zline"><span>Memo</span><b>' + esc(e.title) + ' – your name</b></p>';
-      zbox = '<div class="panel zelle"><h3><span class="zmark">Z</span> Pay with Zelle</h3>' + (e.pay_note ? '<p class="sub znote">' + esc(e.pay_note) + '</p>' : '') +
+      zbox = '<div class="panel zelle"><h3><span class="zmark">Z</span> Support with Zelle</h3>' + (e.pay_note ? '<p class="sub znote">' + esc(e.pay_note) + '</p>' : '') +
         (e.zelle_qr
           ? '<div class="zbody"><div class="zqr"><img src="' + esc(e.zelle_qr) + '" alt="Zelle QR code for ' + esc(e.zelle_name || 'GAIDEUS') + '"></div>' +
             '<div class="zside"><p class="zscan">Scan this code with the Zelle QR scanner in your bank app.</p>' + side + '</div></div>'
           : '<div class="zside" style="margin-bottom:14px">' + side + '</div>') +
-        (!e.zelle ? '' : isUrl ? '<a class="btn zbtn" href="' + esc(e.zelle) + '" target="_blank" rel="noopener">Pay with Zelle →</a>'
+        (!e.zelle ? '' : isUrl ? '<a class="btn zbtn" href="' + esc(e.zelle) + '" target="_blank" rel="noopener">Support with Zelle →</a>'
                : '<div class="zid"><b id="zid">' + esc(e.zelle) + '</b><button type="button" class="btn zcopy" id="zcopy">Copy</button></div><p class="sub" style="margin:10px 0 0">' + (e.zelle_qr ? 'Or open' : 'Open') + ' your bank app, choose <b>Zelle</b>, and send to the ' + (/@/.test(e.zelle) ? 'email' : 'number') + ' above.</p>') +
         '</div>';
     }
