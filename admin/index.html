@@ -92,6 +92,7 @@ textarea{min-height:90px;resize:vertical}
 .linkbox{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.linkbox input{flex:1;min-width:220px;font-weight:700}
 .pillst{display:inline-block;padding:3px 10px;border-radius:999px;font-weight:800;font-size:.8rem}
 .pillst.on{background:#DDF3E8;color:#1D6B4B}.pillst.off{background:#F3E1DD;color:#8A2D1F}
+.qrrow{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.qrprev{width:120px;height:120px;border:2px dashed var(--line);border-radius:14px;display:grid;place-items:center;overflow:hidden;background:#fff}.qrprev img{width:100%;height:100%;object-fit:contain}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:800;z-index:9}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -254,9 +255,22 @@ function evFormHtml(e){e=e||{};
    '<label class="wide">Details shown on the RSVP page<textarea id="ev-details">'+esc(e.details||"")+'</textarea></label>'+
    '<h3 class="wide" style="font-size:1.05rem;margin-top:6px">Zelle (optional)</h3>'+
    f("ev-zelle","Zelle link, or Zelle email / phone",e.zelle,"text",' class="wide"')+f("ev-zname","Name shown in Zelle (e.g. GAIDEUS INC)",e.zelle_name)+f("ev-paynote","Payment note (e.g. Suggested donation $10 per person)",e.pay_note)+
-   '<p class="muted wide" style="margin:0;font-size:.85rem">Leave the Zelle box empty to hide the Zelle section on the RSVP page.</p></div>'}
+   '<div class="wide qrrow"><div class="qrprev" id="qrprev">'+(e.zelle_qr?'<img src="'+esc(e.zelle_qr)+'" alt="Zelle QR code">':'<span class="muted">No QR</span>')+'</div>'+
+   '<div style="display:grid;gap:8px"><b style="font-size:.9rem">Zelle QR code (optional)</b><span class="muted" style="font-size:.85rem">In your bank app open Zelle, find “My QR code”, save it as a picture, then upload it here (PNG or JPG).</span>'+
+   '<div style="display:flex;gap:8px;flex-wrap:wrap"><label class="btn alt sm" style="cursor:pointer">Upload QR image<input type="file" id="ev-qr" accept="image/png,image/jpeg,image/webp" hidden></label>'+
+   '<button type="button" class="btn alt sm" id="ev-qrrm"'+(e.zelle_qr?'':' hidden')+'>Remove QR</button></div></div></div>'+
+   '<p class="muted wide" style="margin:0;font-size:.85rem">Leave the Zelle fields and QR empty to hide the Zelle section on the RSVP page.</p></div>'}
+var QR_PENDING; /* undefined = unchanged, "" = remove, data URL = new image */
+function wireQr(){QR_PENDING=undefined;var inp=document.getElementById("ev-qr"),rm=document.getElementById("ev-qrrm"),pv=document.getElementById("qrprev");if(!inp)return;
+  inp.onchange=function(){var f=inp.files[0];inp.value="";if(!f)return;if(!/^image\/(png|jpeg|webp)$/.test(f.type)){toast("Please choose a PNG or JPG image.");return}
+    var url=URL.createObjectURL(f),img=new Image();img.onload=function(){URL.revokeObjectURL(url);var k=Math.min(1,800/Math.max(img.width,img.height)),c=document.createElement("canvas");
+      c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);
+      var d=c.toDataURL("image/png");if(d.length>1300000)d=c.toDataURL("image/jpeg",0.92);if(d.length>1300000){toast("That image is too large. Please use a smaller one.");return}
+      QR_PENDING=d;pv.innerHTML='<img src="'+d+'" alt="Zelle QR code">';rm.hidden=false;toast("QR ready. Click Save/Create to keep it.")};
+    img.onerror=function(){toast("That image couldn’t be read.")};img.src=url};
+  rm.onclick=function(){QR_PENDING="";pv.innerHTML='<span class="muted">No QR</span>';rm.hidden=true;toast("QR will be removed when you save.")}}
 function evFormData(){function v(id){var el=document.getElementById(id);return el?el.value.trim():""}
-  var d={title:v("ev-title"),speaker:v("ev-speaker"),starts_at:v("ev-when").slice(0,16),capacity:+v("ev-cap")||0,venue:v("ev-venue"),address:v("ev-address"),details:document.getElementById("ev-details").value,zelle:v("ev-zelle"),zelle_name:v("ev-zname"),pay_note:v("ev-paynote")};
+  var d={title:v("ev-title"),speaker:v("ev-speaker"),starts_at:v("ev-when").slice(0,16),capacity:+v("ev-cap")||0,venue:v("ev-venue"),address:v("ev-address"),details:document.getElementById("ev-details").value,zelle:v("ev-zelle"),zelle_name:v("ev-zname"),pay_note:v("ev-paynote")};if(QR_PENDING!==undefined)d.zelle_qr=QR_PENDING;
   if(document.getElementById("ev-slug"))d.slug=v("ev-slug");return d}
 function loadEvents(){api("GET","admin/events").then(function(j){renderEvents(j.events)}).catch(fail)}
 function renderEvents(list){
@@ -266,7 +280,7 @@ function renderEvents(list){
    '</tbody></table></div></div>'+
    '<section class="card"><h2 style="font-size:1.3rem;margin-bottom:10px">New event</h2>'+evFormHtml()+'<div style="margin-top:14px"><button class="btn" id="evnew">Create event &amp; RSVP link</button></div></section>';
   app.innerHTML=h;
-  document.getElementById("bk").onclick=loadList;document.getElementById("out").onclick=logout;
+  document.getElementById("bk").onclick=loadList;document.getElementById("out").onclick=logout;wireQr();
   var tb=document.getElementById("evtb");
   tb.onclick=function(e){var tr=e.target.closest("tr[data-ev]");if(tr)openEvent(+tr.dataset.ev)};
   tb.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){var tr=e.target.closest("tr[data-ev]");if(tr){e.preventDefault();openEvent(+tr.dataset.ev)}}};
@@ -288,7 +302,7 @@ function renderEvent(e,rs){
    '<section class="card"><h2 style="font-size:1.2rem;margin-bottom:10px">Edit event</h2>'+evFormHtml(e)+
    '<div class="actions" style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="evsave">Save changes</button><button class="btn alt" id="evtoggle">'+(e.open?'Close RSVPs':'Reopen RSVPs')+'</button><button class="btn danger" id="evdel">Delete event</button></div></section>';
   app.innerHTML=h;
-  document.getElementById("bk").onclick=loadEvents;
+  document.getElementById("bk").onclick=loadEvents;wireQr();
   document.getElementById("cp").onclick=function(){var i=document.getElementById("evlink");i.select();(navigator.clipboard?navigator.clipboard.writeText(i.value):Promise.reject()).then(function(){toast("Link copied.")}).catch(function(){document.execCommand("copy");toast("Link copied.")})};
   document.getElementById("evcsv").onclick=function(){
     var head=["Name","Email","Phone","People","Note","RSVP'd","Updated"];

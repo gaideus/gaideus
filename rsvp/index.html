@@ -239,6 +239,7 @@ footer nav a:hover{color:#fff}
 .zmark{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:#6D1ED4;color:#fff;font-weight:800;font-size:17px}
 .zbtn{background:#6D1ED4;color:#fff;width:100%;justify-content:center;border-radius:14px}
 .zbtn:hover{background:#5A17B3}
+.zqr{display:grid;justify-items:center;gap:8px;margin:4px 0 14px}.zqr img{width:200px;height:200px;object-fit:contain;background:#fff;border-radius:14px;border:1px solid #E5D6FA;padding:8px}.zqr span{font-size:13px;color:var(--muted)}
 .zid{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#F6F0FE;border-radius:14px;padding:10px 12px}
 .zid b{flex:1;min-width:0;overflow-wrap:anywhere;font-size:16px;color:#2A0F5C}
 .zcopy{background:#6D1ED4;color:#fff;padding:8px 16px;min-height:0;border-radius:10px}
@@ -329,10 +330,11 @@ footer nav a:hover{color:#fff}
       '<p class="form-err" id="rerr" role="alert" hidden></p><button class="btn btn-teal submit" id="rs" type="submit">RSVP now</button>' +
       '<p class="sub" style="margin:12px 0 0;font-size:12.5px">We use your details only for this event. See our <a href="/gaideus_privacy_policy.html">Privacy Policy</a>.</p></form></div>';
     var zbox = '';
-    if (e.zelle) {
+    if (e.zelle || e.zelle_qr) {
       var isUrl = /^https:\/\//i.test(e.zelle);
       zbox = '<div class="panel zelle"><h3><span class="zmark">Z</span> Pay with Zelle</h3>' + (e.pay_note ? '<p class="sub" style="margin-bottom:12px">' + esc(e.pay_note) + '</p>' : '') +
-        (isUrl ? '<a class="btn zbtn" href="' + esc(e.zelle) + '" target="_blank" rel="noopener">Pay with Zelle →</a>'
+        (e.zelle_qr ? '<div class="zqr"><img src="' + esc(e.zelle_qr) + '" alt="Zelle QR code for ' + esc(e.zelle_name || 'GAIDEUS') + '"><span>Scan with your bank app\u2019s Zelle QR scanner</span></div>' : '') +
+        (!e.zelle ? '' : isUrl ? '<a class="btn zbtn" href="' + esc(e.zelle) + '" target="_blank" rel="noopener">Pay with Zelle →</a>'
                : '<div class="zid"><b id="zid">' + esc(e.zelle) + '</b><button type="button" class="btn zcopy" id="zcopy">Copy</button></div><p class="sub" style="margin:10px 0 0">Open your bank app, choose <b>Zelle</b>, and send to the ' + (/@/.test(e.zelle) ? 'email' : 'number') + ' above.</p>') +
         (e.zelle_name ? '<p class="sub" style="margin:10px 0 0">Recipient: <b>' + esc(e.zelle_name) + '</b></p>' : '') +
         '<p class="sub" style="margin:6px 0 0">In the memo, please write: <b>' + esc(e.title) + ' – your name</b></p></div>';
