@@ -233,6 +233,15 @@ footer nav a:hover{color:#fff}
 .done{text-align:center;padding:10px 4px}
 .done h3{font-family:"Fraunces",serif;font-size:26px;color:#1D8E68;margin-bottom:8px}
 .done .cal{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.rcol{display:grid;gap:20px}
+.zelle{border:2px solid #E5D6FA}
+.zelle h3{display:flex;align-items:center;gap:10px;color:#4B1A9E}
+.zmark{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:#6D1ED4;color:#fff;font-weight:800;font-size:17px}
+.zbtn{background:#6D1ED4;color:#fff;width:100%;justify-content:center;border-radius:14px}
+.zbtn:hover{background:#5A17B3}
+.zid{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#F6F0FE;border-radius:14px;padding:10px 12px}
+.zid b{flex:1;min-width:0;overflow-wrap:anywhere;font-size:16px;color:#2A0F5C}
+.zcopy{background:#6D1ED4;color:#fff;padding:8px 16px;min-height:0;border-radius:10px}
 .note-box{background:#fff;border-radius:26px;padding:40px 30px;box-shadow:var(--shadow);text-align:center;max-width:620px;margin:0 auto}
 .note-box h1{font-size:30px;margin-bottom:10px}
 </style>
@@ -319,7 +328,18 @@ footer nav a:hover{color:#fff}
       '<div class="hp" aria-hidden="true"><label for="rw">Website</label><input id="rw" tabindex="-1" autocomplete="off"></div>' +
       '<p class="form-err" id="rerr" role="alert" hidden></p><button class="btn btn-teal submit" id="rs" type="submit">RSVP now</button>' +
       '<p class="sub" style="margin:12px 0 0;font-size:12.5px">We use your details only for this event. See our <a href="/gaideus_privacy_policy.html">Privacy Policy</a>.</p></form></div>';
-    box.innerHTML = '<div class="rsvp-grid">' + info + right + '</div>';
+    var zbox = '';
+    if (e.zelle) {
+      var isUrl = /^https:\/\//i.test(e.zelle);
+      zbox = '<div class="panel zelle"><h3><span class="zmark">Z</span> Pay with Zelle</h3>' + (e.pay_note ? '<p class="sub" style="margin-bottom:12px">' + esc(e.pay_note) + '</p>' : '') +
+        (isUrl ? '<a class="btn zbtn" href="' + esc(e.zelle) + '" target="_blank" rel="noopener">Pay with Zelle →</a>'
+               : '<div class="zid"><b id="zid">' + esc(e.zelle) + '</b><button type="button" class="btn zcopy" id="zcopy">Copy</button></div><p class="sub" style="margin:10px 0 0">Open your bank app, choose <b>Zelle</b>, and send to the ' + (/@/.test(e.zelle) ? 'email' : 'number') + ' above.</p>') +
+        (e.zelle_name ? '<p class="sub" style="margin:10px 0 0">Recipient: <b>' + esc(e.zelle_name) + '</b></p>' : '') +
+        '<p class="sub" style="margin:6px 0 0">In the memo, please write: <b>' + esc(e.title) + ' – your name</b></p></div>';
+    }
+    box.innerHTML = '<div class="rsvp-grid">' + info + '<div class="rcol">' + right + zbox + '</div></div>';
+    var zc = document.getElementById('zcopy');
+    if (zc) zc.onclick = function () { var t = document.getElementById('zid').textContent; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { zc.textContent = 'Copied ✓'; }).catch(function () { var r = document.createRange(); r.selectNodeContents(document.getElementById('zid')); var sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); zc.textContent = 'Selected – copy it'; }); setTimeout(function () { zc.textContent = 'Copy'; }, 2500); };
     var f = document.getElementById('rf'); if (!f) return;
     f.onsubmit = function (ev) {
       ev.preventDefault();

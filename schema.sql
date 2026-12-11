@@ -65,7 +65,8 @@ CREATE TABLE IF NOT EXISTS contact_messages (   -- messages from the /contact/ f
 CREATE TABLE IF NOT EXISTS events (            -- events people RSVP to at /rsvp/<slug>
   id INTEGER PRIMARY KEY AUTOINCREMENT, slug TEXT NOT NULL UNIQUE, title TEXT NOT NULL, speaker TEXT,
   starts_at TEXT NOT NULL, venue TEXT, address TEXT, details TEXT,
-  capacity INTEGER NOT NULL DEFAULT 0, open INTEGER NOT NULL DEFAULT 1, created_at INTEGER NOT NULL
+  capacity INTEGER NOT NULL DEFAULT 0, open INTEGER NOT NULL DEFAULT 1, created_at INTEGER NOT NULL,
+  zelle TEXT, zelle_name TEXT, pay_note TEXT     -- optional "Pay with Zelle" box on the RSVP page
 );
 
 CREATE TABLE IF NOT EXISTS rsvps (

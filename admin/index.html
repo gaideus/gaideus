@@ -251,9 +251,12 @@ function evFormHtml(e){e=e||{};
   return '<div class="evform">'+f("ev-title","Title *",e.title)+f("ev-speaker","Speaker / scholar",e.speaker)+f("ev-when","Date &amp; time (Georgia time) *",e.starts_at,"datetime-local")+
    f("ev-cap","Seat limit (0 = no limit)",e.capacity==null?0:e.capacity,"number")+f("ev-venue","Venue",e.venue)+f("ev-address","Address",e.address)+
    (e.id?'':f("ev-slug","Link name (optional, e.g. scholar-night)",""))+
-   '<label class="wide">Details shown on the RSVP page<textarea id="ev-details">'+esc(e.details||"")+'</textarea></label></div>'}
+   '<label class="wide">Details shown on the RSVP page<textarea id="ev-details">'+esc(e.details||"")+'</textarea></label>'+
+   '<h3 class="wide" style="font-size:1.05rem;margin-top:6px">Zelle (optional)</h3>'+
+   f("ev-zelle","Zelle link, or Zelle email / phone",e.zelle,"text",' class="wide"')+f("ev-zname","Name shown in Zelle (e.g. GAIDEUS INC)",e.zelle_name)+f("ev-paynote","Payment note (e.g. Suggested donation $10 per person)",e.pay_note)+
+   '<p class="muted wide" style="margin:0;font-size:.85rem">Leave the Zelle box empty to hide the Zelle section on the RSVP page.</p></div>'}
 function evFormData(){function v(id){var el=document.getElementById(id);return el?el.value.trim():""}
-  var d={title:v("ev-title"),speaker:v("ev-speaker"),starts_at:v("ev-when").slice(0,16),capacity:+v("ev-cap")||0,venue:v("ev-venue"),address:v("ev-address"),details:document.getElementById("ev-details").value};
+  var d={title:v("ev-title"),speaker:v("ev-speaker"),starts_at:v("ev-when").slice(0,16),capacity:+v("ev-cap")||0,venue:v("ev-venue"),address:v("ev-address"),details:document.getElementById("ev-details").value,zelle:v("ev-zelle"),zelle_name:v("ev-zname"),pay_note:v("ev-paynote")};
   if(document.getElementById("ev-slug"))d.slug=v("ev-slug");return d}
 function loadEvents(){api("GET","admin/events").then(function(j){renderEvents(j.events)}).catch(fail)}
 function renderEvents(list){
