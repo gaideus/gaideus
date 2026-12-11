@@ -14,7 +14,7 @@ const isUnique = (e) => /UNIQUE/i.test(String(e && e.message));
 
 async function body(request) {
   const text = await request.text();
-  if (text.length > 20000) throw fail(413, "Too much text.");
+  if (text.length > 1600000) throw fail(413, "That is too large. Please use a smaller QR image.");
   try { return JSON.parse(text || "{}"); } catch { throw fail(400, "Bad request."); }
 }
 
@@ -33,7 +33,7 @@ async function ensure(db) {
     db.prepare("CREATE INDEX IF NOT EXISTS idx_rsvps_event ON rsvps(event_id)"),
   ]);
   // Zelle payment fields, added after the first release; ADD COLUMN fails harmlessly once they exist.
-  for (const col of ["zelle TEXT", "zelle_name TEXT", "pay_note TEXT"]) {
+  for (const col of ["zelle TEXT", "zelle_name TEXT", "pay_note TEXT", "zelle_qr TEXT"]) {
     try { await db.prepare("ALTER TABLE events ADD COLUMN " + col).run(); } catch (err) { if (!/duplicate column/i.test(String(err && err.message))) throw err; }
   }
   ready = true;
@@ -58,6 +58,7 @@ function eventFields(b, partial) {
   }
   if (has("zelle_name")) e.zelle_name = line(b.zelle_name, 80);
   if (has("pay_note")) e.pay_note = line(b.pay_note, 200);
+  if (has("zelle_qr")) e.zelle_qr = qrData(b.zelle_qr);
   return e;
 }
 
@@ -66,9 +67,24 @@ async function headcount(db, eventId, exceptEmail = "") {
   return { people: r?.n || 0, rsvps: r?.c || 0 };
 }
 
+// The Zelle QR is stored as a data URL (PNG/JPEG/WebP, under ~1 MB) and served from /api/events/<slug>/zelle-qr.
+const QR_RE = /^data:image\/(png|jpeg|webp);base64,([A-Za-z0-9+/]+={0,2})$/;
+function qrData(v) {
+  const s = String(v ?? "");
+  if (!s) return "";
+  const m = s.match(QR_RE);
+  if (!m || s.length > 1400000) throw fail(400, "Please upload a PNG or JPG image under 1 MB.");
+  let bytes;
+  try { bytes = atob(m[2].slice(0, 16)); } catch { throw fail(400, "That image file looks damaged."); }
+  const ok = m[1] === "png" ? bytes.startsWith("\x89PNG") : m[1] === "jpeg" ? bytes.startsWith("\xFF\xD8") : bytes.startsWith("RIFF");
+  if (!ok) throw fail(400, "That image file looks damaged.");
+  return s;
+}
+const qrVersion = (q) => { let h = 0; for (let i = 0; i < q.length; i += 97) h = (h * 31 + q.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + q.length.toString(36); };
+
 const publicEvent = (e, people) => ({
   slug: e.slug, title: e.title, speaker: e.speaker, starts_at: e.starts_at, venue: e.venue, address: e.address,
-  details: e.details, zelle: e.zelle || "", zelle_name: e.zelle_name || "", pay_note: e.pay_note || "", open: !!e.open, full: e.capacity > 0 && people >= e.capacity,
+  details: e.details, zelle: e.zelle || "", zelle_name: e.zelle_name || "", pay_note: e.pay_note || "", zelle_qr: e.zelle_qr ? "/api/events/" + e.slug + "/zelle-qr?v=" + qrVersion(e.zelle_qr) : "", open: !!e.open, full: e.capacity > 0 && people >= e.capacity,
   spots_left: e.capacity > 0 ? Math.max(0, e.capacity - people) : null,
 });
 
@@ -88,6 +104,16 @@ async function sendConfirmation(env, e, r) {
 }
 
 /* ---------- public ---------- */
+export async function publicQr(env, slug) {
+  await ensure(env.DB);
+  const e = await env.DB.prepare("SELECT zelle_qr FROM events WHERE slug = ?").bind(slug).first();
+  const m = e && e.zelle_qr && String(e.zelle_qr).match(QR_RE);
+  if (!m) return new Response("Not found", { status: 404 });
+  const bin = atob(m[2]), buf = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) buf[i] = bin.charCodeAt(i);
+  return new Response(buf, { headers: { "content-type": "image/" + m[1], "cache-control": "public, max-age=86400", "x-content-type-options": "nosniff" } });
+}
+
 export async function publicGet(env, slug) {
   await ensure(env.DB);
   const e = await env.DB.prepare("SELECT * FROM events WHERE slug = ?").bind(slug).first();
@@ -147,7 +173,7 @@ export async function admin(env, request, method, path) {
   if (path.length === 2 && method === "GET") {
     const { results } = await db.prepare(`SELECT e.*, COUNT(r.id) AS rsvps, COALESCE(SUM(r.guests),0) AS people
       FROM events e LEFT JOIN rsvps r ON r.event_id = e.id GROUP BY e.id ORDER BY e.starts_at DESC`).all();
-    return json({ events: results });
+    return json({ events: results.map((e) => ({ ...e, zelle_qr: e.zelle_qr ? 1 : 0 })) });
   }
   if (path.length === 2 && method === "POST") {
     const b = await body(request);
@@ -156,8 +182,8 @@ export async function admin(env, request, method, path) {
     for (let i = 0; i < 20; i++) {
       const s = i ? slug + "-" + (i + 1) : slug;
       try {
-        const r = await db.prepare(`INSERT INTO events (slug, title, speaker, starts_at, venue, address, details, capacity, zelle, zelle_name, pay_note, open, created_at)
-          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?)`).bind(s, e.title, e.speaker, e.starts_at, e.venue, e.address, e.details, e.capacity, e.zelle || "", e.zelle_name || "", e.pay_note || "", now()).run();
+        const r = await db.prepare(`INSERT INTO events (slug, title, speaker, starts_at, venue, address, details, capacity, zelle, zelle_name, pay_note, zelle_qr, open, created_at)
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?)`).bind(s, e.title, e.speaker, e.starts_at, e.venue, e.address, e.details, e.capacity, e.zelle || "", e.zelle_name || "", e.pay_note || "", e.zelle_qr || "", now()).run();
         return json({ id: r.meta.last_row_id, slug: s });
       } catch (err) { if (!isUnique(err)) throw err; }
     }

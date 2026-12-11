@@ -370,6 +370,7 @@ export async function onRequest({ request, env, params, waitUntil }) {
     // Public RSVP pages (/rsvp/<slug>)
     if (a === "events" && /^[a-z0-9-]{1,60}$/.test(b || "")) {
       if (!c && method === "GET") return await events.publicGet(env, b);
+      if (c === "zelle-qr" && path.length === 3 && method === "GET") return await events.publicQr(env, b);
       if (c === "rsvp" && path.length === 3 && method === "POST") return await events.publicRsvp(env, request, b, waitUntil);
     }
 
