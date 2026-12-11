@@ -236,17 +236,21 @@ footer nav a:hover{color:#fff}
 .reg-banner .done h3{font-size:clamp(28px,4vw,38px)}
 .rsvp-grid.after{align-items:stretch}
 .rsvp-grid.solo{grid-template-columns:minmax(0,620px);justify-content:center}
-.zhot{background:linear-gradient(140deg,#5B16C9 0%,#7B2FF2 55%,#A259FF 100%);border:0;color:#fff;box-shadow:0 30px 60px -24px rgba(91,22,201,.6)}
+.zhot{background:#0F3D33;border:0;color:#fff;box-shadow:0 30px 60px -24px rgba(9,40,33,.7)}
 .zelle.zhot h3{color:#fff;font-size:22px}
-.zelle.zhot .zmark{background:#fff;color:#6D1ED4}
-.zelle.zhot .sub,.zelle.zhot .zqr span{color:rgba(255,255,255,.9)}
-.zhot .sub b{color:#fff}
-.zelle.zhot .zqr img{border:0;box-shadow:0 14px 30px -12px rgba(0,0,0,.45)}
-.zelle.zhot .zid{background:rgba(255,255,255,.16)}
+.zelle.zhot .zmark{background:#D9B25F;color:#0F3D33}
+.zelle.zhot .sub{color:rgba(255,255,255,.86)}
+.zelle.zhot .sub b{color:#fff}
+.zelle.zhot .zscan{color:rgba(255,255,255,.8)}
+.zelle.zhot .zline span{color:#D9B25F}
+.zelle.zhot .zline b{color:#fff}
+.zelle.zhot .zqr img{border:0;width:260px;height:260px;box-shadow:0 0 0 4px #D9B25F}
+.zelle.zhot .zid{background:rgba(255,255,255,.08);border:1px solid rgba(217,178,95,.45)}
 .zelle.zhot .zid b{color:#fff}
-.zelle.zhot .zcopy{background:#fff;color:#5B16C9}
-.zelle.zhot .zbtn{background:#FFC83D;color:#2A0F5C}
-.zelle.zhot .zbtn:hover{background:#FFD566}
+.zelle.zhot .zcopy{background:#D9B25F;color:#0F3D33}
+.zelle.zhot .zbtn{background:#D9B25F;color:#0F3D33}
+.zelle.zhot .zbtn:hover{background:#E6C47A}
+@media (max-width:560px){.zelle.zhot .zqr img{width:min(260px,72vw);height:min(260px,72vw)}}
 .done .cal{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
 .rcol{display:grid;gap:20px}
 .zelle{border:2px solid #E5D6FA}
@@ -254,7 +258,13 @@ footer nav a:hover{color:#fff}
 .zmark{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:#6D1ED4;color:#fff;font-weight:800;font-size:17px}
 .zbtn{background:#6D1ED4;color:#fff;width:100%;justify-content:center;border-radius:14px}
 .zbtn:hover{background:#5A17B3}
-.zqr{display:grid;justify-items:center;gap:8px;margin:4px 0 14px}.zqr img{width:200px;height:200px;object-fit:contain;background:#fff;border-radius:14px;border:1px solid #E5D6FA;padding:8px}.zqr span{font-size:13px;color:var(--muted)}
+.znote{margin-bottom:16px}
+.zbody{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;margin-bottom:18px}
+.zqr img{display:block;width:230px;height:230px;object-fit:contain;background:#fff;border-radius:16px;border:1px solid #E3EDF3;padding:10px}
+.zside{display:grid;gap:10px;align-content:center}
+.zscan{font-size:14px;color:var(--muted);margin:0}
+.zline{margin:0;display:grid;gap:2px;font-size:14.5px}.zline span{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}.zline b{color:var(--ink)}
+@media (max-width:560px){.zbody{grid-template-columns:1fr;justify-items:start}.zqr img{width:min(260px,72vw);height:min(260px,72vw)}}
 .zid{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#F6F0FE;border-radius:14px;padding:10px 12px}
 .zid b{flex:1;min-width:0;overflow-wrap:anywhere;font-size:16px;color:#2A0F5C}
 .zcopy{background:#6D1ED4;color:#fff;padding:8px 16px;min-height:0;border-radius:10px}
@@ -347,12 +357,16 @@ footer nav a:hover{color:#fff}
     var zbox = '';
     if (e.zelle || e.zelle_qr) {
       var isUrl = /^https:\/\//i.test(e.zelle);
-      zbox = '<div class="panel zelle"><h3><span class="zmark">Z</span> Pay with Zelle</h3>' + (e.pay_note ? '<p class="sub" style="margin-bottom:12px">' + esc(e.pay_note) + '</p>' : '') +
-        (e.zelle_qr ? '<div class="zqr"><img src="' + esc(e.zelle_qr) + '" alt="Zelle QR code for ' + esc(e.zelle_name || 'GAIDEUS') + '"><span>Scan with your bank app\u2019s Zelle QR scanner</span></div>' : '') +
+      var side = (e.zelle_name ? '<p class="zline"><span>Recipient</span><b>' + esc(e.zelle_name) + '</b></p>' : '') +
+        '<p class="zline"><span>Memo</span><b>' + esc(e.title) + ' – your name</b></p>';
+      zbox = '<div class="panel zelle"><h3><span class="zmark">Z</span> Pay with Zelle</h3>' + (e.pay_note ? '<p class="sub znote">' + esc(e.pay_note) + '</p>' : '') +
+        (e.zelle_qr
+          ? '<div class="zbody"><div class="zqr"><img src="' + esc(e.zelle_qr) + '" alt="Zelle QR code for ' + esc(e.zelle_name || 'GAIDEUS') + '"></div>' +
+            '<div class="zside"><p class="zscan">Scan this code with the Zelle QR scanner in your bank app.</p>' + side + '</div></div>'
+          : '<div class="zside" style="margin-bottom:14px">' + side + '</div>') +
         (!e.zelle ? '' : isUrl ? '<a class="btn zbtn" href="' + esc(e.zelle) + '" target="_blank" rel="noopener">Pay with Zelle →</a>'
-               : '<div class="zid"><b id="zid">' + esc(e.zelle) + '</b><button type="button" class="btn zcopy" id="zcopy">Copy</button></div><p class="sub" style="margin:10px 0 0">Open your bank app, choose <b>Zelle</b>, and send to the ' + (/@/.test(e.zelle) ? 'email' : 'number') + ' above.</p>') +
-        (e.zelle_name ? '<p class="sub" style="margin:10px 0 0">Recipient: <b>' + esc(e.zelle_name) + '</b></p>' : '') +
-        '<p class="sub" style="margin:6px 0 0">In the memo, please write: <b>' + esc(e.title) + ' – your name</b></p></div>';
+               : '<div class="zid"><b id="zid">' + esc(e.zelle) + '</b><button type="button" class="btn zcopy" id="zcopy">Copy</button></div><p class="sub" style="margin:10px 0 0">' + (e.zelle_qr ? 'Or open' : 'Open') + ' your bank app, choose <b>Zelle</b>, and send to the ' + (/@/.test(e.zelle) ? 'email' : 'number') + ' above.</p>') +
+        '</div>';
     }
     box.innerHTML = '<div class="rsvp-grid">' + info + '<div class="rcol">' + right + zbox + '</div></div>';
     function wireCopy() {
