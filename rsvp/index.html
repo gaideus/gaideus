@@ -259,6 +259,7 @@ footer nav a:hover{color:#fff}
 .zmark{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:#6D1ED4;color:#fff;font-weight:800;font-size:17px}
 .zbtn{background:#6D1ED4;color:#fff;width:100%;justify-content:center;border-radius:14px}
 .zbtn:hover{background:#5A17B3}
+.zelle .zlink{margin-top:14px}
 .zelle h3{justify-content:center;font-size:14px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}
 .zelle h3 .zmark{width:24px;height:24px;font-size:13px;border-radius:7px}
 .zelle .sub.znote{font-size:18px;font-weight:700;line-height:1.5;color:var(--ink);margin-bottom:18px}
@@ -359,7 +360,7 @@ footer nav a:hover{color:#fff}
       '<p class="form-err" id="rerr" role="alert" hidden></p><button class="btn btn-teal submit" id="rs" type="submit">RSVP now</button>' +
       '<p class="sub" style="margin:12px 0 0;font-size:12.5px">We use your details only for this event. See our <a href="/gaideus_privacy_policy.html">Privacy Policy</a>.</p></form></div>';
     var zbox = '';
-    if (e.zelle || e.zelle_qr) {
+    if (e.zelle || e.zelle_qr || e.zelle_link) {
       var isUrl = /^https:\/\//i.test(e.zelle);
       var side = (e.zelle_name ? '<p class="zline"><span>Recipient</span><b>' + esc(e.zelle_name) + '</b></p>' : '') +
         '<p class="zline"><span>Memo</span><b>' + esc(e.title) + ' – your name</b></p>';
@@ -370,6 +371,7 @@ footer nav a:hover{color:#fff}
           : '<div class="zside" style="margin-bottom:14px">' + side + '</div>') +
         (!e.zelle ? '' : isUrl ? '<a class="btn zbtn" href="' + esc(e.zelle) + '" target="_blank" rel="noopener">Support with Zelle →</a>'
                : '<div class="zid"><b id="zid">' + esc(e.zelle) + '</b><button type="button" class="btn zcopy" id="zcopy">Copy</button></div><p class="sub" style="margin:10px 0 0">' + (e.zelle_qr ? 'Or open' : 'Open') + ' your bank app, choose <b>Zelle</b>, and send to the ' + (/@/.test(e.zelle) ? 'email' : 'number') + ' above.</p>') +
+        (e.zelle_link && /^https:\/\//i.test(e.zelle_link) && e.zelle_link !== e.zelle ? '<a class="btn zbtn zlink" href="' + esc(e.zelle_link) + '" target="_blank" rel="noopener">Support with Zelle →</a>' : '') +
         '</div>';
     }
     box.innerHTML = '<div class="rsvp-grid">' + info + '<div class="rcol">' + right + zbox + '</div></div>';

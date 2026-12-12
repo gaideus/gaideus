@@ -259,6 +259,7 @@ function evFormHtml(e){e=e||{};
    '<div style="display:grid;gap:8px"><b style="font-size:.9rem">Zelle QR code (optional)</b><span class="muted" style="font-size:.85rem">In your bank app open Zelle, find “My QR code”, save it as a picture, then upload it here (PNG or JPG).</span>'+
    '<div style="display:flex;gap:8px;flex-wrap:wrap"><label class="btn alt sm" style="cursor:pointer">Upload QR image<input type="file" id="ev-qr" accept="image/png,image/jpeg,image/webp" hidden></label>'+
    '<button type="button" class="btn alt sm" id="ev-qrrm"'+(e.zelle_qr?'':' hidden')+'>Remove QR</button></div></div></div>'+
+   f("ev-zlink","Zelle payment link (filled in automatically from the QR code; shown as a button under the Zelle box)",e.zelle_link,"url",' class="wide"')+
    '<p class="muted wide" style="margin:0;font-size:.85rem">Leave the Zelle fields and QR empty to hide the Zelle section on the RSVP page.</p></div>'}
 var QR_PENDING; /* undefined = unchanged, "" = remove, data URL = new image */
 function wireQr(){QR_PENDING=undefined;var inp=document.getElementById("ev-qr"),rm=document.getElementById("ev-qrrm"),pv=document.getElementById("qrprev");if(!inp)return;
@@ -266,11 +267,21 @@ function wireQr(){QR_PENDING=undefined;var inp=document.getElementById("ev-qr"),
     var url=URL.createObjectURL(f),img=new Image();img.onload=function(){URL.revokeObjectURL(url);var k=Math.min(1,800/Math.max(img.width,img.height)),c=document.createElement("canvas");
       c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);
       var d=c.toDataURL("image/png");if(d.length>1300000)d=c.toDataURL("image/jpeg",0.92);if(d.length>1300000){toast("That image is too large. Please use a smaller one.");return}
-      QR_PENDING=d;pv.innerHTML='<img src="'+d+'" alt="Zelle QR code">';rm.hidden=false;toast("QR ready. Click Save/Create to keep it.")};
+      QR_PENDING=d;pv.innerHTML='<img src="'+d+'" alt="Zelle QR code">';rm.hidden=false;qrLink(c,true)};
     img.onerror=function(){toast("That image couldn’t be read.")};img.src=url};
   rm.onclick=function(){QR_PENDING="";pv.innerHTML='<span class="muted">No QR</span>';rm.hidden=true;toast("QR will be removed when you save.")}}
+/* Read the payment link inside a Zelle QR code (jsQR is loaded only when needed) and put it in the link field. */
+function qrLink(c,announce){var zl=document.getElementById("ev-zlink");if(!zl)return;
+  function run(){var t="";try{var r=window.jsQR(c.getContext("2d").getImageData(0,0,c.width,c.height).data,c.width,c.height);t=r&&r.data?r.data.trim():""}catch(_){}
+    if(/^https:\/\/\S+$/i.test(t)){zl.value=t;if(announce)toast("QR ready, and the Zelle payment link was read from it. Click Save/Create to keep both.")}
+    else if(announce)toast("QR ready. No payment link found in it, so paste the Zelle link yourself if you have one. Click Save/Create to keep it.")}
+  if(window.jsQR)return run();var sc=document.createElement("script");sc.src="/admin/jsQR.js";sc.onload=run;sc.onerror=function(){if(announce)toast("QR ready. Click Save/Create to keep it.")};document.head.appendChild(sc)}
+/* An event saved before this feature has a QR but no link: read it now so Save stores it. */
+function qrLinkFromSaved(src){var zl=document.getElementById("ev-zlink");if(!zl||zl.value||!/^data:image\//.test(src||""))return;
+  var img=new Image();img.onload=function(){var c=document.createElement("canvas");c.width=img.width;c.height=img.height;var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0);
+    qrLink(c,false);setTimeout(function(){if(zl.value)toast("Zelle payment link read from the QR code. Click Save to keep it.")},800)};img.src=src}
 function evFormData(){function v(id){var el=document.getElementById(id);return el?el.value.trim():""}
-  var d={title:v("ev-title"),speaker:v("ev-speaker"),starts_at:v("ev-when").slice(0,16),capacity:+v("ev-cap")||0,venue:v("ev-venue"),address:v("ev-address"),details:document.getElementById("ev-details").value,zelle:v("ev-zelle"),zelle_name:v("ev-zname"),pay_note:v("ev-paynote")};if(QR_PENDING!==undefined)d.zelle_qr=QR_PENDING;
+  var d={title:v("ev-title"),speaker:v("ev-speaker"),starts_at:v("ev-when").slice(0,16),capacity:+v("ev-cap")||0,venue:v("ev-venue"),address:v("ev-address"),details:document.getElementById("ev-details").value,zelle:v("ev-zelle"),zelle_name:v("ev-zname"),pay_note:v("ev-paynote"),zelle_link:v("ev-zlink")};if(QR_PENDING!==undefined)d.zelle_qr=QR_PENDING;
   if(document.getElementById("ev-slug"))d.slug=v("ev-slug");return d}
 function loadEvents(){api("GET","admin/events").then(function(j){renderEvents(j.events)}).catch(fail)}
 function renderEvents(list){
@@ -302,7 +313,7 @@ function renderEvent(e,rs){
    '<section class="card"><h2 style="font-size:1.2rem;margin-bottom:10px">Edit event</h2>'+evFormHtml(e)+
    '<div class="actions" style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="evsave">Save changes</button><button class="btn alt" id="evtoggle">'+(e.open?'Close RSVPs':'Reopen RSVPs')+'</button><button class="btn danger" id="evdel">Delete event</button></div></section>';
   app.innerHTML=h;
-  document.getElementById("bk").onclick=loadEvents;wireQr();
+  document.getElementById("bk").onclick=loadEvents;wireQr();qrLinkFromSaved(e.zelle_qr);
   document.getElementById("cp").onclick=function(){var i=document.getElementById("evlink");i.select();(navigator.clipboard?navigator.clipboard.writeText(i.value):Promise.reject()).then(function(){toast("Link copied.")}).catch(function(){document.execCommand("copy");toast("Link copied.")})};
   document.getElementById("evcsv").onclick=function(){
     var head=["Name","Email","Phone","People","Note","RSVP'd","Updated"];
