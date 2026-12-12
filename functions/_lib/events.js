@@ -33,7 +33,7 @@ async function ensure(db) {
     db.prepare("CREATE INDEX IF NOT EXISTS idx_rsvps_event ON rsvps(event_id)"),
   ]);
   // Zelle payment fields, added after the first release; ADD COLUMN fails harmlessly once they exist.
-  for (const col of ["zelle TEXT", "zelle_name TEXT", "pay_note TEXT", "zelle_qr TEXT"]) {
+  for (const col of ["zelle TEXT", "zelle_name TEXT", "pay_note TEXT", "zelle_qr TEXT", "zelle_link TEXT"]) {
     try { await db.prepare("ALTER TABLE events ADD COLUMN " + col).run(); } catch (err) { if (!/duplicate column/i.test(String(err && err.message))) throw err; }
   }
   ready = true;
@@ -55,6 +55,10 @@ function eventFields(b, partial) {
   if (has("zelle")) {
     e.zelle = line(b.zelle, 500);
     if (/^[a-z][a-z0-9+.-]*:/i.test(e.zelle) && !/^https:\/\//i.test(e.zelle)) throw fail(400, "The Zelle link must start with https://");
+  }
+  if (has("zelle_link")) {
+    e.zelle_link = line(b.zelle_link, 1500);
+    if (e.zelle_link && !/^https:\/\/[^\s"<>]+$/i.test(e.zelle_link)) throw fail(400, "The Zelle payment link must start with https://");
   }
   if (has("zelle_name")) e.zelle_name = line(b.zelle_name, 80);
   if (has("pay_note")) e.pay_note = line(b.pay_note, 200);
@@ -84,7 +88,7 @@ const qrVersion = (q) => { let h = 0; for (let i = 0; i < q.length; i += 97) h =
 
 const publicEvent = (e, people) => ({
   slug: e.slug, title: e.title, speaker: e.speaker, starts_at: e.starts_at, venue: e.venue, address: e.address,
-  details: e.details, zelle: e.zelle || "", zelle_name: e.zelle_name || "", pay_note: e.pay_note || "", zelle_qr: e.zelle_qr ? "/api/events/" + e.slug + "/zelle-qr?v=" + qrVersion(e.zelle_qr) : "", open: !!e.open, full: e.capacity > 0 && people >= e.capacity,
+  details: e.details, zelle: e.zelle || "", zelle_name: e.zelle_name || "", pay_note: e.pay_note || "", zelle_link: e.zelle_link || "", zelle_qr: e.zelle_qr ? "/api/events/" + e.slug + "/zelle-qr?v=" + qrVersion(e.zelle_qr) : "", open: !!e.open, full: e.capacity > 0 && people >= e.capacity,
   spots_left: e.capacity > 0 ? Math.max(0, e.capacity - people) : null,
 });
 
@@ -92,7 +96,7 @@ async function sendConfirmation(env, e, r) {
   if (!env.RESEND_API_KEY) return;
   const when = new Date(e.starts_at + ":00Z").toLocaleString("en-US", { timeZone: "UTC", weekday: "long", month: "long", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit" });
   const where = [e.venue, e.address].filter(Boolean).join(", ");
-  const text = `Assalamu alaykum ${r.name},\n\nYou're registered for ${e.title}${e.speaker ? " with " + e.speaker : ""}.\n\nWhen: ${when}\n${where ? "Where: " + where + "\n" : ""}Party size: ${r.guests}\n${e.zelle ? "\n" + (e.pay_note || "Support this event") + " with Zelle: " + e.zelle + (e.zelle_name ? " (" + e.zelle_name + ")" : "") + "\nPlease put \"" + e.title + " - " + r.name + "\" in the Zelle memo.\n" : ""}\nNeed to change something? Just fill in the RSVP form again with the same email: https://gaideus.org/rsvp/${e.slug}\n\nSee you there, in sha' Allah.\nGAIDEUS INC`;
+  const text = `Assalamu alaykum ${r.name},\n\nYou're registered for ${e.title}${e.speaker ? " with " + e.speaker : ""}.\n\nWhen: ${when}\n${where ? "Where: " + where + "\n" : ""}Party size: ${r.guests}\n${e.zelle ? "\n" + (e.pay_note || "Support this event") + " with Zelle: " + e.zelle + (e.zelle_name ? " (" + e.zelle_name + ")" : "") + "\nPlease put \"" + e.title + " - " + r.name + "\" in the Zelle memo.\n" : ""}${e.zelle_link ? "\nSupport with Zelle: " + e.zelle_link + "\n" : ""}\nNeed to change something? Just fill in the RSVP form again with the same email: https://gaideus.org/rsvp/${e.slug}\n\nSee you there, in sha' Allah.\nGAIDEUS INC`;
   try {
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
@@ -182,8 +186,8 @@ export async function admin(env, request, method, path) {
     for (let i = 0; i < 20; i++) {
       const s = i ? slug + "-" + (i + 1) : slug;
       try {
-        const r = await db.prepare(`INSERT INTO events (slug, title, speaker, starts_at, venue, address, details, capacity, zelle, zelle_name, pay_note, zelle_qr, open, created_at)
-          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?)`).bind(s, e.title, e.speaker, e.starts_at, e.venue, e.address, e.details, e.capacity, e.zelle || "", e.zelle_name || "", e.pay_note || "", e.zelle_qr || "", now()).run();
+        const r = await db.prepare(`INSERT INTO events (slug, title, speaker, starts_at, venue, address, details, capacity, zelle, zelle_name, pay_note, zelle_qr, zelle_link, open, created_at)
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?)`).bind(s, e.title, e.speaker, e.starts_at, e.venue, e.address, e.details, e.capacity, e.zelle || "", e.zelle_name || "", e.pay_note || "", e.zelle_qr || "", e.zelle_link || "", now()).run();
         return json({ id: r.meta.last_row_id, slug: s });
       } catch (err) { if (!isUnique(err)) throw err; }
     }
