@@ -192,21 +192,86 @@ async function saveProgress(env, session, request) {
 }
 
 /* ---------- admin ---------- */
+// Admin progress is worked out per course from the saved lesson data, with the same rules the learner app uses,
+// so it matches what each learner sees. (The stored summary only describes the course they used last.)
+const KIDS_TITLES = ["What is ‘Aqeedah?", "Why ‘Aqeedah Matters", "Why Do We Learn ‘Aqeedah?", "Where Do We Get Our Beliefs?", "Who Are Ahl as-Sunnah?",
+  "How Ahl as-Sunnah Follow the Religion", "The Books of ‘Aqeedah", "Who Wrote the Book?", "About the Book", "Revision: Lessons 1 to 9"];
+const OUTLINE = { kids: KIDS_TITLES.map((title, i) => ({ id: i + 1, title, q: 4 })) };   // keep in step with learn/index.html
+for (const [id, c] of Object.entries(CONTENT)) OUTLINE[id] = c.lessons.map((l) => ({ id: l.id, title: l.title, q: l.quiz.length }));
+const LEVELS = [["Seed", 0], ["Sprout", 40], ["Sapling", 160], ["Young Tree", 300], ["Strong Tree", 460], ["Garden Keeper", 620]];
+const dayKey = (d) => d.toLocaleDateString("en-CA", { timeZone: "America/New_York" });   // YYYY-MM-DD, local Georgia day
+// Same as migrate() in learn/index.html: progress saved before a course was reorganised moves to the new lesson
+// numbers and loses its quiz scores. The learner app does this when they next open the course; admin shows it now.
+function migrated(p, track) {
+  const c = CONTENT[track];
+  if (!c || !c.version || (p.v || 1) >= c.version) return p;
+  const r = (c.remaps && c.remaps[p.v || 1]) || c.remap;
+  if (!r) return p;
+  const n = {};
+  for (const [k, s] of Object.entries(p.lessons)) {
+    const t = r[k];
+    if (!t || !s) continue;
+    const d = n[t] || (n[t] = { learned: false, game: false, best: null, tries: 0 });
+    d.learned = d.learned || !!s.learned; d.game = d.game || !!s.game;
+  }
+  return { ...p, lessons: n, v: c.version };
+}
+function courseStats(p, track) {
+  const out = OUTLINE[track];
+  if (!out || !p || typeof p !== "object" || typeof p.lessons !== "object" || !p.lessons) return null;
+  p = migrated(p, track);
+  const fin = p.final && typeof p.final === "object" ? p.final : {};
+  let xp = 0, pct = 0, mastered = 0, stars = 0, touched = false;
+  const lessons = out.map((l) => {
+    const s = p.lessons[l.id] || {}, best = typeof s.best === "number" ? s.best : null;
+    const f = best == null ? 0 : best / l.q, st = f >= 1 ? 3 : f >= 0.75 ? 2 : f >= 0.5 ? 1 : 0;
+    if (s.learned || s.game || best != null) touched = true;
+    if (s.learned && st >= 2) mastered++;
+    stars += st;
+    pct += ((s.learned ? 1 : 0) + (s.game ? 1 : 0) + st / 3) / 3;
+    xp += (s.learned ? 10 : 0) + (s.game ? 15 : 0) + (best || 0) * 5 + (best === l.q ? 10 : 0);
+    return { id: l.id, title: l.title, learned: !!s.learned, game: !!s.game, best, total: l.q, stars: st, tries: +s.tries || 0 };
+  });
+  const fb = +fin.best || 0, ft = +fin.tries || 0;
+  if (!touched && !ft) return null;   // opened the course but never started a lesson
+  xp += fb * 3 + (fb >= 18 ? 10 : 0);
+  const sc = Math.max(1, out.length / 10);
+  let level = LEVELS[0][0];
+  for (const [n, min] of LEVELS) if (xp >= Math.round(min * sc)) level = n;
+  const days = new Set(Array.isArray(p.days) ? p.days : []), d = new Date();
+  let streak = 0;
+  if (!days.has(dayKey(d))) d.setUTCDate(d.getUTCDate() - 1);
+  while (days.has(dayKey(d))) { streak++; d.setUTCDate(d.getUTCDate() - 1); }
+  return {
+    track, name: COURSE_NAMES[track], total: out.length, pct: Math.round((pct / out.length) * 100), mastered, stars, xp, level, streak,
+    at: typeof p.at === "number" ? Math.floor(p.at / 1000) : null, lessons,
+    final: { best: fb, tries: ft }, badges: Array.isArray(p.badges) ? p.badges.slice(0, 30).map((x) => clean(x, 40)) : [],
+  };
+}
+function allCourses(row) {
+  const tracks = row && row.data ? parseTracks(row.data) : {}, courses = {};
+  for (const t of TRACKS) { const c = courseStats(tracks[t], t); if (c) courses[t] = c; }
+  let last = null;
+  try { last = JSON.parse(row.summary).track || null; } catch {}
+  if (!courses[last]) last = Object.keys(courses).sort((a, b) => (courses[b].at || 0) - (courses[a].at || 0))[0] || null;
+  return { courses, last };
+}
 async function adminList(env) {
   const { results } = await env.DB.prepare(
-    `SELECT u.id, u.name, u.age, u.email, u.created_at, u.last_login,
-            COALESCE(p.xp,0) AS xp, COALESCE(p.mastered,0) AS mastered, COALESCE(p.stars,0) AS stars,
-            COALESCE(p.pct,0) AS pct, COALESCE(p.streak,0) AS streak, p.updated_at AS last_active
+    `SELECT u.id, u.name, u.age, u.email, u.created_at, u.last_login, p.data, p.summary, p.updated_at AS last_active
      FROM users u LEFT JOIN progress p ON p.user_id = u.id ORDER BY u.created_at DESC LIMIT 5000`).all();
-  return json({ users: results });
+  return json({ users: results.map(({ data, summary, ...u }) => {
+    const { courses, last } = allCourses({ data, summary }), c = {};
+    for (const [t, x] of Object.entries(courses)) c[t] = { pct: x.pct, mastered: x.mastered, total: x.total, stars: x.stars, xp: x.xp, streak: x.streak };
+    return { ...u, last, courses: c };
+  }) });
 }
 async function adminUser(env, id) {
   const u = await env.DB.prepare("SELECT id, name, age, email, created_at, last_login FROM users WHERE id = ?").bind(id).first();
   if (!u) return fail(404, "No such user.");
-  const p = await env.DB.prepare("SELECT summary, xp, mastered, stars, pct, streak, updated_at FROM progress WHERE user_id = ?").bind(id).first();
-  let summary = null;
-  try { summary = p ? JSON.parse(p.summary) : null; } catch {}
-  return json({ user: u, progress: p ? { ...p, summary } : null });
+  const p = await env.DB.prepare("SELECT data, summary, updated_at FROM progress WHERE user_id = ?").bind(id).first();
+  const { courses, last } = allCourses(p);
+  return json({ user: u, courses, last, updated_at: p ? p.updated_at : null });
 }
 async function adminResetPassword(env, id, request) {
   const b = await body(request), pw = String(b.password ?? "");
