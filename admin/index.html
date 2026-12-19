@@ -102,7 +102,7 @@ textarea{min-height:90px;resize:vertical}
 <script>
 "use strict";
 var app=document.getElementById("app"),USERS=[],SORT={k:"created_at",dir:"desc"},QUERY="",COURSE="";
-var COURSES={kids:"Aqeedah Journey",study:"Aqeedah Studies","yusuf-kids":"Surah Yusuf (15 and under)","yusuf-study":"Surah Yusuf (16 and over)"};
+var COURSES={kids:"Aqeedah Journey",study:"Aqeedah Studies","yusuf-kids":"Surah Yusuf (15 and under)","yusuf-study":"Surah Yusuf (16 and over)","kahf-kids":"Surah Al-Kahf (15 and under)"};
 
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function api(method,path,body){

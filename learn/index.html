@@ -604,7 +604,9 @@ var PATHS=[
  {id:"yusuf-kids",subject:"yusuf",theme:"kids",name:"Surah Yusuf",ages:"Ages 15 and under",min:0,max:15,lessons:10,icon:"stars",c1:"#FFE3D1",c2:"#B93E0B",ink:"#FFFFFF",
   desc:"The best of stories: follow Prophet Yusuf from his dream to the well and on to Egypt, one short lesson at a time.",credit:"Based on “Lessons from Surah Yusuf” by Dr Yasir Qadhi."},
  {id:"yusuf-study",subject:"yusuf",theme:"study",name:"Surah Yusuf",ages:"Ages 16 and over",min:16,max:200,lessons:32,icon:"stars",c1:"#DCE8FF",c2:"#2B4FA8",ink:"#FFFFFF",
-  desc:"A verse-by-verse study of Surah Yusuf: the story, the Arabic, and the lessons the scholars draw from it.",credit:"Based on “Lessons from Surah Yusuf” by Dr Yasir Qadhi."}
+  desc:"A verse-by-verse study of Surah Yusuf: the story, the Arabic, and the lessons the scholars draw from it.",credit:"Based on “Lessons from Surah Yusuf” by Dr Yasir Qadhi."},
+ {id:"kahf-kids",subject:"kahf",theme:"kids",name:"Surah Al-Kahf",ages:"Ages 15 and under",min:0,max:15,lessons:10,icon:"cave",c1:"#DDF1EA",c2:"#0F6B5A",ink:"#FFFFFF",
+  desc:"The surah of protection: the young men of the cave, the two gardens, Musa’s journey to learn, and the just king, one short lesson at a time.",credit:"Based on Dr Yasir Qadhi’s lectures on Surah Al-Kahf."}
 ];
 /* The first screen of the course menu: one card per learning path (subject).
    Choosing one shows its age groups (the PATHS entries with the same subject). */
@@ -613,6 +615,8 @@ var SUBJECTS=[
   desc:"What Muslims believe: what ‘Aqeedah means, why it matters, where it comes from, and the book Thalathah al-Usool."},
  {id:"yusuf",name:"Surah Yusuf",icon:"stars",c1:"#DCE8FF",c2:"#2B4FA8",ink:"#FFFFFF",
   desc:"The best of stories, verse by verse: Prophet Yusuf’s journey from his dream to the palace of Egypt.",credit:"Based on “Lessons from Surah Yusuf” by Dr Yasir Qadhi."},
+ {id:"kahf",name:"Surah Al-Kahf",icon:"cave",c1:"#DDF1EA",c2:"#0F6B5A",ink:"#FFFFFF",
+  desc:"The surah we recite on Fridays: four stories of faith, wealth, knowledge and power, and how Allah protects those who turn to Him.",credit:"Based on Dr Yasir Qadhi’s lectures on Surah Al-Kahf."},
  {soon:true,name:"New path",desc:"Another learning path is on its way."}
 ];
 function subjectCfg(id){for(var i=0;i<SUBJECTS.length;i++)if(SUBJECTS[i].id===id)return SUBJECTS[i];return null}
@@ -620,6 +624,7 @@ var PATH_ICONS={
  sprout:'<path d="M32 54V30" stroke="currentColor" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M32 34c-13 0-18-9-18-18 11 0 18 5 18 18zM32 30c0-11 7-18 18-18 0 11-7 18-18 18z" fill="currentColor"/>',
  book:'<path d="M8 14c8-3 16-3 24 2v36c-8-5-16-5-24-2zM56 14c-8-3-16-3-24 2v36c8-5 16-5 24-2z" fill="currentColor"/><path d="M32 16v36" stroke="rgba(0,0,0,.25)" stroke-width="2"/>',
  stars:'<path d="M44 8a20 20 0 1 0 12 34A17 17 0 0 1 44 8z" fill="currentColor"/><path d="M18 14l2.4 5.6L26 22l-5.6 2.4L18 30l-2.4-5.6L10 22l5.600-2.400zM28 40l1.800 4.200L34 46l-4.200 1.800L28 52l-1.800-4.200L22 46l4.200-1.800z" fill="currentColor"/>',
+ cave:'<path fill-rule="evenodd" d="M4 54 25 14l8 9 6-7 21 38zM21 54c0-11 5-17 11-17s11 6 11 17z" fill="currentColor"/>',
  lock:'<rect x="14" y="28" width="36" height="26" rx="6" fill="currentColor"/><path d="M22 28v-8a10 10 0 0 1 20 0v8" stroke="currentColor" stroke-width="5" fill="none" stroke-linecap="round"/>'
 };
 function pathIcon(k){return '<svg viewBox="0 0 64 64" aria-hidden="true">'+(PATH_ICONS[k]||PATH_ICONS.book)+'</svg>'}
@@ -945,7 +950,7 @@ function lessonView(n){
 
 function learnView(l,s){
   var cs=cardsFor(l),i=Math.min(V.card,cs.length-1),c=cs[i],b="";
-  if(c.k==="ayat"){var A=l.ayat;b='<div class="kicker">The verses</div><h2>Surah Yusuf, '+(A.length===1?'verse '+A[0].n:A[A.length-1].n-A[0].n===A.length-1?'verses '+A[0].n+'–'+A[A.length-1].n:'verses '+A.map(function(v){return v.n}).join(', '))+'</h2><ol class="ayat">'+
+  if(c.k==="ayat"){var A=l.ayat;b='<div class="kicker">The verses</div><h2>'+esc(TRACK)+', '+(A.length===1?'verse '+A[0].n:A[A.length-1].n-A[0].n===A.length-1?'verses '+A[0].n+'–'+A[A.length-1].n:'verses '+A.map(function(v){return v.n}).join(', '))+'</h2><ol class="ayat">'+
     A.map(function(v){return '<li><p class="ar" lang="ar" dir="rtl">'+esc(v.ar)+' <span class="an">﴿'+v.n+'﴾</span></p><p class="en"><b>'+v.n+'.</b> '+esc(v.en)+'</p></li>'}).join("")+'</ol><p class="muted vsrc">'+esc(CONTENT[S.track]&&CONTENT[S.track].versesSource||"")+'</p>'}
   else if(c.k==="big")b='<div class="kicker">The big idea</div><p class="bigidea">'+esc(l.big)+'</p>';
   else if(c.k==="rem")b='<div class="kicker">Remember</div><h2>Say these out loud</h2><ul>'+l.remember.map(function(r){return '<li>'+esc(r)+'</li>'}).join("")+'</ul>';
