@@ -4,14 +4,15 @@
 import study from "../_content/study.js";
 import yusufKids from "../_content/yusuf-kids.js";
 import yusufStudy from "../_content/yusuf-study.js";
+import kahfKids from "../_content/kahf-kids.js";
 import * as events from "../_lib/events.js";
 
 // Learning paths. Learners pick their own path on the course menu; age only decides which card is
 // marked "Recommended for you". To add a path: add its id here, add its content to CONTENT below
 // (unless its lessons are written inside learn/index.html), and add one entry to PATHS in learn/index.html.
-const TRACKS = ["kids", "study", "yusuf-kids", "yusuf-study"];
-const CONTENT = { study, "yusuf-kids": yusufKids, "yusuf-study": yusufStudy };
-const COURSE_NAMES = { kids: "Aqeedah Journey", study: "Aqeedah Studies", "yusuf-kids": "Surah Yusuf (15 and under)", "yusuf-study": "Surah Yusuf (16 and over)" };
+const TRACKS = ["kids", "study", "yusuf-kids", "yusuf-study", "kahf-kids"];
+const CONTENT = { study, "yusuf-kids": yusufKids, "yusuf-study": yusufStudy, "kahf-kids": kahfKids };
+const COURSE_NAMES = { kids: "Aqeedah Journey", study: "Aqeedah Studies", "yusuf-kids": "Surah Yusuf (15 and under)", "yusuf-study": "Surah Yusuf (16 and over)", "kahf-kids": "Surah Al-Kahf (15 and under)" };
 const trackFor = (age) => (Number(age) > 15 ? "study" : "kids");
 // Progress for each page is kept side by side in one row: { kids: {...}, study: {...} }.
 // Rows saved before this existed hold a single profile, which belongs to the original page.
