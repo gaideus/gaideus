@@ -1,26 +1,15 @@
 // GAIDEUS Learn API (Cloudflare Pages Function, served under /api/*).
 // Needs: a D1 database bound as DB, and secrets ADMIN_EMAIL + ADMIN_PASSWORD.
 
-import study from "../_content/study.js";
-import yusufKids from "../_content/yusuf-kids.js";
-import yusufStudy from "../_content/yusuf-study.js";
-import kahfKids from "../_content/kahf-kids.js";
 import * as events from "../_lib/events.js";
+import { TRACKS, CONTENT, COURSE_NAMES } from "../_content/index.js";
+import { parseTracks, allCourses, contentFor, challenge, saveRelease } from "../_lib/learn.js";
 
-// Learning paths. Learners pick their own path on the course menu; age only decides which card is
-// marked "Recommended for you". To add a path: add its id here, add its content to CONTENT below
-// (unless its lessons are written inside learn/index.html), and add one entry to PATHS in learn/index.html.
-const TRACKS = ["kids", "study", "yusuf-kids", "yusuf-study", "kahf-kids"];
-const CONTENT = { study, "yusuf-kids": yusufKids, "yusuf-study": yusufStudy, "kahf-kids": kahfKids };
-const COURSE_NAMES = { kids: "Aqeedah Journey", study: "Aqeedah Studies", "yusuf-kids": "Surah Yusuf (15 and under)", "yusuf-study": "Surah Yusuf (16 and over)", "kahf-kids": "Surah Al-Kahf (15 and under)" };
 const trackFor = (age) => (Number(age) > 15 ? "study" : "kids");
-// Progress for each page is kept side by side in one row: { kids: {...}, study: {...} }.
-// Rows saved before this existed hold a single profile, which belongs to the original page.
-const parseTracks = (text) => { try { const d = JSON.parse(text); return d && d.lessons ? { kids: d } : (d || {}); } catch { return {}; } };
 
 const SESSION_DAYS = 30;
 const PBKDF2_ITERATIONS = 100000;           // Cloudflare Workers allows at most 100,000
-const MAX_BODY = 60 * 1024;
+const MAX_BODY = 120 * 1024;
 const enc = new TextEncoder();
 
 const json = (data, status = 200, headers = {}) =>
@@ -179,7 +168,7 @@ async function saveProgress(env, session, request) {
     final: { best: clampInt(s.final?.best, 0, 99), tries: clampInt(s.final?.tries, 0, 9999) },
     badges: Array.isArray(s.badges) ? s.badges.slice(0, 30).map((x) => clean(x, 40)) : [],
   });
-  if (JSON.stringify(p).length > 40000 || summary.length > 20000) return fail(413, "Too much data.");
+  if (JSON.stringify(p).length > 90000 || summary.length > 20000) return fail(413, "Too much data.");
   const old = await env.DB.prepare("SELECT data FROM progress WHERE user_id = ?").bind(session.user_id).first();
   const data = JSON.stringify({ ...(old ? parseTracks(old.data) : {}), [track]: p });
   await env.DB.prepare(
@@ -193,70 +182,7 @@ async function saveProgress(env, session, request) {
 }
 
 /* ---------- admin ---------- */
-// Admin progress is worked out per course from the saved lesson data, with the same rules the learner app uses,
-// so it matches what each learner sees. (The stored summary only describes the course they used last.)
-const KIDS_TITLES = ["What is ‘Aqeedah?", "Why ‘Aqeedah Matters", "Why Do We Learn ‘Aqeedah?", "Where Do We Get Our Beliefs?", "Who Are Ahl as-Sunnah?",
-  "How Ahl as-Sunnah Follow the Religion", "The Books of ‘Aqeedah", "Who Wrote the Book?", "About the Book", "Revision: Lessons 1 to 9"];
-const OUTLINE = { kids: KIDS_TITLES.map((title, i) => ({ id: i + 1, title, q: 4 })) };   // keep in step with learn/index.html
-for (const [id, c] of Object.entries(CONTENT)) OUTLINE[id] = c.lessons.map((l) => ({ id: l.id, title: l.title, q: l.quiz.length }));
-const LEVELS = [["Seed", 0], ["Sprout", 40], ["Sapling", 160], ["Young Tree", 300], ["Strong Tree", 460], ["Garden Keeper", 620]];
-const dayKey = (d) => d.toLocaleDateString("en-CA", { timeZone: "America/New_York" });   // YYYY-MM-DD, local Georgia day
-// Same as migrate() in learn/index.html: progress saved before a course was reorganised moves to the new lesson
-// numbers and loses its quiz scores. The learner app does this when they next open the course; admin shows it now.
-function migrated(p, track) {
-  const c = CONTENT[track];
-  if (!c || !c.version || (p.v || 1) >= c.version) return p;
-  const r = (c.remaps && c.remaps[p.v || 1]) || c.remap;
-  if (!r) return p;
-  const n = {};
-  for (const [k, s] of Object.entries(p.lessons)) {
-    const t = r[k];
-    if (!t || !s) continue;
-    const d = n[t] || (n[t] = { learned: false, game: false, best: null, tries: 0 });
-    d.learned = d.learned || !!s.learned; d.game = d.game || !!s.game;
-  }
-  return { ...p, lessons: n, v: c.version };
-}
-function courseStats(p, track) {
-  const out = OUTLINE[track];
-  if (!out || !p || typeof p !== "object" || typeof p.lessons !== "object" || !p.lessons) return null;
-  p = migrated(p, track);
-  const fin = p.final && typeof p.final === "object" ? p.final : {};
-  let xp = 0, pct = 0, mastered = 0, stars = 0, touched = false;
-  const lessons = out.map((l) => {
-    const s = p.lessons[l.id] || {}, best = typeof s.best === "number" ? s.best : null;
-    const f = best == null ? 0 : best / l.q, st = f >= 1 ? 3 : f >= 0.75 ? 2 : f >= 0.5 ? 1 : 0;
-    if (s.learned || s.game || best != null) touched = true;
-    if (s.learned && st >= 2) mastered++;
-    stars += st;
-    pct += ((s.learned ? 1 : 0) + (s.game ? 1 : 0) + st / 3) / 3;
-    xp += (s.learned ? 10 : 0) + (s.game ? 15 : 0) + (best || 0) * 5 + (best === l.q ? 10 : 0);
-    return { id: l.id, title: l.title, learned: !!s.learned, game: !!s.game, best, total: l.q, stars: st, tries: +s.tries || 0 };
-  });
-  const fb = +fin.best || 0, ft = +fin.tries || 0;
-  if (!touched && !ft) return null;   // opened the course but never started a lesson
-  xp += fb * 3 + (fb >= 18 ? 10 : 0);
-  const sc = Math.max(1, out.length / 10);
-  let level = LEVELS[0][0];
-  for (const [n, min] of LEVELS) if (xp >= Math.round(min * sc)) level = n;
-  const days = new Set(Array.isArray(p.days) ? p.days : []), d = new Date();
-  let streak = 0;
-  if (!days.has(dayKey(d))) d.setUTCDate(d.getUTCDate() - 1);
-  while (days.has(dayKey(d))) { streak++; d.setUTCDate(d.getUTCDate() - 1); }
-  return {
-    track, name: COURSE_NAMES[track], total: out.length, pct: Math.round((pct / out.length) * 100), mastered, stars, xp, level, streak,
-    at: typeof p.at === "number" ? Math.floor(p.at / 1000) : null, lessons,
-    final: { best: fb, tries: ft }, badges: Array.isArray(p.badges) ? p.badges.slice(0, 30).map((x) => clean(x, 40)) : [],
-  };
-}
-function allCourses(row) {
-  const tracks = row && row.data ? parseTracks(row.data) : {}, courses = {};
-  for (const t of TRACKS) { const c = courseStats(tracks[t], t); if (c) courses[t] = c; }
-  let last = null;
-  try { last = JSON.parse(row.summary).track || null; } catch {}
-  if (!courses[last]) last = Object.keys(courses).sort((a, b) => (courses[b].at || 0) - (courses[a].at || 0))[0] || null;
-  return { courses, last };
-}
+// Progress per course, release schedules and challenge analytics are worked out in functions/_lib/learn.js.
 async function adminList(env) {
   const { results } = await env.DB.prepare(
     `SELECT u.id, u.name, u.age, u.email, u.created_at, u.last_login, p.data, p.summary, p.updated_at AS last_active
@@ -271,7 +197,7 @@ async function adminUser(env, id) {
   const u = await env.DB.prepare("SELECT id, name, age, email, created_at, last_login FROM users WHERE id = ?").bind(id).first();
   if (!u) return fail(404, "No such user.");
   const p = await env.DB.prepare("SELECT data, summary, updated_at FROM progress WHERE user_id = ?").bind(id).first();
-  const { courses, last } = allCourses(p);
+  const { courses, last } = allCourses(p, true);
   return json({ user: u, courses, last, updated_at: p ? p.updated_at : null });
 }
 async function adminResetPassword(env, id, request) {
@@ -416,9 +342,10 @@ export async function onRequest({ request, env, params, waitUntil }) {
 
     // Lessons for a path whose content lives on the server. Signed-in learners only.
     if (a === "content" && !b && method === "GET") {
-      if (!(await getSession(env, request, "user"))) return fail(401, "Please log in.");
-      const c = CONTENT[url.searchParams.get("track")];
-      return c ? json(c) : fail(404, "Unknown learning path.");
+      const session = await getSession(env, request, "user");
+      if (!session) return fail(401, "Please log in.");
+      const t = url.searchParams.get("track");
+      return CONTENT[t] ? json(await contentFor(env, t, session.user_id)) : fail(404, "Unknown learning path.");
     }
 
     if (a === "groups" && !b && method === "GET") {
@@ -444,6 +371,8 @@ export async function onRequest({ request, env, params, waitUntil }) {
       if (!(await getSession(env, request, "admin"))) return fail(401, "Admins only.");
       if (b === "events") return await events.admin(env, request, method, path);
       if (b === "users" && !c && method === "GET") return await adminList(env);
+      if (b === "challenge" && TRACKS.includes(c) && path.length === 3 && method === "GET") return json(await challenge(env, c));
+      if (b === "release" && TRACKS.includes(c) && path.length === 3 && method === "PUT") return json(await saveRelease(env, c, await body(request)));
       const id = /^\d+$/.test(c || "") ? +c : null;
       if (b === "users" && id) {
         if (path.length === 3 && method === "GET") return await adminUser(env, id);
