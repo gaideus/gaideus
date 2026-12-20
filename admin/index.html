@@ -94,6 +94,16 @@ textarea{min-height:90px;resize:vertical}
 .pillst.on{background:#DDF3E8;color:#1D6B4B}.pillst.off{background:#F3E1DD;color:#8A2D1F}
 .qrrow{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.qrprev{width:120px;height:120px;border:2px dashed var(--line);border-radius:14px;display:grid;place-items:center;overflow:hidden;background:#fff}.qrprev img{width:100%;height:100%;object-fit:contain}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:800;z-index:9}
+/* challenge */
+.awards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.award{display:grid;gap:4px;align-content:start}.award>b{font-family:var(--font-display);font-size:1.2rem}
+.award ol{margin:6px 0 0;padding-left:22px;display:grid;gap:6px}.award li small{display:block;color:var(--muted);white-space:normal}
+.lnk{background:none;border:0;padding:0;font-weight:800;text-decoration:underline;color:inherit;cursor:pointer;text-align:left}
+td.wrap{white-space:normal;min-width:220px}
+.tl{max-height:480px;overflow:auto;display:grid;gap:2px}
+.tl h4{margin:10px 0 4px;font-family:var(--font-display);color:var(--primary-text)}
+.tl div{display:flex;gap:10px;padding:4px 0;border-bottom:1px solid var(--line)}.tl time{color:var(--muted);font-weight:700;min-width:72px}
+.dayp{display:flex;flex-wrap:wrap;gap:6px}.dayp span{background:var(--leaf-soft);border-radius:999px;padding:2px 10px;font-weight:800;font-size:.82rem}.dayp span.fz{background:#DDF0FF}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -101,7 +111,7 @@ textarea{min-height:90px;resize:vertical}
 <div class="wrap" id="app"></div>
 <script>
 "use strict";
-var app=document.getElementById("app"),USERS=[],SORT={k:"created_at",dir:"desc"},QUERY="",COURSE="";
+var app=document.getElementById("app"),USERS=[],SORT={k:"created_at",dir:"desc"},QUERY="",COURSE="",CH="kahf-kids",BACK="list";
 var COURSES={kids:"Aqeedah Journey",study:"Aqeedah Studies","yusuf-kids":"Surah Yusuf (15 and under)","yusuf-study":"Surah Yusuf (16 and over)","kahf-kids":"Surah Al-Kahf (15 and under)"};
 
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
@@ -131,7 +141,7 @@ function showLogin(msg){
 function loadList(){
   return api("GET","admin/users").then(function(j){USERS=j.users;renderList()}).catch(function(x){if(x.message!=="401"){app.innerHTML='<div class="card login"><p class="err">'+esc(x.message)+'</p></div>'}})}
 
-function topBar(){return '<div class="top"><h1>GAIDEUS Admin</h1><span class="badge">'+USERS.length+' learner'+(USERS.length===1?'':'s')+'</span><button class="btn alt" id="grp">Groups</button><button class="btn alt" id="evb">Events &amp; RSVPs</button><button class="btn alt" id="csv">Download CSV</button><button class="btn alt" id="out">Log out</button></div>'}
+function topBar(){return '<div class="top"><h1>GAIDEUS Admin</h1><span class="badge">'+USERS.length+' learner'+(USERS.length===1?'':'s')+'</span><button class="btn alt" id="chb">Challenge</button><button class="btn alt" id="grp">Groups</button><button class="btn alt" id="evb">Events &amp; RSVPs</button><button class="btn alt" id="csv">Download CSV</button><button class="btn alt" id="out">Log out</button></div>'}
 function stats(){
   var V=view(),week=Date.now()/1000-7*86400,active=USERS.filter(function(u){return u.last_active&&u.last_active>week}).length,
       avg=V.length?Math.round(V.reduce(function(a,u){return a+u.pct},0)/V.length):0,
@@ -157,42 +167,108 @@ function rowsHtml(){
 function renderList(){
   app.innerHTML=topBar()+stats()+'<div class="card"><div class="tools"><input id="q" type="search" placeholder="Search by name or email" aria-label="Search learners" value="'+esc(QUERY)+'"><select id="crs" aria-label="Course to show">'+[["","Each learner’s last course"]].concat(Object.keys(COURSES).map(function(k){return[k,COURSES[k]]})).map(function(o){return '<option value="'+o[0]+'"'+(o[0]===COURSE?' selected':'')+'>'+esc(o[1])+'</option>'}).join("")+'</select></div><div class="tw"><table><thead><tr>'+
    COLS.map(function(c){return '<th scope="col"><button data-sort="'+c[0]+'" '+(SORT.k===c[0]?'data-dir="'+SORT.dir+'"':'')+'>'+c[1]+'</button></th>'}).join("")+'<th scope="col">Actions</th></tr></thead><tbody id="tb">'+rowsHtml()+'</tbody></table></div></div>';
-  document.getElementById("out").onclick=logout;document.getElementById("csv").onclick=exportCsv;document.getElementById("grp").onclick=loadGroups;document.getElementById("evb").onclick=loadEvents;
+  document.getElementById("out").onclick=logout;document.getElementById("csv").onclick=exportCsv;document.getElementById("grp").onclick=loadGroups;document.getElementById("chb").onclick=function(){loadChallenge()};document.getElementById("evb").onclick=loadEvents;
   document.getElementById("crs").onchange=function(e){COURSE=e.target.value;renderList();document.getElementById("crs").focus()};
   document.getElementById("q").oninput=function(e){QUERY=e.target.value;document.getElementById("tb").innerHTML=rowsHtml()};
   app.querySelectorAll("th button").forEach(function(b){b.onclick=function(){var k=b.dataset.sort;SORT=SORT.k===k?{k:k,dir:SORT.dir==="asc"?"desc":"asc"}:{k:k,dir:k==="name"||k==="age"?"asc":"desc"};renderList()}});
   var tb=document.getElementById("tb");
   tb.onclick=function(e){var b=e.target.closest("button[data-rp],button[data-del]");
     if(b){var id=+(b.dataset.rp||b.dataset.del),u=USERS.filter(function(x){return x.id===id})[0];if(u){if(b.dataset.rp)resetPw(u);else delUser(u)}return}
-    var tr=e.target.closest("tr[data-id]");if(tr)openUser(+tr.dataset.id)};
-  tb.onkeydown=function(e){if(e.target.closest("button"))return;if(e.key==="Enter"||e.key===" "){var tr=e.target.closest("tr[data-id]");if(tr){e.preventDefault();openUser(+tr.dataset.id)}}}}
+    var tr=e.target.closest("tr[data-id]");if(tr){BACK="list";openUser(+tr.dataset.id)}};
+  tb.onkeydown=function(e){if(e.target.closest("button"))return;if(e.key==="Enter"||e.key===" "){var tr=e.target.closest("tr[data-id]");if(tr){e.preventDefault();BACK="list";openUser(+tr.dataset.id)}}}}
 function logout(){api("POST","logout?as=admin",{}).then(function(){showLogin("")}).catch(function(){showLogin("")})}
 
 /* ---------- one learner ---------- */
-function openUser(id){
-  api("GET","admin/users/"+id).then(function(j){renderUser(j.user,j.courses||{},j.last,j.updated_at)}).catch(function(x){if(x.message!=="401")toast(x.message)})}
+function openUser(id,pick){
+  api("GET","admin/users/"+id).then(function(j){renderUser(j.user,j.courses||{},j.last,j.updated_at,pick)}).catch(function(x){if(x.message!=="401")toast(x.message)})}
 function yn(v){return v?'<span class="yes">✓ Done</span>':'<span class="no">Not yet</span>'}
 function renderUser(u,cs,last,updated,pick){
   var keys=Object.keys(COURSES).filter(function(k){return cs[k]}),cur=pick&&cs[pick]?pick:COURSE&&cs[COURSE]?COURSE:cs[last]?last:keys[0],s=cs[cur],
-   h='<div class="top"><button class="btn alt back" id="bk">‹ All learners</button></div>'+
+   h='<div class="top"><button class="btn alt back" id="bk">‹ '+(BACK==="challenge"?'Back to the challenge':'All learners')+'</button></div>'+
    '<div class="card"><div class="dhead"><div><h2>'+esc(u.name)+'</h2><div class="facts"><span>Age '+u.age+'</span>'+(last&&cs[last]?'<span>Last course used: '+esc(COURSES[last]||last)+'</span>':'')+'<span>'+esc(u.email)+'</span><span>Joined '+esc(fmt(u.created_at))+'</span><span>Last login '+esc(ago(u.last_login))+'</span></div></div>'+
    '<div class="actions"><button class="btn alt" id="rp">Reset password</button><button class="btn danger" id="del">Delete account</button></div></div></div>';
   if(!s){return app.innerHTML=h+'<div class="card" style="margin-top:14px"><p class="empty">'+esc(u.name)+' hasn’t started a lesson yet.</p></div>',wireUser(u)}
   function t(n,l){return '<div class="card stat"><b>'+esc(n)+'</b><span>'+l+'</span></div>'}
   h+='<div class="tools" role="tablist" aria-label="Courses" style="margin-top:14px">'+keys.map(function(k){return '<button class="btn '+(k===cur?'':'alt ')+'sm" role="tab" aria-selected="'+(k===cur)+'" data-crs="'+k+'">'+esc(COURSES[k])+' · '+cs[k].pct+'%</button>'}).join("")+'</div>'+
    '<div class="stats">'+t(s.pct+"%","of the journey")+t(s.mastered+" / "+s.total,"lessons mastered"+(s.mastered>=s.total?' <span class="yes">✓ Complete</span>':''))+t(s.stars+" / "+s.total*3,"stars earned")+t(s.xp+" XP",esc(s.level||"")+" level")+t(s.streak+" days","learning streak")+'</div>'+
-   '<div class="card"><div class="muted" style="font-weight:700;margin-bottom:8px">'+esc(COURSES[cur])+' · last active '+esc(fmt(s.at||updated))+'</div><p class="muted" style="margin:0 0 8px;font-size:.85rem">A lesson counts as mastered once it’s read and the quiz has 2 or more stars, the same rule the learner sees.</p><div class="tw"><table style="min-width:620px"><thead><tr><th>Lesson</th><th>Read</th><th>Game</th><th>Quiz best</th><th>Stars</th></tr></thead><tbody>'+
-   s.lessons.map(function(l){
+   '<div class="stats">'+t(s.done+" / "+s.total,"lessons completed")+t(pctTxt(s.acc),"overall accuracy"+(s.qn?" ("+s.qc+" of "+s.qn+" answers)":""))+t(fmtDur(s.avgLesson),"average time per lesson")+
+    t(s.fastest?fmtDur(s.fastest.t):"–","fastest lesson"+(s.fastest?" (Lesson "+s.fastest.id+")":""))+t(fmtDur(s.time),"active learning time in total")+t(s.bestStreak+" days","best streak"+(s.freeze?" (streak freeze used)":""))+
+    t(s.start?new Date(s.start).toLocaleDateString([],{month:"short",day:"numeric"}):"–","first activity")+t(s.days.length,"days active")+t(s.revisits,"times they reviewed a finished lesson")+'</div>'+
+   '<div class="card"><div class="muted" style="font-weight:700;margin-bottom:8px">'+esc(COURSES[cur])+' · last active '+esc(fmt(s.at||updated))+'</div><p class="muted" style="margin:0 0 8px;font-size:.85rem">A lesson counts as mastered once it’s read and the quiz has 2 or more stars, the same rule the learner sees. Time is active time only: it pauses when the learner is idle or leaves the page.</p><div class="tw"><table style="min-width:900px"><thead><tr><th>Lesson</th><th>Read</th><th>Game</th><th>Quiz best</th><th>Stars</th><th>Time</th><th>Opened → finished</th><th>Opened</th><th>Missed questions</th></tr></thead><tbody>'+
+   s.lessons.map(function(l){var span=l.o&&l.d&&l.d>=l.o?fmtDur((l.d-l.o)/1000):l.o&&!l.done?'<span class="no">Not finished</span>':'–';
      return '<tr style="cursor:default"><td><b>'+l.id+'.</b> '+esc(l.title)+'</td><td>'+yn(l.learned)+'</td><td>'+yn(l.game)+'</td>'+
-      '<td>'+(l.best==null?'<span class="no">Not taken</span>':l.best+' / '+l.total+' <span class="muted">('+l.tries+' '+(l.tries===1?'try':'tries')+')</span>')+'</td><td>'+'★'.repeat(l.stars)+'<span class="no">'+'☆'.repeat(3-l.stars)+'</span></td></tr>'}).join("")+
+      '<td>'+(l.best==null?'<span class="no">Not taken</span>':l.best+' / '+l.total+' <span class="muted">('+l.tries+' '+(l.tries===1?'try':'tries')+')</span>')+'</td><td>'+'★'.repeat(l.stars)+'<span class="no">'+'☆'.repeat(3-l.stars)+'</span></td>'+
+      '<td>'+fmtDur(l.t)+'</td><td>'+span+'</td><td>'+(l.n?l.n+'×'+(l.rv?' <span class="muted">('+l.rv+' review'+(l.rv===1?'':'s')+')</span>':''):'–')+'</td><td>'+missed(l.w)+'</td></tr>'}).join("")+
    '</tbody></table></div></div>'+
-   '<h3 class="sec">Champions’ Challenge</h3><div class="card">'+(s.final.tries?'Best score <b>'+s.final.best+' / 20</b> in '+s.final.tries+' '+(s.final.tries===1?'try':'tries')+(s.final.best>=18?' · <span class="yes">Champion!</span>':''):'<span class="no">Not attempted yet.</span>')+'</div>'+
+   (s.checkpoints.length?'<h3 class="sec">Checkpoints</h3><div class="card"><div class="tw"><table style="min-width:620px"><thead><tr><th>Checkpoint</th><th>Best</th><th>Accuracy</th><th>Time</th><th>Missed questions</th></tr></thead><tbody>'+
+    s.checkpoints.map(function(c){return '<tr style="cursor:default"><td>'+esc(c.title)+'</td><td>'+(c.tries?c.best+' / '+c.total+' <span class="muted">('+c.tries+' '+(c.tries===1?'try':'tries')+')</span>':'<span class="no">Not taken</span>')+'</td><td>'+(c.qn?pctTxt(c.qc/c.qn):'–')+'</td><td>'+fmtDur(c.t)+'</td><td>'+missed(c.w)+'</td></tr>'}).join("")+'</tbody></table></div></div>':'')+
+   '<h3 class="sec">Champions’ Challenge</h3><div class="card">'+(s.final.tries?'Best score <b>'+s.final.best+' / '+s.final.total+'</b> in '+s.final.tries+' '+(s.final.tries===1?'try':'tries')+(s.final.best>=18?' · <span class="yes">Champion!</span>':'')+' · first score '+(s.final.f==null?'–':s.final.f)+' · time '+fmtDur(s.final.t)+(s.final.w.length?' · missed: '+missed(s.final.w):''):'<span class="no">Not attempted yet.</span>')+'</div>'+
+   '<h3 class="sec">Days they learned</h3><div class="card">'+(s.days.length?'<div class="dayp">'+s.days.map(function(d){return '<span'+(d===s.freeze?' class="fz" title="Streak freeze"':'')+'>'+esc(new Date(d+"T12:00:00").toLocaleDateString([],{weekday:"short",month:"short",day:"numeric"}))+(d===s.freeze?' ❄':'')+'</span>'}).join("")+'</div>':'<span class="no">No days yet.</span>')+'</div>'+
+   '<h3 class="sec">Activity timeline</h3><div class="card">'+timeline(s)+'</div>'+
    '<h3 class="sec">Badges</h3><div class="card">'+(s.badges.length?'<div class="pips">'+s.badges.map(function(b){return '<span class="pip">'+esc(BADGE_NAMES[b]||b)+'</span>'}).join("")+'</div>':'<span class="no">No badges yet.</span>')+'</div>';
   app.innerHTML=h;wireUser(u);
   app.querySelectorAll("[data-crs]").forEach(function(b){b.onclick=function(){renderUser(u,cs,last,updated,b.dataset.crs)}})}
+/* ---------- shared helpers for analytics ---------- */
+function fmtDur(t){t=Math.round(t||0);return !t?"–":t<60?t+" s":t<3600?Math.round(t/60)+" min":Math.floor(t/3600)+" h "+Math.round(t%3600/60)+" min"}
+function pctTxt(x){return x==null?"–":Math.round(x*100)+"%"}
+function nyWhen(ms){return ms?new Date(ms).toLocaleString("en-US",{timeZone:"America/New_York",weekday:"short",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})+" ET":""}
+function missed(w){var a=(w||[]).map(function(n,i){return n?"Q"+(i+1)+(n>1?" ×"+n:""):""}).filter(Boolean);return a.length?esc(a.join(", ")):'<span class="muted">None</span>'}
+function itemName(k,s){if(/^l\d+$/.test(k)){var id=+k.slice(1),l=s.lessons.filter(function(x){return x.id===id})[0];return "Lesson "+id+(l?" ("+l.title+")":"")}
+  if(/^c\d+$/.test(k)){var c=s.checkpoints.filter(function(x){return x.id===k})[0];return c?c.title.split(":")[0]:k}return k==="final"?"the Champions’ Challenge":k}
+function logText(e,s){var c=e[1],k=e[2],v=e[3],nm=itemName(k,s);
+  return c==="o"?"Opened "+nm:c==="r"?"Reviewed "+nm+" again":c==="l"?"Finished reading "+nm:c==="g"?"Played the game in "+nm:c==="q"?"Quiz in "+nm+": "+v:c==="d"?"Completed "+nm:
+   c==="c"?nm+": "+v:c==="f"?"Champions’ Challenge: "+v:c==="b"?"Earned the badge "+(BADGE_NAMES[k]||k):c==="v"?"Reached the "+v+" level":c==="s"?v+"-day streak":c==="z"?"Streak freeze used for "+k:c}
+function timeline(s){var L=(s.log||[]).slice().reverse();if(!L.length)return '<p class="empty">Nothing recorded yet. Activity is recorded from this update on.</p>';var day="",h='<div class="tl">';
+  L.forEach(function(e){var d=new Date(e[0]*1000),k=d.toLocaleDateString([],{weekday:"long",month:"short",day:"numeric"});if(k!==day){day=k;h+='<h4>'+esc(k)+'</h4>'}
+    h+='<div><time>'+esc(d.toLocaleTimeString([],{hour:"numeric",minute:"2-digit"}))+'</time><span>'+esc(logText(e,s))+'</span></div>'});return h+'</div>'}
+
+/* ---------- challenge: release schedule, overview, awards ---------- */
+function loadChallenge(t){if(t)CH=t;api("GET","admin/challenge/"+CH).then(renderChallenge).catch(fail)}
+function releaseHtml(R){var st=R.settings,on=st.on;
+  return '<div class="card"><h2 style="font-size:1.3rem">Lesson release</h2><p class="muted" style="margin:4px 0 12px">Choose how lessons open for learners. Times are New York time. A lesson a learner has already started always stays open for them. Checkpoints open with the lesson before them, and the final with the last lesson.</p>'+
+   '<div class="evform"><label>How lessons open<select id="rl-mode">'+[["open","All lessons open now"],["daily","One lesson a day, automatically"],["manual","Only the ones I release"]].map(function(o){return '<option value="'+o[0]+'"'+(o[0]===st.mode?' selected':'')+'>'+o[1]+'</option>'}).join("")+'</select></label>'+
+   '<label class="rl-d">Day 1 (the first lesson opens)<input id="rl-start" type="date" value="'+esc(st.start)+'"></label><label class="rl-d">Opening time each day (New York)<input id="rl-time" type="time" value="'+esc(st.time)+'"></label></div>'+
+   '<div class="actions" style="margin-top:12px"><button class="btn" id="rl-save">Save release settings</button></div>'+
+   '<div class="tw" style="margin-top:14px"><table style="min-width:600px"><thead><tr><th>Day</th><th>Lesson or quiz</th><th>Status</th><th>Action</th></tr></thead><tbody>'+
+   R.items.map(function(it){var hand=on.indexOf(it.key)>=0;return '<tr style="cursor:default"><td>'+it.day+'</td><td class="wrap">'+esc(it.title)+'</td><td class="wrap">'+(it.open?'<span class="pillst on">Open</span>':'<span class="pillst off">Locked</span>')+
+     (hand?' <span class="muted">released by hand</span>':it.at?' <span class="muted">'+(it.open?'opened ':'opens ')+esc(nyWhen(it.at))+'</span>':'')+'</td><td>'+
+     (st.mode==="open"?'':hand?'<button class="btn alt sm" data-off="'+it.key+'">Undo release</button>':it.open?'':'<button class="btn sm" data-on="'+it.key+'">Release now</button>')+'</td></tr>'}).join("")+'</tbody></table></div></div>'}
+function renderChallenge(d){var D=d.dash,R=d.release;
+  function t(n,l){return '<div class="card stat"><b>'+esc(n)+'</b><span>'+l+'</span></div>'}
+  var h='<div class="top"><button class="btn alt back" id="bk">‹ All learners</button><h1>Challenge</h1><select id="chc" aria-label="Course" style="max-width:320px">'+Object.keys(COURSES).map(function(k){return '<option value="'+k+'"'+(k===d.track?' selected':'')+'>'+esc(COURSES[k])+'</option>'}).join("")+'</select></div>'+
+   (R?releaseHtml(R):'<div class="card"><p class="muted" style="margin:0">This course’s lessons are built into the learner page, so they are always open.</p></div>')+
+   '<h3 class="sec">Overview</h3><div class="stats">'+t(D.learners,"students in this course ("+D.registered+" registered)")+t(D.activeToday,"active today")+
+    t(D.today?D.today.done+" / "+D.learners:"–",D.today?"finished today’s lesson (Lesson "+D.today.id+")":"finished today’s lesson (set a release schedule to track this)")+
+    t(D.behind.length,"falling behind (2 or more open lessons not done)")+t(pctTxt(D.acc),"average accuracy")+t(fmtDur(D.avgTime),"average time per lesson")+
+    t(D.lessonsDone,"lessons completed in total")+t(D.completion+"%","overall completion")+t(D.finished,"finished every lesson and the final")+t(D.released+" / "+D.total,"lessons open")+'</div>'+
+   (d.checkpoints.length?'<h3 class="sec">Checkpoints</h3><div class="card"><div class="tw"><table style="min-width:520px"><thead><tr><th>Checkpoint</th><th>Completed</th><th>Completion rate</th><th>Average score</th></tr></thead><tbody>'+
+    d.checkpoints.map(function(c){return '<tr style="cursor:default"><td>'+esc(c.title)+'</td><td>'+c.done+' / '+D.learners+'</td><td>'+pctTxt(c.rate)+'</td><td>'+pctTxt(c.avg)+'</td></tr>'}).join("")+'</tbody></table></div></div>':'')+
+   '<h3 class="sec">Awards <span class="badge">only admins see these</span></h3><div class="awards">'+d.awards.map(function(a){return '<div class="card award"><b>'+esc(a.name)+'</b><span class="muted">'+esc(a.desc)+'</span><ol>'+
+    (a.winners.length?a.winners.map(function(w){return '<li><button class="lnk" data-uid="'+w.id+'">'+esc(w.name)+'</button><small>'+esc(w.detail)+'</small></li>'}).join(""):'<li class="muted">No one yet</li>')+'</ol></div>'}).join("")+'</div>'+
+   '<h3 class="sec">Lessons</h3><div class="card">'+(d.hardest.length?'<p style="margin:0 0 10px"><b>Hardest lessons:</b> '+d.hardest.map(function(l){return esc("Lesson "+l.id+" ("+pctTxt(l.acc)+" right)")}).join(", ")+'</p>':'')+
+    '<div class="tw"><table style="min-width:900px"><thead><tr><th>Lesson</th><th>Started</th><th>Completed</th><th>Average time</th><th>Accuracy</th><th>Opened</th><th>Reviews</th><th>Started, not finished</th></tr></thead><tbody>'+
+    d.lessons.map(function(l){return '<tr style="cursor:default"><td class="wrap"><b>'+l.id+'.</b> '+esc(l.title)+(R&&!l.released?' <span class="pillst off">Locked</span>':'')+'</td><td>'+l.started+'</td><td>'+l.done+'</td><td>'+fmtDur(l.avgTime)+'</td><td>'+pctTxt(l.acc)+'</td><td>'+l.opens+'</td><td>'+l.revisits+'</td><td>'+l.unfinished+'</td></tr>'}).join("")+'</tbody></table></div></div>'+
+   '<h3 class="sec">Most missed questions</h3><div class="card">'+(d.questions.length?'<div class="tw"><table style="min-width:640px"><thead><tr><th>Where</th><th>Question</th><th>Wrong</th><th>Times asked</th><th>Wrong rate</th></tr></thead><tbody>'+
+    d.questions.map(function(q){return '<tr style="cursor:default"><td>'+esc(q.where)+'</td><td class="wrap">'+esc(q.q)+'</td><td>'+q.wrong+'</td><td>'+q.seen+'</td><td>'+pctTxt(q.rate)+'</td></tr>'}).join("")+'</tbody></table></div>':'<p class="empty">No answers recorded yet. They appear as learners take quizzes.</p>')+'</div>'+
+   '<h3 class="sec">Falling behind</h3><div class="card">'+(D.behind.length?'<ul class="glist">'+D.behind.map(function(b){return '<li><button class="lnk" data-uid="'+b.id+'">'+esc(b.name)+'</button><span class="muted">'+b.done+' of '+D.released+' open lessons done</span></li>'}).join("")+'</ul>':'<p class="empty">No one is more than one lesson behind.</p>')+'</div>';
+  app.innerHTML=h;
+  document.getElementById("bk").onclick=function(){loadList()};
+  document.getElementById("chc").onchange=function(e){loadChallenge(e.target.value)};
+  app.querySelectorAll("[data-uid]").forEach(function(b){b.onclick=function(){BACK="challenge";openUser(+b.dataset.uid,CH)}});
+  if(!R)return;
+  var st=R.settings,mode=document.getElementById("rl-mode");
+  function showDates(){app.querySelectorAll(".rl-d").forEach(function(el){el.style.display=mode.value==="daily"?"":"none"})}
+  mode.onchange=showDates;showDates();
+  function put(body,msg){api("PUT","admin/release/"+CH,body).then(function(){toast(msg);loadChallenge()}).catch(fail)}
+  document.getElementById("rl-save").onclick=function(){var m=mode.value,on=st.on.slice();
+    if(m==="manual"&&st.mode==="daily")R.items.forEach(function(it){if(it.open&&on.indexOf(it.key)<0)on.push(it.key)});   // keep what is already open
+    put({mode:m,start:document.getElementById("rl-start").value,time:document.getElementById("rl-time").value||"07:00",on:on},"Release settings saved")};
+  app.querySelectorAll("[data-on]").forEach(function(b){b.onclick=function(){put({mode:st.mode,start:st.start,time:st.time,on:st.on.concat([b.dataset.on])},"Released")}});
+  app.querySelectorAll("[data-off]").forEach(function(b){b.onclick=function(){put({mode:st.mode,start:st.start,time:st.time,on:st.on.filter(function(k){return k!==b.dataset.off})},"Release undone")}})}
+
 var BADGE_NAMES={first:"First Step",whiz:"Quiz Whiz",games:"Game Master",streak:"3-Day Streak",half:"Halfway There",all:"Journey Complete",bonus:"Bonus Hunter",champ:"Champion",master:"Master"};
 function wireUser(u){
-  document.getElementById("bk").onclick=function(){loadList()};
+  document.getElementById("bk").onclick=function(){if(BACK==="challenge")loadChallenge();else loadList()};
   document.getElementById("rp").onclick=function(){resetPw(u)};
   document.getElementById("del").onclick=function(){delUser(u)}}
 function resetPw(u){
