@@ -22,7 +22,7 @@ const LESSONS = [
   more: [
    { t: "Why it came down", p: "It is one of the early surahs revealed in Makkah. A report in the books of tafsir says Quraysh asked three questions to test the Prophet ﷺ: about the young men of the cave, the king who reached East and West, and the soul. He said he would answer the next day, but forgot to say in sha Allah, and the revelation was delayed for some days." },
    { t: "Calm from Allah", p: "A Companion was reciting this surah when he saw lights coming down, and his horse became restless. The Prophet ﷺ said it was sakinah: calm that Allah sends down with the recitation." },
-   { t: "Protection from the Dajjal", p: "The Prophet ﷺ told us to recite the opening of this surah against the Dajjal. The first story is about believers running from a cruel ruler to save their faith, and verse 8 reminds us that only Allah controls the earth, even when someone seems to control food and water." },
+   { t: "Protection from the Dajjal", p: "The Prophet ﷺ told us to recite the opening of this surah against the Dajjal. The first story is about believers running from a cruel ruler to save their faith, and verse 8 reminds us that only Allah controls the earth, even when someone seems to control food and water. Verse 8 says: “And indeed, We will make that which is upon it [into] a barren ground.”" },
    { t: "Praise and the Book", l: [
     "Hamd is praise given because Allah truly deserves it. It is more than saying thank you.",
     "Allah calls the Prophet ﷺ ‘abdihi, “His servant”. It is the highest honour a person can have.",
@@ -42,6 +42,14 @@ const LESSONS = [
    ["Dajjal", "The great deceiver near the end of time"],
    ["Zinah", "Decoration, the beauty of this world"],
   ] },
+  // Play: quick practice questions, different from the quiz.
+  play: [
+   { q: "What does hamd mean?", o: ["A thank-you card", "Praise that Allah truly deserves", "A kind of prayer mat"], a: 1, w: "The answer is: Praise that Allah truly deserves." },
+   { q: "What does Allah call the Prophet ﷺ in verse 1?", o: ["His servant", "A king", "A poet"], a: 0, w: "The answer is: His servant." },
+   { q: "What did a Companion see while reciting this surah?", o: ["Rain falling", "Birds flying", "Lights coming down"], a: 2, w: "The answer is: Lights coming down." },
+   { q: "What is sakinah?", o: ["A city", "Calm that Allah sends", "A kind of tree"], a: 1, w: "The answer is: Calm that Allah sends." },
+   { q: "Is “our grandparents said it” proof about Allah?", o: ["No", "Yes"], a: 0, w: "The answer is: No." },
+  ],
   quiz: [
    { q: "What does Al-Kahf mean?", o: ["The mountain", "The cave", "The garden"], a: 1, w: "Kahf means cave, a place of safety." },
    { q: "How many first verses protect from the Dajjal when memorized?", o: ["Three", "Five", "Ten"], a: 2, w: "Memorize the first ten verses." },
@@ -84,6 +92,14 @@ const LESSONS = [
    "They entered the cave and made du’a",
    "Allah put them into a deep sleep",
   ] },
+  // Play: quick practice questions, different from the quiz.
+  play: [
+   { q: "What is Ar-Raqim explained as?", o: ["A king’s name", "The mountain of the cave, or a tablet at its entrance", "A kind of dog"], a: 1, w: "The answer is: The mountain of the cave, or a tablet at its entrance." },
+   { q: "Iman, our faith, can:", o: ["Go up", "Never change", "Only go down"], a: 0, w: "The answer is: Go up." },
+   { q: "Who is shaded on the Day of Judgment?", o: ["The richest person", "The fastest runner", "A young person who grew up worshipping Allah"], a: 2, w: "The answer is: A young person who grew up worshipping Allah." },
+   { q: "What did the young men ask their people for?", o: ["Food", "Clear proof for worshipping idols", "Money"], a: 1, w: "The answer is: Clear proof for worshipping idols." },
+   { q: "If we come to Allah walking, He comes to us:", o: ["Running", "Slowly", "Not at all"], a: 0, w: "The answer is: Running." },
+  ],
   quiz: [
    { q: "Who went to the cave?", o: ["Old merchants", "Young believers", "Soldiers"], a: 1, w: "They were young men who believed in Allah." },
    { q: "What did they ask Allah for?", o: ["Gold", "Mercy and right guidance", "Fame"], a: 1, w: "Their du’a asked for mercy and right guidance." },
@@ -128,6 +144,14 @@ const LESSONS = [
    ["Next year I will go for Umrah", 0],
    ["I live in Georgia", 1],
   ] },
+  // Play: quick practice questions, different from the quiz.
+  play: [
+   { q: "How did the sun reach them in the cave?", o: ["It burned them all day", "Gentle light, without shining straight on them", "It never reached them"], a: 1, w: "The answer is: Gentle light, without shining straight on them." },
+   { q: "What did Allah do while they slept?", o: ["Woke them every day", "Fed them", "Turned them right and left"], a: 2, w: "The answer is: Turned them right and left." },
+   { q: "What did they pay for the food with?", o: ["Silver coins", "Paper money", "Gold bars"], a: 0, w: "The answer is: Silver coins." },
+   { q: "How many were they, according to most scholars?", o: ["Three", "Five", "Seven"], a: 2, w: "The answer is: Seven." },
+   { q: "If you forget to say in sha Allah, you:", o: ["Can never say it", "Say it when you remember", "Say it ten times"], a: 1, w: "The answer is: Say it when you remember." },
+  ],
   quiz: [
    { q: "Who was at the entrance of the cave?", o: ["A lion", "Their dog", "A guard"], a: 1, w: "Their dog stretched its paws at the entrance." },
    { q: "How long did they think they had slept?", o: ["A day or part of a day", "A month", "300 years"], a: 0, w: "They thought only a day or part of a day had passed." },
@@ -166,6 +190,14 @@ const LESSONS = [
    ["Reminding each other kindly", 0],
    ["Leaving a friend out", 1],
   ] },
+  // Play: quick practice questions, different from the quiz.
+  play: [
+   { q: "Whom did the leaders of Quraysh want sent away?", o: ["Poorer Companions like Bilal", "The angels", "The children"], a: 0, w: "The answer is: Poorer Companions like Bilal." },
+   { q: "When do the good people in verse 28 call on Allah?", o: ["Only on Eid", "Morning and evening", "Never"], a: 1, w: "The answer is: Morning and evening." },
+   { q: "Are people robots with no choice?", o: ["Yes", "No, we really choose"], a: 1, w: "The answer is: No, we really choose." },
+   { q: "What is the greatest joy in Paradise?", o: ["Gold bracelets", "Soft couches", "Seeing Allah"], a: 2, w: "The answer is: Seeing Allah." },
+   { q: "People should be judged by their:", o: ["Faith", "Clothes", "Money"], a: 0, w: "The answer is: Faith." },
+  ],
   quiz: [
    { q: "What acts like our “cave” today?", o: ["Our phone", "The Quran", "Our money"], a: 1, w: "Reciting the Quran protects us." },
    { q: "Who should we stay close to?", o: ["The richest", "The loudest", "Those who remember Allah"], a: 2, w: "Stay with those who call on Allah morning and evening." },
@@ -205,6 +237,14 @@ const LESSONS = [
    ["Looking down on a friend", "Speaking with mercy"],
    ["Feeling jealous", "“May Allah bless them in it”"],
   ] },
+  // Play: quick practice questions, different from the quiz.
+  play: [
+   { q: "What protected the delicate grapevines?", o: ["A tall wall", "Strong palm trees", "Guards"], a: 1, w: "The answer is: Strong palm trees." },
+   { q: "What did the companion do when he himself was insulted?", o: ["Stayed calm", "Shouted back", "Left forever"], a: 0, w: "The answer is: Stayed calm." },
+   { q: "Kufr can also mean:", o: ["Being tired", "Being rich", "Being ungrateful"], a: 2, w: "The answer is: Being ungrateful." },
+   { q: "When you make du’a for another Muslim, an angel says:", o: ["Try again", "Ameen, and the same for you", "Nothing"], a: 1, w: "The answer is: Ameen, and the same for you." },
+   { q: "The man thought being rich meant:", o: ["Allah was pleased with him", "He should share more", "He should pray more"], a: 0, w: "The answer is: Allah was pleased with him." },
+  ],
   quiz: [
    { q: "What grew around the grapevines?", o: ["Date palms", "Olive trees", "Roses"], a: 0, w: "Date palms surrounded the grapevines." },
    { q: "What was the man’s main fault?", o: ["He gardened too much", "He was proud and ungrateful", "He had no friends"], a: 1, w: "He was proud and forgot Allah gave him everything." },
@@ -249,6 +289,14 @@ const LESSONS = [
    ["Money", 0],
    ["Telling the truth", 1],
   ] },
+  // Play: quick practice questions, different from the quiz.
+  play: [
+   { q: "Too much rain:", o: ["Always helps", "Can drown plants", "Turns into gold"], a: 1, w: "The answer is: Can drown plants." },
+   { q: "Which of these is a lasting good deed?", o: ["A new phone", "A high score", "Saying SubhanAllah"], a: 2, w: "The answer is: Saying SubhanAllah." },
+   { q: "How will people stand on that Day?", o: ["In rows, with none of their status", "In their palaces", "With their cars"], a: 0, w: "The answer is: In rows, with none of their status." },
+   { q: "Iblis refused to bow to:", o: ["Musa (pbuh)", "Adam (pbuh)", "Yusuf (pbuh)"], a: 1, w: "The answer is: Adam (pbuh)." },
+   { q: "Why does Allah give people time?", o: ["To forget", "To play", "To come back to Him"], a: 2, w: "The answer is: To come back to Him." },
+  ],
   quiz: [
    { q: "Life in this world is compared to:", o: ["A rock", "Rain and plants", "A road"], a: 1, w: "Like plants after rain: green, then dry." },
    { q: "Money and children are:", o: ["The decoration of this life", "Bad things", "Everlasting"], a: 0, w: "They are a decoration of this life." },
@@ -292,6 +340,14 @@ const LESSONS = [
    "They meet al-Khidr",
    "They board the boat",
   ] },
+  // Play: quick practice questions, different from the quiz.
+  play: [
+   { q: "What does al-Khidr mean?", o: ["The green one", "The tall one", "The traveller"], a: 0, w: "The answer is: The green one." },
+   { q: "Who forgot to mention the fish?", o: ["Musa (pbuh)", "Al-Khidr", "Yusha’"], a: 2, w: "The answer is: Yusha’." },
+   { q: "Did Musa (pbuh) scold Yusha’ for forgetting?", o: ["Yes", "No"], a: 1, w: "The answer is: No." },
+   { q: "What does Allah mention first about al-Khidr?", o: ["His mercy", "His knowledge", "His wealth"], a: 0, w: "The answer is: His mercy." },
+   { q: "The bird’s sip from the sea shows that:", o: ["Birds are thirsty", "Our knowledge is tiny next to Allah’s", "The sea is small"], a: 1, w: "The answer is: Our knowledge is tiny next to Allah’s." },
+  ],
   quiz: [
    { q: "Who travelled with Musa (pbuh)?", o: ["Harun", "Yusha’ bin Nun", "Dawud"], a: 1, w: "His young companion was Yusha’ bin Nun." },
    { q: "What sign showed the meeting place?", o: ["A star", "The fish slipping away", "A tree"], a: 1, w: "Where the fish slipped away, there he would be." },
@@ -329,6 +385,14 @@ const LESSONS = [
    ["What happened to the boy", "His parents’ faith was protected"],
    ["A wall repaired for free", "The orphans’ treasure stayed safe"],
   ] },
+  // Play: quick practice questions, different from the quiz.
+  play: [
+   { q: "What did the town refuse to give them?", o: ["A boat", "Directions", "Food"], a: 2, w: "The answer is: Food." },
+   { q: "Who said he wished Musa (pbuh) had been patient?", o: ["The Prophet ﷺ", "Yusha’", "The king"], a: 0, w: "The answer is: The Prophet ﷺ." },
+   { q: "The boat owners were:", o: ["Very rich", "Poor people who still gave free rides", "Soldiers"], a: 1, w: "The answer is: Poor people who still gave free rides." },
+   { q: "What did Allah give the boy’s parents?", o: ["Gold", "A palace", "A better, kinder child"], a: 2, w: "The answer is: A better, kinder child." },
+   { q: "What does alhamdulillah ‘ala kulli hal mean?", o: ["Praise be to Allah in every situation", "Thank you for the food", "See you tomorrow"], a: 0, w: "The answer is: Praise be to Allah in every situation." },
+  ],
   quiz: [
    { q: "Why was the boat damaged?", o: ["By accident", "So the king would not take it", "To punish the owners"], a: 1, w: "A damaged boat was safe from the king." },
    { q: "Whose treasure was under the wall?", o: ["The king’s", "Al-Khidr’s", "Two orphans’"], a: 2, w: "It belonged to two orphan boys." },
@@ -368,6 +432,14 @@ const LESSONS = [
    ["Iron and copper", "What the barrier was made of"],
    ["“A mercy from my Lord”", "What he said when it was done"],
   ] },
+  // Play: quick practice questions, different from the quiz.
+  play: [
+   { q: "What does Dhul-Qarnayn mean?", o: ["The king of kings", "The one with two horns", "The traveller"], a: 1, w: "The answer is: The one with two horns." },
+   { q: "Was Dhul-Qarnayn most likely a prophet?", o: ["Yes", "No, a good king"], a: 1, w: "The answer is: No, a good king." },
+   { q: "In the West, the sun looked like it set into:", o: ["A murky spring", "A mountain", "A city"], a: 0, w: "The answer is: A murky spring." },
+   { q: "In the East he found people:", o: ["In big castles", "On ships", "With no shelter from the sun"], a: 2, w: "The answer is: With no shelter from the sun." },
+   { q: "How did the people help build the barrier?", o: ["With money", "With their strength", "They didn’t help"], a: 1, w: "The answer is: With their strength." },
+  ],
   quiz: [
    { q: "Which trial is this story about?", o: ["Wealth", "Power", "Knowledge"], a: 1, w: "The fourth trial is power." },
    { q: "What was the barrier made of?", o: ["Wood", "Stone and mud", "Iron and copper"], a: 2, w: "Iron blocks with melted copper poured over them." },
@@ -410,6 +482,14 @@ const LESSONS = [
    ["Knowledge", "Humility and patience"],
    ["Power", "Being fair and thanking Allah"],
   ] },
+  // Play: quick practice questions, different from the quiz.
+  play: [
+   { q: "The biggest losers are those who:", o: ["Never try", "Work hard on the wrong path", "Win prizes"], a: 1, w: "The answer is: Work hard on the wrong path." },
+   { q: "Where is Al-Firdaws?", o: ["Under the sea", "On a mountain", "Beneath the Throne"], a: 2, w: "The answer is: Beneath the Throne." },
+   { q: "Showing off is:", o: ["A small kind of shirk", "A good deed", "Fine if no one sees"], a: 0, w: "The answer is: A small kind of shirk." },
+   { q: "A wrong road:", o: ["Is a shortcut", "Never reaches the right place", "Is always fine"], a: 1, w: "The answer is: Never reaches the right place." },
+   { q: "If showing off creeps in, you should:", o: ["Make your intention for Allah again", "Stop doing good forever", "Ignore it"], a: 0, w: "The answer is: Make your intention for Allah again." },
+  ],
   quiz: [
    { q: "What is the highest level of Paradise?", o: ["Al-Firdaws", "Al-Kahf", "Ar-Raqim"], a: 0, w: "Al-Firdaws is the highest." },
    { q: "What goes together with faith?", o: ["Wealth", "Good deeds", "Fame"], a: 1, w: "Faith and good deeds go together." },
@@ -449,7 +529,7 @@ export default {
   name: "Surah Al-Kahf",
   lines: ["Turn to Allah and He will protect you.", "One step towards Allah, and He helps you more.", "Ma sha Allah guards a grateful heart.", "Stay humble and keep learning.", "What you do for Allah lasts."],
   versesSource: SOURCE,
-  // The Play tab uses the same questions as the quiz, in a random order; it is practice and is never graded.
-  lessons: LESSONS.map((l) => ({ ...l, play: l.quiz, ayat: ayat(l.verses[0], l.verses[1]) })),
+  // The Play tab has its own practice questions (play), separate from the quiz; it is never graded.
+  lessons: LESSONS.map((l) => ({ ...l, ayat: ayat(l.verses[0], l.verses[1]) })),
   final: FINAL,
 };
