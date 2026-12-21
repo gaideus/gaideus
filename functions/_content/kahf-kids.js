@@ -50,21 +50,20 @@ const LESSONS = [
    ["Hamd", "Praise that is truly deserved"],
    ["Sakinah", "Calm that Allah sends"],
    ["Dajjal", "The great deceiver near the end of time"],
-   ["Zinah", "Decoration, the beauty of this world"],
   ] },
   // Play: quick practice questions, different from the quiz.
   play: [
-   { q: "What does hamd mean?", o: ["A thank-you card", "Praise that Allah truly deserves", "A kind of prayer mat"], a: 1, w: "The answer is: Praise that Allah truly deserves." },
-   { q: "What does Allah call the Prophet ﷺ in verse 1?", o: ["His servant", "A king", "A poet"], a: 0, w: "The answer is: His servant." },
-   { q: "What did a Companion see while reciting this surah?", o: ["Rain falling", "Birds flying", "Lights coming down"], a: 2, w: "The answer is: Lights coming down." },
+   { q: "What does hamd mean?", o: ["A thank-you card", "Praise that Allah truly deserves", "A kind of song"], a: 1, w: "The answer is: Praise that Allah truly deserves." },
+   { q: "What does Allah tell us about the Quran at the beginning of Surah Al-Kahf?", o: ["It is a book of stories", "It is only for adults", "It is a book that guides us straight"], a: 2, w: "Allah sent down the Book with nothing crooked in it, to guide us straight." },
+   { q: "What did a Companion see while reciting this surah?", o: ["Rain falling", "Birds flying", "A cloud coming down"], a: 2, w: "A cloud came down over him while he recited, bringing sakinah." },
    { q: "What is sakinah?", o: ["A city", "Calm that Allah sends", "A kind of tree"], a: 1, w: "The answer is: Calm that Allah sends." },
-   { q: "Is “our grandparents said it” proof about Allah?", o: ["No", "Yes"], a: 0, w: "The answer is: No." },
+   { q: "How do we know what is true about Allah?", o: ["Whatever people around us say", "By learning from the Quran and authentic Sunnah", "Whatever our grandparents did"], a: 1, w: "We learn the truth about Allah from the Quran and the authentic Sunnah." },
   ],
   quiz: [
    { q: "What does Al-Kahf mean?", o: ["The mountain", "The cave", "The garden"], a: 1, w: "Kahf means cave, a place of safety." },
-   { q: "How many first verses protect from the Dajjal when memorized?", o: ["Three", "Five", "Ten"], a: 2, w: "Memorize the first ten verses." },
+   { q: "How many verses from the beginning of Surah Al-Kahf protect from the Dajjal when memorized?", o: ["Three", "Five", "Ten"], a: 2, w: "Memorize the first ten verses." },
    { q: "When is it recommended to recite the surah?", o: ["On Friday", "Only in Ramadan", "Once a year"], a: 0, w: "On Friday it brings light until the next Friday." },
-   { q: "What is this world’s beauty for?", o: ["To keep forever", "To test us", "To show off"], a: 1, w: "The beauty of this world is a test." },
+   { q: "Why does Allah give us beautiful things in the world?", o: ["To keep forever", "To test us", "To show off"], a: 1, w: "The beauty of this world is a test." },
    { q: "Allah looks for deeds that are:", o: ["The most", "The best", "The loudest"], a: 1, w: "Allah tests who is best in deeds." },
   ],
  },
@@ -105,11 +104,11 @@ const LESSONS = [
   ] },
   // Play: quick practice questions, different from the quiz.
   play: [
-   { q: "What is Ar-Raqim explained as?", o: ["A king’s name", "The mountain of the cave, or a tablet at its entrance", "A kind of dog"], a: 1, w: "The answer is: The mountain of the cave, or a tablet at its entrance." },
+   { q: "What did Allah do to the young men’s hearts when they stood up for their faith?", o: ["Made them proud", "Made their hearts firm", "Made them forget their people"], a: 1, w: "Allah made their hearts firm, so they could stand up and speak the truth." },
    { q: "Iman, our faith, can:", o: ["Go up", "Never change", "Only go down"], a: 0, w: "The answer is: Go up." },
-   { q: "Who is shaded on the Day of Judgment?", o: ["The richest person", "The fastest runner", "A young person who grew up worshipping Allah"], a: 2, w: "The answer is: A young person who grew up worshipping Allah." },
+   { q: "What did Allah give the young men because of their faith?", o: ["Lots of gold", "A big army", "More guidance"], a: 2, w: "Because they believed, Allah increased them in guidance." },
    { q: "What did the young men ask their people for?", o: ["Food", "Clear proof for worshipping idols", "Money"], a: 1, w: "The answer is: Clear proof for worshipping idols." },
-   { q: "If we come to Allah walking, He comes to us:", o: ["Running", "Slowly", "Not at all"], a: 0, w: "The answer is: Running." },
+   { q: "What happens when we sincerely try to come closer to Allah?", o: ["Our efforts do not matter", "We must become perfect first", "Allah responds with even greater generosity"], a: 2, w: "If we come to Allah walking, He comes to us running." },
   ],
   quiz: [
    { q: "Who went to the cave?", o: ["Old merchants", "Young believers", "Soldiers"], a: 1, w: "They were young men who believed in Allah." },
