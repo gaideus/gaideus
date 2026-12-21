@@ -33,7 +33,7 @@ const LESSONS = [
    { t: "Protection from the Dajjal", p: "The Prophet ﷺ told us to recite the opening of this surah against the Dajjal. The first story is about believers running from a cruel ruler to save their faith, and verse 8 reminds us that only Allah controls the earth, even when someone seems to control food and water. Verse 8 says: “And indeed, We will make that which is upon it [into] a barren ground.”" },
    { t: "Ten verses that end with a du’a", p: "The first ten verses end with the young men’s du’a: “Our Lord, grant us from Yourself mercy and prepare for us from our affair right guidance.” Mercy and guidance are exactly what we need when trials come." },
    { t: "Praise and the Book", l: [
-    "Hamd is praise given because Allah truly deserves it. It is wider than shukr, thanks for a favour, and more sincere than madh, which can be flattery.",
+    "Hamd is praise that is truly deserved: the one praised is worthy of it. Here all hamd is for Allah. It is wider than shukr, thanks for a favour, and more sincere than madh, which can be flattery.",
     "Allah calls the Prophet ﷺ ‘abdihi, “His servant”. It is the highest honour a person can have, and the same word is used for the Night Journey.",
     "The Quran is straight, with nothing crooked in it, and it puts other things straight.",
     "In a verse and a half come belief in Allah, the Messenger and the Hereafter, together with love, fear and hope.",
@@ -53,9 +53,9 @@ const LESSONS = [
   ] },
   // Play: quick practice questions, different from the quiz.
   play: [
-   { q: "What does hamd mean?", o: ["A thank-you card", "Praise that Allah truly deserves", "A kind of song"], a: 1, w: "The answer is: Praise that Allah truly deserves." },
+   { q: "What does hamd mean?", o: ["A thank-you card", "Praise that is truly deserved", "A kind of song"], a: 1, w: "Hamd means praise that is truly deserved: the one praised is worthy of it." },
    { q: "What does Allah tell us about the Quran at the beginning of Surah Al-Kahf?", o: ["It is a book of stories", "It is only for adults", "It is a book that guides us straight"], a: 2, w: "Allah sent down the Book with nothing crooked in it, to guide us straight." },
-   { q: "What did a Companion see while reciting this surah?", o: ["Rain falling", "Birds flying", "A cloud coming down"], a: 2, w: "A cloud came down over him while he recited, bringing sakinah." },
+   { q: "What did a Companion see while reciting this surah?", o: ["Rain falling", "Light coming down", "A cloud coming down"], a: 2, w: "A cloud came down over him while he recited, bringing sakinah." },
    { q: "What is sakinah?", o: ["A city", "Calm that Allah sends", "A kind of tree"], a: 1, w: "The answer is: Calm that Allah sends." },
    { q: "How do we know what is true about Allah?", o: ["Whatever people around us say", "By learning from the Quran and authentic Sunnah", "Whatever our grandparents did"], a: 1, w: "We learn the truth about Allah from the Quran and the authentic Sunnah." },
   ],
