@@ -65,7 +65,7 @@ export function courseStats(p, track, withLog) {
   p = migrated(p, track);
   const c = CONTENT[track] || {}, finN = c.final ? c.final.length : 20;
   const fin = p.final && typeof p.final === "object" ? p.final : {}, cpd = p.cps && typeof p.cps === "object" ? p.cps : {};
-  let xp = 0, pct = 0, mastered = 0, stars = 0, done = 0, touched = false;
+  let xp = 0, mastered = 0, stars = 0, done = 0, touched = false;
   const lessons = out.map((l) => {
     const s = p.lessons[l.id] || {}, best = typeof s.best === "number" ? s.best : null;
     const f = best == null ? 0 : best / l.q, st = f >= 1 ? 3 : f >= 0.75 ? 2 : f >= 0.5 ? 1 : 0, complete = !!(s.learned && s.game && best != null);
@@ -73,7 +73,6 @@ export function courseStats(p, track, withLog) {
     if (s.learned && st >= 2) mastered++;
     if (complete) done++;
     stars += st;
-    pct += ((s.learned ? 1 : 0) + (s.game ? 1 : 0) + st / 3) / 3;
     xp += (s.learned ? 30 : 0) + (s.game ? 20 : 0) + (best != null ? 20 : 0) + (best != null && l.q && best >= l.q ? 15 : 0);
     return { id: l.id, title: l.title, learned: !!s.learned, game: !!s.game, best, total: l.q, stars: st, tries: num(s.tries), done: complete, ...trk(s) };
   });
@@ -95,7 +94,7 @@ export function courseStats(p, track, withLog) {
   const timed = lessons.filter((l) => l.done && l.t > 0), fastest = timed.length ? timed.reduce((a, b) => (b.t < a.t ? b : a)) : null;
   const opened = lessons.map((l) => l.o).filter(Boolean);
   const r = {
-    track, name: COURSE_NAMES[track], total: out.length, pct: Math.round((pct / out.length) * 100), mastered, done, stars, xp, level,
+    track, name: COURSE_NAMES[track], total: out.length, pct: out.length ? Math.round((mastered / out.length) * 100) : 0, mastered, done, stars, xp, level,
     streak: streakOf(days), bestStreak, days: [...days].sort(), freeze: typeof p.freeze === "string" ? p.freeze : null,
     at: typeof p.at === "number" ? Math.floor(p.at / 1000) : null, lessons, checkpoints, final,
     badges: Array.isArray(p.badges) ? p.badges.slice(0, 30).map((x) => str(x, 40)) : [],
