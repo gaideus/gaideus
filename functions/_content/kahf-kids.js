@@ -55,7 +55,7 @@ const LESSONS = [
   play: [
    { q: "What does hamd mean?", o: ["A thank-you card", "Praise that is truly deserved", "A kind of song"], a: 1, w: "Hamd means praise that is truly deserved: the one praised is worthy of it." },
    { q: "What does Allah tell us about the Quran at the beginning of Surah Al-Kahf?", o: ["It is a book of stories", "It is only for adults", "It is a book that guides us straight"], a: 2, w: "Allah sent down the Book with nothing crooked in it, to guide us straight." },
-   { q: "What did a Companion see while reciting this surah?", o: ["Rain falling", "Light coming down", "A cloud coming down"], a: 2, w: "A cloud came down over him while he recited, bringing sakinah." },
+   { q: "What did a Companion see while reciting this surah?", o: ["Rain falling", "Light coming down", "A cloud coming down"], a: 1, w: "He saw light coming down while he recited. It was sakinah, calm from Allah." },
    { q: "What is sakinah?", o: ["A city", "Calm that Allah sends", "A kind of tree"], a: 1, w: "The answer is: Calm that Allah sends." },
    { q: "How do we know what is true about Allah?", o: ["Whatever people around us say", "By learning from the Quran and authentic Sunnah", "Whatever our grandparents did"], a: 1, w: "We learn the truth about Allah from the Quran and the authentic Sunnah." },
   ],
