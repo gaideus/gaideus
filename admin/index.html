@@ -46,6 +46,11 @@ input{border:2px solid var(--line);border-radius:12px;padding:10px 12px;backgrou
 /* stats */
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:6px 0 18px}
 .stat{padding:14px}
+.ccount{margin:0 0 18px;padding:14px}.ccount h2{font-size:1.05rem;margin:0 0 10px}
+.ccgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.cc{display:grid;gap:2px;text-align:left;padding:10px 12px;border:2px solid var(--line);border-radius:14px;background:none;font:inherit;color:inherit;cursor:pointer}
+.cc:hover,.cc.on{border-color:var(--primary,#2E5B6B)}
+.cc .ccn{font-weight:700;font-size:.9rem}.cc b{font-size:1.6rem;line-height:1.1}.cc small{color:var(--muted);font-size:.8rem}
 .stat b{display:block;font-family:var(--font-display);font-size:1.9rem;line-height:1.1}
 .stat span{color:var(--muted);font-weight:700;font-size:.9rem}
 /* table */
@@ -149,6 +154,11 @@ function stats(){
       fresh=USERS.filter(function(u){return u.created_at>week}).length;
   function t(n,l){return '<div class="card stat"><b>'+n+'</b><span>'+l+'</span></div>'}
   return '<div class="stats">'+t(USERS.length,"learners")+t(active,"active in the last 7 days")+t(fresh,"joined in the last 7 days")+t(avg+"%","average journey"+(COURSE?"":" (each learner’s last course)"))+t(done,"finished every lesson")+'</div>'}
+/* Learners per course: everyone who has started it, and how many are on it now (the course they used last). */
+function courseCounts(){
+  var rows=Object.keys(COURSES).map(function(k){var all=0,now=0;USERS.forEach(function(u){if(u.courses&&u.courses[k])all++;if(u.last===k)now++});return{k:k,all:all,now:now}});
+  return '<div class="card ccount"><h2>Learners in each course</h2><div class="ccgrid">'+rows.map(function(r){
+    return '<button class="cc'+(COURSE===r.k?' on':'')+'" data-crs="'+r.k+'" title="Show this course in the list below"><span class="ccn">'+esc(COURSES[r.k])+'</span><b>'+r.all+'</b><small>learner'+(r.all===1?'':'s')+' · '+r.now+' on it now</small></button>'}).join("")+'</div></div>'}
 /* The list shows one course for everyone, or each learner's last-used course. Progress comes per course from the server. */
 function view(){return USERS.map(function(u){var t=COURSE||u.last,c=t&&u.courses&&u.courses[t];if(COURSE&&!c)return null;c=c||{};
   return {id:u.id,name:u.name,age:u.age,email:u.email,created_at:u.created_at,last_active:u.last_active,course:t?COURSES[t]||t:"",pct:c.pct||0,mastered:c.mastered||0,total:c.total||0,stars:c.stars||0,xp:c.xp||0,streak:c.streak||0}}).filter(Boolean)}
@@ -165,10 +175,11 @@ function rowsHtml(){
    '<td title="'+esc(fmt(u.last_active))+'">'+esc(ago(u.last_active))+'</td><td title="'+esc(fmt(u.created_at))+'">'+esc(ago(u.created_at))+'</td>'+
    '<td><div class="acts"><button class="btn alt sm" data-rp="'+u.id+'" aria-label="Reset password for '+esc(u.name)+'">Reset password</button><button class="btn danger sm" data-del="'+u.id+'" aria-label="Delete '+esc(u.name)+'">Delete</button></div></td></tr>'}).join("")}
 function renderList(){
-  app.innerHTML=topBar()+stats()+'<div class="card"><div class="tools"><input id="q" type="search" placeholder="Search by name or email" aria-label="Search learners" value="'+esc(QUERY)+'"><select id="crs" aria-label="Course to show">'+[["","Each learner’s last course"]].concat(Object.keys(COURSES).map(function(k){return[k,COURSES[k]]})).map(function(o){return '<option value="'+o[0]+'"'+(o[0]===COURSE?' selected':'')+'>'+esc(o[1])+'</option>'}).join("")+'</select></div><div class="tw"><table><thead><tr>'+
+  app.innerHTML=topBar()+stats()+courseCounts()+'<div class="card"><div class="tools"><input id="q" type="search" placeholder="Search by name or email" aria-label="Search learners" value="'+esc(QUERY)+'"><select id="crs" aria-label="Course to show">'+[["","Each learner’s last course"]].concat(Object.keys(COURSES).map(function(k){return[k,COURSES[k]]})).map(function(o){return '<option value="'+o[0]+'"'+(o[0]===COURSE?' selected':'')+'>'+esc(o[1])+'</option>'}).join("")+'</select></div><div class="tw"><table><thead><tr>'+
    COLS.map(function(c){return '<th scope="col"><button data-sort="'+c[0]+'" '+(SORT.k===c[0]?'data-dir="'+SORT.dir+'"':'')+'>'+c[1]+'</button></th>'}).join("")+'<th scope="col">Actions</th></tr></thead><tbody id="tb">'+rowsHtml()+'</tbody></table></div></div>';
   document.getElementById("out").onclick=logout;document.getElementById("csv").onclick=exportCsv;document.getElementById("grp").onclick=loadGroups;document.getElementById("chb").onclick=function(){loadChallenge()};document.getElementById("evb").onclick=loadEvents;
   document.getElementById("crs").onchange=function(e){COURSE=e.target.value;renderList();document.getElementById("crs").focus()};
+  app.querySelectorAll("[data-crs]").forEach(function(b){b.onclick=function(){COURSE=COURSE===b.dataset.crs?"":b.dataset.crs;renderList()}});
   document.getElementById("q").oninput=function(e){QUERY=e.target.value;document.getElementById("tb").innerHTML=rowsHtml()};
   app.querySelectorAll("th button").forEach(function(b){b.onclick=function(){var k=b.dataset.sort;SORT=SORT.k===k?{k:k,dir:SORT.dir==="asc"?"desc":"asc"}:{k:k,dir:k==="name"||k==="age"?"asc":"desc"};renderList()}});
   var tb=document.getElementById("tb");
