@@ -156,18 +156,18 @@ const LESSONS = [
   ] },
   // Play: quick practice questions, different from the quiz.
   play: [
-   { q: "How did the sun reach them in the cave?", o: ["It burned them all day", "Gentle light, without shining straight on them", "It never reached them"], a: 1, w: "The answer is: Gentle light, without shining straight on them." },
+    { q: "How did the young men appear to someone who saw them?", o: ["Awake", "Eating", "Talking"], a: 0, w: "They were asleep, but they looked awake to anyone who saw them." },
    { q: "What did Allah do while they slept?", o: ["Woke them every day", "Fed them", "Turned them right and left"], a: 2, w: "The answer is: Turned them right and left." },
-   { q: "What did they pay for the food with?", o: ["Silver coins", "Paper money", "Gold bars"], a: 0, w: "The answer is: Silver coins." },
+    { q: "What did they discuss after waking up?", o: ["How long they slept", "Where to go", "What to eat"], a: 0, w: "They asked each other how long they had slept." },
    { q: "What would someone looking into the cave have done?", o: ["Woken them up", "Run away in fear", "Joined them"], a: 1, w: "The answer is: Run away in fear." },
-   { q: "According to the story, what gave them away?", o: ["Their dog barking", "Their loud voices", "Their old coins"], a: 2, w: "The answer is: Their old coins." },
+    { q: "Who made their story known to us?", o: ["The king", "Allah", "Their families"], a: 1, w: "Allah told us their story in the Quran." },
   ],
   quiz: [
    { q: "Who was at the entrance of the cave?", o: ["A lion", "Their dog", "A guard"], a: 1, w: "Their dog stretched its paws at the entrance." },
    { q: "How long did they think they had slept?", o: ["A day or part of a day", "A month", "300 years"], a: 0, w: "They thought only a day or part of a day had passed." },
    { q: "What kind of food did they ask for?", o: ["The biggest", "The cheapest", "The purest"], a: 2, w: "They asked for the purest food." },
    { q: "What did their waking up prove?", o: ["Allah can bring the dead back to life", "Old coins are valuable", "Sleep is healthy"], a: 0, w: "It proved Allah can raise the dead." },
-   { q: "How many were they, according to most scholars?", o: ["Three", "Five", "Seven"], a: 2, w: "The Quran calls the first two numbers guesses, so most scholars say seven." },
+    { q: "What did the young men fear losing if their people discovered them?", o: ["Their silver coins", "Their faith", "Their food"], a: 1, w: "They feared being forced back to the religion of their people and losing their faith." },
   ],
  },
  {
