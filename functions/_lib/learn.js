@@ -120,8 +120,8 @@ export function allCourses(row, withLog) {
 // Per course: "open" (every lesson available: the default unless DEFAULT_RELEASE says otherwise), "manual" (only what the admin releases) or "daily"
 // (lesson N opens on day N of the challenge at the chosen New York time). In any mode the admin can release an
 // item early. Checkpoints open with the lesson before them, the final with the last lesson.
-// Used until an admin saves settings for the course. Al-Kahf starts with only Lesson 1 released.
-const DEFAULT_RELEASE = { "kahf-kids": { mode: "manual", on: ["l1"] } };
+// Used until an admin saves settings for the course. Al-Kahf: Lesson 1 is open, then one new lesson every day at 6:00 AM New York time (Lesson 2 on Dec 24).
+const DEFAULT_RELEASE = { "kahf-kids": { mode: "daily", start: "2026-12-23", time: "06:00", on: ["l1"] } };
 let releaseTable = false;
 async function ensureRelease(env) {
   if (releaseTable) return;
