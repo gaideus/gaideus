@@ -133,6 +133,78 @@ async function login(env, request) {
   return json({ user: { id: u.id, name: u.name, age: u.age, email: u.email, role: "user" } }, 200, { "set-cookie": setCookie });
 }
 
+/* ---------- forgot password ---------- */
+// Many kids sign up with a made-up email (childs-name.parents-name@email.com) that can't get mail. For those we
+// send nothing and point them to our WhatsApp group, where an admin sets a new password (Admin > Reset password).
+// Real emails get a one-time link that works for 1 hour. The reply never says whether an account exists.
+const MADE_UP_DOMAINS = new Set(["email.com", "example.com", "example.org", "example.net", "test.com", "fake.com"]);
+async function canGetMail(domain) {
+  if (MADE_UP_DOMAINS.has(domain)) return false;
+  try {
+    const r = await fetch("https://cloudflare-dns.com/dns-query?type=MX&name=" + encodeURIComponent(domain),
+      { headers: { accept: "application/dns-json" }, signal: AbortSignal.timeout(3000) });
+    const j = await r.json();
+    if (j.Status === 3) return false;                                        // no such domain
+    if (j.Status === 0) return (j.Answer || []).some((a) => a.type === 15 && !/^0\s+\.?$/.test(String(a.data).trim()));
+  } catch {}
+  return true;                                                               // when unsure, try email
+}
+let resetTable = false;
+async function ensureResets(env) {
+  if (resetTable) return;
+  await env.DB.prepare("CREATE TABLE IF NOT EXISTS password_resets (token_hash TEXT PRIMARY KEY, user_id INTEGER NOT NULL, expires_at INTEGER NOT NULL)").run();
+  resetTable = true;
+}
+async function forgot(env, request, url) {
+  const b = await body(request), email = clean(b.email, 254).toLowerCase(), ip = request.headers.get("cf-connecting-ip") || "unknown";
+  if (!EMAIL.test(email)) return fail(400, "Please type the email you used to sign up.");
+  const local = url.hostname === "localhost" || url.hostname === "127.0.0.1";
+  if (!(await canGetMail(email.split("@").pop()))) return json({ via: "whatsapp" });
+  if (!env.RESEND_API_KEY && !local) return json({ via: "whatsapp" });     // reset emails aren't set up yet
+  if ((await tooMany(env, "forgot:" + email, 3, 3600)) || (await tooMany(env, "forgotip:" + ip, 10, 3600)))
+    return fail(429, "Too many tries. Please wait an hour, or ask us in the WhatsApp group.");
+  await noteAttempt(env, "forgot:" + email);
+  await noteAttempt(env, "forgotip:" + ip);
+  const u = await env.DB.prepare("SELECT id, name FROM users WHERE email = ?").bind(email).first();
+  if (u) {
+    await ensureResets(env);
+    const raw = hex(crypto.getRandomValues(new Uint8Array(32)));
+    await env.DB.batch([
+      env.DB.prepare("DELETE FROM password_resets WHERE user_id = ? OR expires_at < ?").bind(u.id, now()),
+      env.DB.prepare("INSERT INTO password_resets (token_hash, user_id, expires_at) VALUES (?, ?, ?)").bind(await sha256hex(raw), u.id, now() + 3600),
+    ]);
+    const link = (local ? url.origin : "https://gaideus.org") + "/reset/#token=" + raw;
+    if (!env.RESEND_API_KEY) console.log("Password reset link (local testing only):", link);
+    else {
+      const text = `Assalamu alaykum ${u.name},\n\nWe got a request to reset the password for your GAIDEUS Learn account.\n\nChoose a new password here (this link works for 1 hour):\n${link}\n\nIf you didn't ask for this, you can ignore this email. Your password will stay the same.\n\nGAIDEUS`;
+      try {
+        const res = await fetch("https://api.resend.com/emails", {
+          method: "POST",
+          headers: { authorization: "Bearer " + env.RESEND_API_KEY, "content-type": "application/json" },
+          body: JSON.stringify({ from: env.RSVP_FROM || "GAIDEUS <support@gaideus.org>", to: [email], subject: "Reset your GAIDEUS Learn password", text }),
+        });
+        if (!res.ok) console.log("Resend error", res.status, (await res.text()).slice(0, 300));
+      } catch (err) { console.log("reset email failed", err.message); }
+    }
+  }
+  return json({ via: "email" });
+}
+async function resetPassword(env, request) {
+  const b = await body(request), raw = String(b.token ?? ""), pw = String(b.password ?? "");
+  if (!/^[0-9a-f]{64}$/.test(raw)) return fail(400, "This reset link isn't complete. Please open the link from your email again.");
+  if (pw.length < 8) return fail(400, "Your password needs at least 8 characters.");
+  if (pw.length > 200) return fail(400, "That password is too long.");
+  await ensureResets(env);
+  const row = await env.DB.prepare("SELECT user_id FROM password_resets WHERE token_hash = ? AND expires_at > ?").bind(await sha256hex(raw), now()).first();
+  if (!row) return fail(400, "This reset link has expired or was already used. Please ask for a new one.");
+  await env.DB.prepare("UPDATE users SET pass_hash = ? WHERE id = ?").bind(await hashPassword(pw), row.user_id).run();
+  await env.DB.batch([
+    env.DB.prepare("DELETE FROM password_resets WHERE user_id = ?").bind(row.user_id),
+    env.DB.prepare("DELETE FROM sessions WHERE user_id = ?").bind(row.user_id),   // sign out everywhere
+  ]);
+  return json({ ok: true });
+}
+
 async function logout(env, request, role) {
   const raw = readCookie(request, cookieName(role));
   if (raw && /^[0-9a-f]{64}$/.test(raw)) await env.DB.prepare("DELETE FROM sessions WHERE token_hash = ?").bind(await sha256hex(raw)).run();
@@ -336,6 +408,8 @@ export async function onRequest({ request, env, params, waitUntil }) {
     const [a, b, c] = path;
     if (method === "POST" && a === "register" && !b) return await register(env, request);
     if (method === "POST" && a === "login" && !b) return await login(env, request);
+    if (method === "POST" && a === "forgot" && !b) return await forgot(env, request, url);
+    if (method === "POST" && a === "reset" && !b) return await resetPassword(env, request);
     if (method === "POST" && a === "logout" && !b) return await logout(env, request, as);
 
     if (method === "GET" && a === "me" && !b) return await me(env, await getSession(env, request, as));

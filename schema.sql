@@ -80,3 +80,9 @@ CREATE INDEX IF NOT EXISTS idx_rsvps_event ON rsvps(event_id);
 CREATE TABLE IF NOT EXISTS course_release (    -- when each course's lessons open (admin > Challenge). Also created on first use.
   track TEXT PRIMARY KEY, data TEXT NOT NULL, updated_at INTEGER NOT NULL   -- data: {"mode":"open|manual|daily","start":"YYYY-MM-DD","time":"HH:MM","on":["l1","c1",...]}
 );
+
+CREATE TABLE IF NOT EXISTS password_resets (   -- one-time "forgot password" email links (1 hour). Also created on first use.
+  token_hash TEXT PRIMARY KEY,
+  user_id    INTEGER NOT NULL,
+  expires_at INTEGER NOT NULL
+);

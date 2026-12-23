@@ -205,6 +205,10 @@ th{font-family:var(--font-display);color:var(--primary-text)}
 .reveal{background:var(--surface2);border-radius:16px;padding:14px}
 
 /* toasts + confetti */
+.gcbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#E7F8EE;color:#063B1C;border:2px solid #25D366;border-radius:18px;padding:10px 14px;margin:0 0 14px;text-decoration:none;font-weight:800;line-height:1.35}
+.gcbar+.welcome{margin-top:4px}
+.gcbar .go{background:#25D366;border-radius:999px;padding:6px 14px;white-space:nowrap}
+.gcbar:hover .go{background:#3BE07A}
 .toasts{position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));display:grid;gap:8px;justify-items:center;z-index:40;pointer-events:none;padding:0 max(16px,env(safe-area-inset-left,0px))}
 .toast{background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-weight:800;box-shadow:var(--shadow);animation:pop .3s}
 @keyframes pop{from{transform:translateY(10px) scale(.95);opacity:0}to{transform:none;opacity:1}}
@@ -1013,7 +1017,7 @@ function welcome(){
    (reg?'<div class="agerow">'+fld("name","Your name","text",'maxlength="30" autocomplete="given-name"')+fld("age","Age","number",'min="3" max="120" inputmode="numeric" autocomplete="off"')+'</div>':'')+
    fld("email","Email","email",'maxlength="254" autocomplete="'+(reg?'email':'username')+'" value="'+esc(A.email)+'"',reg?'Under 13? Use a parent or guardian’s email.':'')+pw+chk+
    '<div class="autherr" id="autherr" role="alert">'+esc(err)+'</div><button class="btn sun" type="submit" id="authgo">'+(reg?'Create my account':'Log in')+'</button></form>'+
-   (reg?'<p class="authnote">We only use your details to save your progress. See our <a href="/gaideus_privacy_policy.html#learn-accounts">Privacy Policy</a>.</p>':'<p class="authnote">Forgot your password? Ask your teacher or email <a href="mailto:info@gaideus.org">info@gaideus.org</a>.</p>')+'</section>'}
+   (reg?'<p class="authnote">We only use your details to save your progress. See our <a href="/gaideus_privacy_policy.html#learn-accounts">Privacy Policy</a>.</p>':'<p class="authnote">Forgot your password? <a href="/reset/">Reset it here</a>.</p>')+'</section>'}
 function doAuth(mode,form){
   if(A.busy)return;
   var g=function(id){var el=form.querySelector("#"+id);return el?el.value:""};
@@ -1264,12 +1268,14 @@ function champScreen(sc){var p=P(),n=FINAL.length,dn=LESSONS.filter(function(l){
   bigConfetti();setTimeout(bigConfetti,1000)}
 
 /* ---------- render ---------- */
+// Link to the parents' WhatsApp group (GAIDEUS Learn families), shown at the top of the main learn screens
+function gcBar(){return '<a class="gcbar" href="/join/"><span>💬 Don’t miss the next challenge! Ask your parent to join our parents’ WhatsApp group.</span><span class="go">Join the group →</span></a>'}
 function render(){
   document.getElementById("bar").innerHTML=topbar();
   var app=document.getElementById("app"),r=route(),p=P();
-  if(!S.user){app.innerHTML=welcome();return}
-  if(!p){app.innerHTML=pathsView();return}
-  app.innerHTML=r.k==="lesson"?lessonView(r.n):r.k==="cp"?cpView(cpCfg(r.id)):r.k==="final"?finalView():home()}
+  if(!S.user){app.innerHTML=gcBar()+welcome();return}
+  if(!p){app.innerHTML=gcBar()+pathsView();return}
+  app.innerHTML=r.k==="lesson"?lessonView(r.n):r.k==="cp"?cpView(cpCfg(r.id)):r.k==="final"?finalView():gcBar()+home()}
 
 /* ---------- events ---------- */
 document.addEventListener("submit",function(e){var f=e.target.getAttribute("data-form");if(!f)return;e.preventDefault();
