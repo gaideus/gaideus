@@ -85,6 +85,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 .brand{display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-weight:800;font-size:1.25rem;color:var(--ink);text-decoration:none;background:none;border:0;padding:0}
 .brand svg{flex:none}
 .spacer{flex:1}
+.langsw{display:inline-flex;gap:2px;padding:3px;background:var(--surface2);border-radius:999px;flex:none}
+.langsw button{border:0;background:none;border-radius:999px;padding:4px 9px;font-weight:800;font-size:.82rem;line-height:1.3;min-height:0;color:var(--ink)}
+.langsw button[aria-pressed="true"]{background:var(--primary);color:#fff}
+@media (max-width:520px){.langsw{padding:2px}.langsw button{padding:4px 8px}.langsw button[aria-pressed="true"]{display:none}}
 .chip{display:inline-flex;align-items:center;gap:6px;background:var(--surface2);border-radius:999px;padding:6px 12px;font-weight:800;font-size:.92rem;white-space:nowrap}
 .chip svg{width:18px;height:18px}
 .who{position:relative}
@@ -480,6 +484,9 @@ body:has(.celebrate) .toasts{bottom:auto;top:calc(12px + env(safe-area-inset-top
 
 <script>
 "use strict";
+/* Language: "en" (default) or "ta" (Tamil). Tamil mode loads the Tamil course from the server where one exists and translates the screen text (see the second script below). */
+var LANG=(function(){try{return localStorage.getItem("gl_lang")==="ta"?"ta":"en"}catch(e){return "en"}})(),LOC=LANG==="ta"?"ta-IN":[];
+if(LANG==="ta")document.documentElement.lang="ta";
 /* ---------- content ---------- */
 var LESSONS=[
 {id:1,title:"What is ‘Aqeedah?",short:"Firm beliefs, tied like a knot",
@@ -719,7 +726,7 @@ function keepKids(){if(!KIDS)KIDS={name:"Aqeedah Journey",lessons:LESSONS,final:
 function loadPath(id){keepKids();var c=pathCfg(id);if(!c||c.soon)return Promise.reject();
   if(c.inline){setTrack(KIDS,id);return Promise.resolve()}
   if(CONTENT[id]&&!stale(CONTENT[id])){setTrack(CONTENT[id],id);return Promise.resolve()}
-  return fetch("/api/content?track="+encodeURIComponent(id),{credentials:"same-origin"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){j._at=Date.now();CONTENT[id]=j;setTrack(j,id)})}
+  return fetch("/api/content?track="+encodeURIComponent(id)+(LANG==="ta"?"&lang=ta":""),{credentials:"same-origin"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){j._at=Date.now();CONTENT[id]=j;setTrack(j,id)})}
 /* A course with a release schedule sends locked lessons; fetch again once the next one opens, or after 10 minutes
    (a teacher may release one by hand). */
 function stale(c){return !!(c.release&&((c.release.nextAt&&Date.now()>=c.release.nextAt)||Date.now()-(c._at||0)>6e5))}
@@ -897,7 +904,8 @@ function accOf(p){var n=0,c=0,f=function(s){if(s){n+=s.qn||0;c+=s.qc||0}};LESSON
 function timeOf(p){var t=0,f=function(s){if(s)t+=s.t||0};LESSONS.forEach(function(l){f(p.lessons[l.id])});Object.keys(p.cps||{}).forEach(function(k){f(p.cps[k])});f(p.final);return t}
 function dur(t){return !t?"–":t<60?t+" sec":t<3600?Math.round(t/60)+" min":Math.floor(t/3600)+" h "+Math.round(t%3600/60)+" min"}
 function whenTxt(ms){var d=new Date(ms),n=new Date(),dd=Math.round((new Date(d.getFullYear(),d.getMonth(),d.getDate())-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/864e5);
-  return(dd<=0?"today":dd===1?"tomorrow":dd<7?d.toLocaleDateString([],{weekday:"long"}):d.toLocaleDateString([],{weekday:"short",month:"short",day:"numeric"}))+" at "+d.toLocaleTimeString([],{hour:"numeric",minute:"2-digit"})}
+  if(LANG==="ta")return(dd<=0?"இன்று":dd===1?"நாளை":dd<7?d.toLocaleDateString(LOC,{weekday:"long"}):d.toLocaleDateString(LOC,{weekday:"short",month:"short",day:"numeric"}))+" "+d.toLocaleTimeString(LOC,{hour:"numeric",minute:"2-digit"});
+  return(dd<=0?"today":dd===1?"tomorrow":dd<7?d.toLocaleDateString(LOC,{weekday:"long"}):d.toLocaleDateString(LOC,{weekday:"short",month:"short",day:"numeric"}))+" at "+d.toLocaleTimeString(LOC,{hour:"numeric",minute:"2-digit"})}
 function snap(){var x=xp(P());return{x:x,lv:level(x).name}}
 function after(b0,label){var p=P(),x=xp(p),g=x-b0.x,lv=level(x).name;if(g>0)toast("+"+g+" XP"+(label?" "+label:""));
   if(lv!==b0.lv&&g>0){logEv(p,"v","",lv);setTimeout(function(){toast("Level up! You are now "+(/^[AEIOU]/.test(lv)?"an ":"a ")+lv+"!");bigConfetti()},700)}checkBadges(p);save()}
@@ -996,13 +1004,14 @@ addEventListener("hashchange",function(){closeCel();V={step:PEND||"learn",card:0
 addEventListener("keydown",function(e){if(e.key==="Escape")closeCel()});
 
 /* ---------- views ---------- */
+function langSw(){return '<span class="langsw" role="group" aria-label="Language"><button data-act="lang" data-l="en" lang="en" aria-pressed="'+(LANG!=="ta")+'">EN</button><button data-act="lang" data-l="ta" lang="ta" aria-pressed="'+(LANG==="ta")+'">தமிழ்</button></span>'}
 function topbar(){
   var who='<details class="who"><summary>'+esc(S.cur)+'</summary><div class="menu"><div class="eyebrow">Signed in as</div><div style="font-weight:700;word-break:break-all">'+esc(S.user?S.user.email:"")+'</div><button data-act="logout">Log out</button></div></details>';
-  var p=P();if(!p)return '<span class="brand">'+logo()+' '+esc(TRACK)+'</span>'+(S.user?'<span class="spacer"></span>'+who:'');
+  var p=P();if(!p)return '<span class="brand">'+logo()+' '+esc(TRACK)+'</span><span class="spacer"></span>'+langSw()+(S.user?who:'');
   var x=xp(p),lv=level(x);
   return '<button class="brand" data-act="home" aria-label="Go to the home page">'+logo()+'<span class="bt">'+esc(TRACK)+'</span></button><span class="spacer"></span><button class="chip" data-act="paths" style="border:0" aria-label="Back to all learning paths">All paths</button>'+
    '<span class="chip" title="Experience points"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z" fill="var(--sun)"/></svg>'+x+' XP</span>'+
-   '<span class="chip" title="Days in a row">'+flame()+streak(p)+'<span class="hs">&nbsp;day streak</span></span>'+
+   '<span class="chip" title="Days in a row">'+flame()+streak(p)+'<span class="hs">&nbsp;day streak</span></span>'+langSw()+
    '<details class="who"><summary>'+esc(S.cur)+'</summary><div class="menu"><div class="eyebrow">Signed in as</div><div style="font-weight:700;word-break:break-all">'+esc(S.user?S.user.email:"")+'</div><button data-act="logout">Log out</button></div></details>'}
 
 function fld(id,label,type,extra,hint){return '<label class="fld"><span>'+label+'</span><input id="'+id+'" name="'+id+'" type="'+type+'" '+extra+' required>'+(hint?'<small>'+hint+'</small>':'')+'</label>'}
@@ -1086,13 +1095,13 @@ function roadHtml(p){
   return h+'</section>'}
 function streakCard(p){var n=streak(p),m=milestone(n),nx=nextMile(n),set=daySet(p),tk=dayKey(new Date()),today=p.days.indexOf(tk)>=0,dots="";
   var d0=p.start?new Date(p.start):new Date();d0=new Date(d0.getFullYear(),d0.getMonth(),d0.getDate());var back=new Date();back.setDate(back.getDate()-13);if(d0<back)d0=new Date(back.getFullYear(),back.getMonth(),back.getDate());
-  for(var i=0;i<14;i++){var d=new Date(d0);d.setDate(d0.getDate()+i);var k=dayKey(d);dots+='<i class="'+(p.days.indexOf(k)>=0?'on':p.freeze===k?'fz':'')+(k===tk?' td':'')+'" title="'+esc(d.toLocaleDateString([],{weekday:"short",month:"short",day:"numeric"}))+(p.freeze===k?' (streak freeze)':'')+'"></i>'}
+  for(var i=0;i<14;i++){var d=new Date(d0);d.setDate(d0.getDate()+i);var k=dayKey(d);dots+='<i class="'+(p.days.indexOf(k)>=0?'on':p.freeze===k?'fz':'')+(k===tk?' td':'')+'" title="'+esc(d.toLocaleDateString(LOC,{weekday:"short",month:"short",day:"numeric"}))+(p.freeze===k?' (streak freeze)':'')+'"></i>'}
   var lo=m?m[0]:0,pc=nx?Math.round((n-lo)/(nx[0]-lo)*100):100;
   return '<section class="card streak2" aria-label="My streak"><div class="sbig">'+flame()+'<b>'+n+'</b><span>day streak</span></div><div class="sbody">'+
    '<b class="ms">'+(n?(m?esc(m[1])+' ':'')+(n===1?'1 day in a row':n+' days in a row'):'Start your streak today!')+'</b>'+
    (nx?'<div class="msbar" role="progressbar" aria-valuenow="'+pc+'" aria-valuemin="0" aria-valuemax="100" aria-label="Progress to the next streak milestone"><i style="width:'+pc+'%"></i></div><span class="sm">'+(nx[0]-n)+' more '+(nx[0]-n===1?'day':'days')+' to “'+esc(nx[1])+'”</span>':'<span class="sm">Every milestone reached. MashaAllah!</span>')+
    '<div class="days14" role="img" aria-label="Days you learned, over 14 days">'+dots+'</div><span class="muted sm">'+(today?'You learned today. See you tomorrow!':n?'Finish one step today to keep your streak going.':'Finish one step to light the flame.')+' '+
-   (p.freeze?'Your streak freeze was used on '+esc(new Date(p.freeze+"T12:00:00").toLocaleDateString([],{month:"short",day:"numeric"}))+'.':'You have 1 streak freeze: if you miss one day, it keeps your streak safe.')+'</span></div></section>'}
+   (p.freeze?'Your streak freeze was used on '+esc(new Date(p.freeze+"T12:00:00").toLocaleDateString(LOC,{month:"short",day:"numeric"}))+'.':'You have 1 streak freeze: if you miss one day, it keeps your streak safe.')+'</span></div></section>'}
 
 function home(){
   var p=P();if(!p)return welcome();
@@ -1283,6 +1292,7 @@ document.addEventListener("submit",function(e){var f=e.target.getAttribute("data
 document.addEventListener("click",function(e){
   var b=e.target.closest("[data-act]");if(!b){var w=document.querySelector(".who[open]");if(w&&!e.target.closest(".who"))w.open=false;return}
   var a=b.dataset.act,r=route(),p=P(),l=r.k==="lesson"?LESSONS[r.n-1]:null,k=b.dataset.k!=null?+b.dataset.k:null;
+  if(a==="lang"){var nl=b.dataset.l==="ta"?"ta":"en";if(nl!==LANG){try{localStorage.setItem("gl_lang",nl)}catch(x){}location.reload()}return}
   if(a==="celclose"||a==="celhome"){closeCel();return}
   if(a==="locked"){var at=+b.dataset.at;toast(b.dataset.what+(at?" opens "+whenTxt(at)+".":" isn’t open yet."));return}
   if(a==="openpath"){b.disabled=true;openPath(b.dataset.id).catch(function(){b.disabled=false;toast("Couldn’t open that path. Check your internet.")});return}
@@ -1333,6 +1343,252 @@ function summary(p){var lines=["Progress for "+S.cur,"Journey: "+Math.round(over
   lines.push("Champions’ Challenge: best "+(p.final.best||0)+"/20");return lines.join("\n")}
 
 boot();
+</script>
+<script>
+/* Tamil screen text. Runs only when Tamil is chosen: it watches the page and swaps each English
+   phrase below for its Tamil version. English mode never runs this, so English stays exactly as before.
+   Course text comes from the server in Tamil where a Tamil course exists (Surah Al-Kahf). */
+(function(){if(LANG!=="ta")return;
+var X={
+"Loading…":"ஏற்றப்படுகிறது…",
+"💬 Don’t miss the next challenge! Ask your parent to join our parents’ WhatsApp group.":"💬 அடுத்த சவாலைத் தவறவிடாதீர்கள்! எங்கள் பெற்றோர் WhatsApp குழுவில் சேர உங்கள் பெற்றோரிடம் கேளுங்கள்.",
+"Join the group →":"குழுவில் சேருங்கள் →",
+"Language":"மொழி",
+"Assalamu alaykum!":"அஸ்ஸலாமு அலைக்கும்!",
+"Assalamu alaykum":"அஸ்ஸலாமு அலைக்கும்",
+"I’m Jamal the camel, and I’ll walk with you while you learn.":"நான் ஜமால் ஒட்டகம். நீங்கள் கற்கும்போது நான் உங்களுடன் நடந்து வருவேன்.",
+"Log in to keep learning.":"தொடர்ந்து கற்க உள்நுழையுங்கள்.",
+"Make your own account to save your progress.":"உங்கள் முன்னேற்றத்தைச் சேமிக்க உங்களுக்கென ஒரு கணக்கை உருவாக்குங்கள்.",
+"Log in":"உள்நுழை","Create account":"கணக்கு உருவாக்கு","Email":"மின்னஞ்சல்","Password":"கடவுச்சொல்",
+"Show":"காட்டு","Hide":"மறை","Show password":"கடவுச்சொல்லைக் காட்டு","Hide password":"கடவுச்சொல்லை மறை",
+"Forgot your password?":"கடவுச்சொல் மறந்துவிட்டதா?","Reset it here":"இங்கே மாற்றுங்கள்",
+"Your name":"உங்கள் பெயர்","Age":"வயது",
+"Under 13? Use a parent or guardian’s email.":"13 வயதுக்குக் குறைவா? பெற்றோர் அல்லது பாதுகாவலரின் மின்னஞ்சலைப் பயன்படுத்துங்கள்.",
+"At least 8 characters. Only you will know it.":"குறைந்தது 8 எழுத்துகள். அது உங்களுக்கு மட்டுமே தெரியும்.",
+"I’m 13 or older, or my parent or guardian says it’s OK for me to sign up.":"எனக்கு 13 வயது அல்லது அதற்கு மேல், அல்லது நான் பதிவு செய்ய என் பெற்றோர் அல்லது பாதுகாவலர் அனுமதிக்கிறார்.",
+"Create my account":"என் கணக்கை உருவாக்கு",
+"We only use your details to save your progress. See our":"உங்கள் முன்னேற்றத்தைச் சேமிக்க மட்டுமே உங்கள் விவரங்களைப் பயன்படுத்துகிறோம். பார்க்க:",
+"Privacy Policy":"தனியுரிமைக் கொள்கை",
+"Can’t reach the server":"சர்வரை அடைய முடியவில்லை",
+"Can’t reach the server. Check your internet.":"சர்வரை அடைய முடியவில்லை. உங்கள் இணையத்தைச் சரிபார்க்கவும்.",
+"Check your internet, then try again.":"உங்கள் இணையத்தைச் சரிபார்த்து, மீண்டும் முயலுங்கள்.",
+"Couldn’t open that path. Check your internet.":"அந்தப் பாதையைத் திறக்க முடியவில்லை. உங்கள் இணையத்தைச் சரிபார்க்கவும்.",
+"Couldn’t save. Check your internet.":"சேமிக்க முடியவில்லை. உங்கள் இணையத்தைச் சரிபார்க்கவும்.",
+"Please log in again so your progress can save.":"உங்கள் முன்னேற்றம் சேமிக்கப்பட மீண்டும் உள்நுழையுங்கள்.",
+"Something went wrong. Please try again.":"ஏதோ தவறு நடந்தது. மீண்டும் முயலுங்கள்.",
+"Signed in as":"உள்நுழைந்துள்ளவர்","Log out":"வெளியேறு",
+"Did you know?":"உங்களுக்குத் தெரியுமா?","Jamal’s joke":"ஜமாலின் நகைச்சுவை","Jamal says":"ஜமால் சொல்கிறது","Tell me another":"இன்னொன்று சொல்",
+"A camel’s hump stores fat, not water.":"ஒட்டகத்தின் திமில் கொழுப்பைச் சேமிக்கிறது, தண்ணீரை அல்ல.",
+"Camels have three eyelids and two rows of eyelashes to keep the sand out.":"மணல் உள்ளே போகாமல் இருக்க ஒட்டகங்களுக்கு மூன்று இமைகளும் இரண்டு வரிசை இமை முடிகளும் உண்டு.",
+"A camel can close its nostrils in a sandstorm.":"மணல் புயலின்போது ஒட்டகம் தன் மூக்குத் துவாரங்களை மூடிக்கொள்ளும்.",
+"Baby camels are born without a hump.":"ஒட்டகக் குட்டிகள் திமில் இல்லாமல் பிறக்கின்றன.",
+"A camel’s wide feet stop it sinking into the sand.":"ஒட்டகத்தின் அகன்ற பாதங்கள் அது மணலில் புதையாமல் தடுக்கின்றன.",
+"A thirsty camel can drink more than 100 litres of water in a few minutes.":"தாகமான ஒட்டகம் சில நிமிடங்களில் 100 லிட்டருக்கும் அதிகமான தண்ணீர் குடிக்கும்.",
+"What do you call a camel with no humps? Humphrey!":"திமில் இல்லாத ஒட்டகத்தை என்ன சொல்வீர்கள்? “திமில்-இல்லா” ஒட்டகம்! 😄",
+"Why did the camel cross the desert? To get to the other dune!":"ஒட்டகம் ஏன் பாலைவனத்தைக் கடந்தது? அடுத்த மணல் மேட்டுக்குப் போகத்தான்!",
+"What is a camel’s favourite day of the week? Hump day!":"ஒட்டகத்துக்குப் பிடித்த நாள் எது? திமில்-நாள், புதன்கிழமை!",
+"How does a camel hide in the desert? With camel-flage!":"ஒட்டகம் பாலைவனத்தில் எப்படி ஒளிந்துகொள்ளும்? மணல் நிற உடையால்!",
+"Small steps every day grow a big tree. One step today?":"தினமும் சிறிய அடிகள் பெரிய மரத்தை வளர்க்கும். இன்று ஒரு அடி வைப்போமா?",
+"Mistakes help us learn. Have another go!":"தவறுகள் கற்க உதவுகின்றன. இன்னொரு முறை முயலுங்கள்!",
+"Small steps every day grow a big tree.":"தினமும் சிறிய அடிகள் பெரிய மரத்தை வளர்க்கும்.",
+"The Prophet ﷺ taught that the deeds Allah loves most are the regular ones, even if they are small.":"சிறியதாக இருந்தாலும், தொடர்ந்து செய்யப்படும் செயல்களே அல்லாஹ்வுக்கு மிகவும் விருப்பமானவை என்று நபி ﷺ கற்றுத்தந்தார்கள்.",
+"The Prophet ﷺ said the deeds Allah loves most are the regular ones, even if they are small.":"சிறியதாக இருந்தாலும், தொடர்ந்து செய்யப்படும் செயல்களே அல்லாஹ்வுக்கு மிகவும் விருப்பமானவை என்று நபி ﷺ கூறினார்கள்.",
+"Every card you read is a leaf on your tree.":"நீங்கள் படிக்கும் ஒவ்வொரு அட்டையும் உங்கள் மரத்தில் ஒரு இலை.",
+"Mistakes are how we learn. Try again!":"தவறுகள் மூலமே நாம் கற்கிறோம். மீண்டும் முயலுங்கள்!",
+"You are building knowledge that lasts. Keep going!":"நிலைத்து நிற்கும் அறிவை உருவாக்குகிறீர்கள். தொடருங்கள்!",
+"One lesson a day is a great goal.":"ஒரு நாளுக்கு ஒரு பாடம் சிறந்த இலக்கு.",
+"Every lesson brings you closer to Allah. Keep going!":"ஒவ்வொரு பாடமும் உங்களை அல்லாஹ்விடம் நெருக்கமாக்குகிறது. தொடருங்கள்!",
+"MashaAllah! Small steps every day make a big journey.":"மாஷா அல்லாஹ்! தினமும் சிறிய அடிகள் பெரிய பயணமாகும்.",
+"You’re building knowledge that lasts. See you at the next stop!":"நிலைத்து நிற்கும் அறிவை உருவாக்குகிறீர்கள். அடுத்த நிறுத்தத்தில் சந்திப்போம்!",
+"Great effort! Come back tomorrow to keep your streak alive.":"அருமையான முயற்சி! உங்கள் தொடர் தொடர நாளை மீண்டும் வாருங்கள்.",
+"Oh no, quicksand! Jamal got stuck.":"ஐயோ, புதைமணல்! ஜமால் மாட்டிக்கொண்டது.",
+"Bonk! A big wall is in the way.":"டொங்! வழியில் ஒரு பெரிய சுவர்.",
+"Ouch! Jamal walked into the cactuses.":"ஆ! ஜமால் கள்ளிச் செடிகளுக்குள் நுழைந்துவிட்டது.",
+"Baa! A flock of sheep is blocking the path.":"மே! ஒரு ஆட்டு மந்தை வழியை மறிக்கிறது.",
+"Splash! Jamal fell into a well.":"தொபுக்கடீர்! ஜமால் கிணற்றில் விழுந்தது.",
+"Coyotes! Jamal ran all the way back.":"ஓநாய்கள்! ஜமால் திரும்பி ஓடிவிட்டது.",
+"My streak":"என் தொடர் நாட்கள்","Start your streak today!":"இன்றே உங்கள் தொடரைத் தொடங்குங்கள்!",
+"Finish one step to light the flame.":"சுடரை ஏற்ற ஒரு படியை முடியுங்கள்.",
+"Finish one step today to keep your streak going.":"உங்கள் தொடர் நிற்காமல் இருக்க இன்று ஒரு படியை முடியுங்கள்.",
+"You learned today. See you tomorrow!":"இன்று கற்றுவிட்டீர்கள். நாளை சந்திப்போம்!",
+"You have 1 streak freeze: if you miss one day, it keeps your streak safe.":"உங்களிடம் 1 தொடர் பாதுகாப்பு உள்ளது: ஒரு நாள் தவறினால், அது உங்கள் தொடரைப் பாதுகாக்கும்.",
+"Your streak freeze saved yesterday. Your streak is safe!":"உங்கள் தொடர் பாதுகாப்பு நேற்றைய நாளைக் காப்பாற்றியது. உங்கள் தொடர் பாதுகாப்பாக உள்ளது!",
+"Learn today to keep it going.":"தொடர இன்று கற்றுக்கொள்ளுங்கள்.",
+"Every milestone reached. MashaAllah!":"எல்லா மைல்கற்களையும் அடைந்துவிட்டீர்கள். மாஷா அல்லாஹ்!",
+"First steps!":"முதல் அடிகள்!","Building consistency.":"தொடர்ச்சியை உருவாக்குகிறீர்கள்.","Dedicated learner.":"அர்ப்பணிப்புள்ள மாணவர்.",
+"One-week streak!":"ஒரு வாரத் தொடர்!","Almost there!":"கிட்டத்தட்ட வந்துவிட்டீர்கள்!","Challenge completed!":"சவால் முடிந்தது!",
+"Keep it going!":"தொடருங்கள்!",
+"Ready when you are":"நீங்கள் தயாரானதும் தொடங்கலாம்","Your first lesson is waiting":"உங்கள் முதல் பாடம் காத்திருக்கிறது",
+"Let’s go ›":"போகலாம் ›","Pick up where you left off":"விட்ட இடத்திலிருந்து தொடருங்கள்","Keep going ›":"தொடருங்கள் ›",
+"You finished every lesson. Try the Champions’ Challenge!":"எல்லாப் பாடங்களையும் முடித்துவிட்டீர்கள். வெற்றியாளர்களின் சவாலை முயலுங்கள்!",
+"My rewards":"என் பரிசுகள்","Finish a lesson to win your first badge.":"உங்கள் முதல் பதக்கத்தை வெல்ல ஒரு பாடத்தை முடியுங்கள்.",
+"Great collecting! Can you earn them all?":"அருமையான சேகரிப்பு! எல்லாவற்றையும் உங்களால் பெற முடியுமா?",
+"My caravan":"என் பயணக் குழு","Not in a group yet.":"இன்னும் எந்தக் குழுவிலும் இல்லை.",
+"When your teacher adds you, your class caravan will appear here.":"உங்கள் ஆசிரியர் உங்களைச் சேர்த்ததும், உங்கள் வகுப்பின் பயணக் குழு இங்கே தோன்றும்.",
+"Loading your groups…":"உங்கள் குழுக்கள் ஏற்றப்படுகின்றன…",
+"We couldn’t load your groups just now. Try again in a little while.":"இப்போது உங்கள் குழுக்களை ஏற்ற முடியவில்லை. சிறிது நேரம் கழித்து மீண்டும் முயலுங்கள்.",
+"You reached the oasis! Cheer your caravan on.":"நீங்கள் சோலையை அடைந்துவிட்டீர்கள்! உங்கள் குழுவை உற்சாகப்படுத்துங்கள்.",
+"You’re leading the caravan! 🐪":"நீங்கள் குழுவுக்கு முன்னால் செல்கிறீர்கள்! 🐪",
+"Together:":"ஒன்றாக:","See everyone":"அனைவரையும் பார்","Group progress":"குழு முன்னேற்றம்",
+"Choose a learning path":"ஒரு கற்றல் பாதையைத் தேர்ந்தெடுங்கள்","Choose":"தேர்ந்தெடு","Choose ›":"தேர்ந்தெடு ›",
+"Choose your age group":"உங்கள் வயதுக் குழுவைத் தேர்ந்தெடுங்கள்","Choose the group that suits you best.":"உங்களுக்கு மிகவும் பொருத்தமான குழுவைத் தேர்ந்தெடுங்கள்.",
+". You can choose either group.":". எந்தக் குழுவையும் நீங்கள் தேர்ந்தெடுக்கலாம்.",
+"Recommended for you":"உங்களுக்குப் பரிந்துரைக்கப்பட்டது","‹ All learning paths":"‹ எல்லாக் கற்றல் பாதைகளும்",
+"‘Aqeedah":"அகீதா","Surah Yusuf":"ஸூரா யூஸுஃப்","Surah Al-Kahf":"ஸூரா அல்-கஹ்ஃப்","Aqeedah Journey":"அகீதா பயணம்","Aqeedah Studies":"அகீதா கல்வி",
+"What Muslims believe: what ‘Aqeedah means, why it matters, where it comes from, and the book Thalathah al-Usool.":"முஸ்லிம்கள் எதை நம்புகிறார்கள்: அகீதா என்றால் என்ன, அது ஏன் முக்கியம், அது எங்கிருந்து வருகிறது, மற்றும் ஸலாஸதுல் உஸூல் நூல்.",
+"The best of stories, verse by verse: Prophet Yusuf’s journey from his dream to the palace of Egypt.":"கதைகளில் சிறந்தது, வசனம் வசனமாக: நபி யூஸுஃப் (அலை) அவர்களின் கனவிலிருந்து எகிப்தின் அரண்மனை வரையிலான பயணம்.",
+"The surah we recite on Fridays: four stories of faith, wealth, knowledge and power, and how Allah protects those who turn to Him.":"வெள்ளிக்கிழமைகளில் நாம் ஓதும் ஸூரா: ஈமான், செல்வம், அறிவு, அதிகாரம் பற்றிய நான்கு கதைகள், மேலும் தன்னிடம் திரும்புபவர்களை அல்லாஹ் எப்படிப் பாதுகாக்கிறான் என்பது.",
+"Ten short lessons with Jamal the camel: read the cards, play the games, and grow your knowledge tree.":"ஜமால் ஒட்டகத்துடன் பத்து சிறிய பாடங்கள்: அட்டைகளைப் படியுங்கள், விளையாடுங்கள், உங்கள் அறிவு மரத்தை வளர்த்திடுங்கள்.",
+"The same ten lessons in more depth, with the evidences, the scholars’ statements and revision questions.":"அதே பத்துப் பாடங்கள் இன்னும் ஆழமாக: ஆதாரங்கள், அறிஞர்களின் கூற்றுகள், மீள்பார்வைக் கேள்விகளுடன்.",
+"The best of stories: follow Prophet Yusuf from his dream to the well and on to Egypt, one short lesson at a time.":"கதைகளில் சிறந்தது: நபி யூஸுஃப் (அலை) அவர்களைக் கனவிலிருந்து கிணறு வரை, பிறகு எகிப்து வரை, ஒவ்வொரு சிறிய பாடமாகப் பின்தொடருங்கள்.",
+"A verse-by-verse study of Surah Yusuf: the story, the Arabic, and the lessons the scholars draw from it.":"ஸூரா யூஸுஃபின் வசனம் வசனமான ஆய்வு: கதை, அரபி மொழி, அறிஞர்கள் அதிலிருந்து எடுக்கும் பாடங்கள்.",
+"A 14-day challenge through the surah of protection: the young men of the cave, the two gardens, Musa’s journey to learn, and the just king, one lesson a day.":"பாதுகாப்பின் ஸூரா வழியே 14 நாள் சவால்: குகையின் இளைஞர்கள், இரண்டு தோட்டங்கள், கற்பதற்காக மூஸா (அலை) மேற்கொண்ட பயணம், நீதியான அரசர், தினமும் ஒரு பாடம்.",
+"Based on the course Thalathah Al-Usool | Aqeedah, Lessons 1 to 10. A few book titles are marked for teachers to check against the workbook.":"ஸலாஸதுல் உஸூல் | அகீதா பாடநெறி, பாடங்கள் 1 முதல் 10 வரை அடிப்படையில். சில நூல் தலைப்புகள் ஆசிரியர்கள் பயிற்சி நூலுடன் சரிபார்க்கக் குறிக்கப்பட்டுள்ளன.",
+"Based on Thalathah Al-Usool | Aqeedah course notes, Lessons 1 to 10.":"ஸலாஸதுல் உஸூல் | அகீதா பாடக் குறிப்புகள், பாடங்கள் 1 முதல் 10 வரை அடிப்படையில்.",
+"Based on “Lessons from Surah Yusuf” by Dr Yasir Qadhi.":"டாக்டர் யாஸிர் காழியின் “Lessons from Surah Yusuf” அடிப்படையில்.",
+"Based on Dr Yasir Qadhi’s lectures on Surah Al-Kahf.":"ஸூரா அல்-கஹ்ஃப் பற்றிய டாக்டர் யாஸிர் காழியின் உரைகளின் அடிப்படையில்.",
+"Ages 15 and under":"15 வயது வரை","Ages 16 and over":"16 வயது மற்றும் அதற்கு மேல்",
+"Coming soon":"விரைவில் வருகிறது","New path":"புதிய பாதை","Another learning path is on its way.":"இன்னொரு கற்றல் பாதை வரவிருக்கிறது.","Locked":"பூட்டப்பட்டுள்ளது",
+"All paths":"பாதைகள்","day streak":"நாள் தொடர்","Go to the home page":"முகப்புப் பக்கத்திற்குச் செல்","Back to all learning paths":"எல்லாக் கற்றல் பாதைகளுக்கும் திரும்பு",
+"Experience points":"அனுபவப் புள்ளிகள் (XP)","Days in a row":"தொடர் நாட்கள்",
+"Your next step":"உங்கள் அடுத்த படி","Coming up":"வரவிருப்பது","Go":"செல்",
+"Today’s goal: finish one step.":"இன்றைய இலக்கு: ஒரு படியை முடியுங்கள்.","Not yet, you can do it.":"இன்னும் இல்லை, உங்களால் முடியும்.","Done, MashaAllah!":"முடிந்தது, மாஷா அல்லாஹ்!",
+"My knowledge tree":"என் அறிவு மரம்","Beginner":"தொடக்கநிலை","Explorer":"ஆய்வாளர்","Learner":"கற்பவர்","Scholar":"அறிஞர்","Champion":"வெற்றியாளர்",
+"You reached the top level!":"நீங்கள் உச்ச நிலையை அடைந்துவிட்டீர்கள்!","Progress to next level":"அடுத்த நிலைக்கான முன்னேற்றம்",
+"Progress to the next streak milestone":"அடுத்த தொடர் மைல்கல்லுக்கான முன்னேற்றம்","Days you learned, over 14 days":"14 நாட்களில் நீங்கள் கற்ற நாட்கள்",
+"Your learning road":"உங்கள் கற்றல் பாதை","Lesson road":"பாடப் பாதை",
+"Learn, play, then quiz. Get 2 stars to master a lesson.":"கற்றுக்கொள், விளையாடு, பிறகு வினாடி வினா. ஒரு பாடத்தில் தேர்ச்சி பெற 2 நட்சத்திரங்கள் பெறுங்கள்.",
+"Start":"தொடக்கம்","Grand finale":"இறுதிச் சுற்று","The Champions’ Challenge":"வெற்றியாளர்களின் சவால்","Review quiz":"மீள்பார்வை வினாடி வினா",
+"Something new just opened on your road!":"உங்கள் பாதையில் புதிதாக ஒன்று திறந்துள்ளது!",
+"How much have I learned?":"நான் எவ்வளவு கற்றுள்ளேன்?","My progress":"என் முன்னேற்றம்","of the journey":"பயணம் முடிந்தது","lessons mastered":"தேர்ச்சி பெற்ற பாடங்கள்","stars earned":"பெற்ற நட்சத்திரங்கள்",
+"average quiz score":"சராசரி வினாடி வினா மதிப்பெண்","Score for each lesson":"ஒவ்வொரு பாடத்தின் மதிப்பெண்","Best quiz score for each lesson":"ஒவ்வொரு பாடத்துக்குமான சிறந்த வினாடி வினா மதிப்பெண்",
+"Great (75%+)":"சிறப்பு (75%+)","Good (50%+)":"நன்று (50%+)","Practice":"பயிற்சி தேவை",
+"My badges":"என் பதக்கங்கள்","First Step":"முதல் படி","Finish your first lesson cards":"உங்கள் முதல் பாட அட்டைகளை முடியுங்கள்",
+"Quiz Whiz":"வினாடி வினா வீரர்","Get every answer right in a quiz":"ஒரு வினாடி வினாவில் எல்லா விடைகளையும் சரியாகச் சொல்லுங்கள்",
+"Game Master":"விளையாட்டு மன்னர்","Finish 5 games":"5 விளையாட்டுகளை முடியுங்கள்","3-Day Streak":"3 நாள் தொடர்","Learn on 3 days in a row":"தொடர்ந்து 3 நாட்கள் கற்றுக்கொள்ளுங்கள்",
+"Halfway There":"பாதி தூரம்","Master half of the lessons":"பாதிப் பாடங்களில் தேர்ச்சி பெறுங்கள்","Journey Complete":"பயணம் நிறைவு","Master every lesson":"எல்லாப் பாடங்களிலும் தேர்ச்சி பெறுங்கள்",
+"Score 18 or more in the Champions’ Challenge":"வெற்றியாளர்களின் சவாலில் 18 அல்லது அதற்கு மேல் பெறுங்கள்","Master":"நிபுணர்",
+"100% on every quiz (3 stars on every lesson) and a perfect score in the Champions’ Challenge":"ஒவ்வொரு வினாடி வினாவிலும் 100% (ஒவ்வொரு பாடத்திலும் 3 நட்சத்திரங்கள்), மேலும் வெற்றியாளர்களின் சவாலில் முழு மதிப்பெண்",
+"You earned a new badge!":"நீங்கள் ஒரு புதிய பதக்கம் பெற்றீர்கள்!",
+"For parents and teachers":"பெற்றோருக்கும் ஆசிரியர்களுக்கும்","Copy progress summary":"முன்னேற்றச் சுருக்கத்தை நகலெடு","Copied!":"நகலெடுக்கப்பட்டது!",
+"Select the text below to copy it.":"நகலெடுக்க கீழே உள்ள உரையைத் தேர்ந்தெடுங்கள்.","Progress reset":"முன்னேற்றம் மீட்டமைக்கப்பட்டது",
+"Yes, reset":"ஆம், மீட்டமை","Cancel":"ரத்துசெய்","Reset":"மீட்டமை",
+"‹ Back to the road":"‹ பாதைக்குத் திரும்பு","Back to the road":"பாதைக்குத் திரும்பு","Back to my road":"என் பாதைக்குத் திரும்பு","Stay here":"இங்கேயே இரு",
+"Lesson steps":"பாடப் படிகள்","1. Learn":"1. கற்றல்","Read the cards":"அட்டைகளைப் படியுங்கள்","2. Play":"2. விளையாட்டு","A quick game":"ஒரு சிறு விளையாட்டு","3. Quiz":"3. வினாடி வினா","Test yourself":"உங்களைச் சோதியுங்கள்",
+"The verses":"வசனங்கள்","‹ Back":"‹ பின்செல்","Next ›":"அடுத்து ›",
+"The big idea":"முக்கியக் கருத்து","Remember":"நினைவில் கொள்ளுங்கள்","Say these out loud":"இவற்றைச் சத்தமாகச் சொல்லுங்கள்","Learn more":"மேலும் அறிக","Try it":"செய்து பாருங்கள்","Do it at home":"வீட்டில் செய்யுங்கள்",
+"When you are ready, play the game.":"தயாரானதும், விளையாட்டை விளையாடுங்கள்.","I learned it! Play ›":"கற்றுக்கொண்டேன்! விளையாடு ›","Done":"முடிந்தது",
+"Tap the answer on the path that leads Jamal to the water.":"ஜமாலைத் தண்ணீருக்கு அழைத்துச் செல்லும் பாதையில் உள்ள விடையைத் தொடுங்கள்.",
+"Start over":"மீண்டும் தொடங்கு","Play again":"மீண்டும் விளையாடு","See what happened":"என்ன நடந்தது என்று பார்",
+"Oh no! Jamal didn’t make it.":"ஐயோ! ஜமாலால் சேர முடியவில்லை.","Try again":"மீண்டும் முயலுங்கள்",
+"Yes! Jamal reached the oasis.":"ஆம்! ஜமால் சோலையை அடைந்தது.","Jamal made it through the desert.":"ஜமால் பாலைவனத்தைக் கடந்துவிட்டது.",
+"Jamal made it through the desert, and you earned 20 XP.":"ஜமால் பாலைவனத்தைக் கடந்துவிட்டது, நீங்கள் 20 XP பெற்றீர்கள்.",
+"Read the cards again":"அட்டைகளை மீண்டும் படியுங்கள்","Go to the quiz ›":"வினாடி வினாவுக்குச் செல் ›","Let’s practice these again":"இவற்றை மீண்டும் பயிற்சி செய்வோம்",
+"Which comes first?":"எது முதலில் வரும்?","Which happened first?":"எது முதலில் நடந்தது?",
+"Next question ›":"அடுத்த கேள்வி ›","See my result":"என் முடிவைப் பார்","See my result ›":"என் முடிவைப் பார் ›","Correct!":"சரி!","Not quite.":"சரியில்லை.",
+"Answers":"விடைகள்","Jamal the camel":"ஜமால் ஒட்டகம்","Your teacher will open it soon.":"உங்கள் ஆசிரியர் விரைவில் இதைத் திறப்பார்.","It opens":"திறக்கும் நேரம்:",
+"Continue":"தொடர்","Continue ›":"தொடர் ›","Well done!":"நன்றாகச் செய்தீர்கள்!","Challenge complete":"சவால் நிறைவு",
+"XP earned":"பெற்ற XP","total XP":"மொத்த XP","final score":"இறுதி மதிப்பெண்","lessons done":"முடித்த பாடங்கள்","accuracy":"துல்லியம்","time learning":"கற்ற நேரம்","best streak":"சிறந்த தொடர்",
+"All the lessons":"எல்லாப் பாடங்களும்","Get 2 stars to master it":"தேர்ச்சி பெற 2 நட்சத்திரங்கள் பெறுங்கள்",
+"Try the Champions’ Challenge":"வெற்றியாளர்களின் சவாலை முயலுங்கள்","You finished the journey!":"பயணத்தை முடித்துவிட்டீர்கள்!",
+"Replay any lesson to keep it fresh":"நினைவில் நிற்க எந்தப் பாடத்தையும் மீண்டும் படியுங்கள்","Review your lessons to get ready":"தயாராக உங்கள் பாடங்களை மீள்பார்வை செய்யுங்கள்",
+"Review a lesson while you wait!":"காத்திருக்கும்போது ஒரு பாடத்தை மீள்பார்வை செய்யுங்கள்!",
+"Finish it for 50 XP, and 15 more for a perfect score.":"முடித்தால் 50 XP, முழு மதிப்பெண்ணுக்கு இன்னும் 15.",
+"Score 18 or more to become a Champion.":"வெற்றியாளர் ஆக 18 அல்லது அதற்கு மேல் பெறுங்கள்.",
+"Not taken":"எடுக்கப்படவில்லை","for learning!":"கற்றதற்காக!","for the game!":"விளையாட்டுக்காக!","soon":"விரைவில்"
+};
+function opens(w){w=w==="soon"?"விரைவில்":w;return w+(/\d$/.test(w)?" மணிக்குத் திறக்கும்":" திறக்கும்")}
+function lessons(a,b){return "பாடங்கள் "+a+" முதல் "+b+" வரை"}
+function t(s){var v=tx(s);return v==null?s:v}
+var R=[
+[/^Lesson (\d+)$/,"பாடம் $1"],[/^Lesson (\d+) of (\d+)$/,"பாடம் $1 / $2"],[/^Card (\d+) of (\d+)$/,"அட்டை $1 / $2"],[/^Question (\d+) of (\d+)$/,"கேள்வி $1 / $2"],
+[/^Checkpoint (\d+)$/,"சோதனைச் சாவடி $1"],[/^Phase (\d+) · Days (\d+)–(\d+)$/,"கட்டம் $1 · நாட்கள் $2–$3"],[/^Lesson (\d+) complete$/,"பாடம் $1 நிறைவு"],
+[/^Lessons (\d+) to (\d+)$/,function(m,a,b){return lessons(a,b)}],
+[/^Review quiz · Lessons (\d+) to (\d+)$/,function(m,a,b){return "மீள்பார்வை வினாடி வினா · "+lessons(a,b)}],
+[/^A review quiz on Lessons (\d+) to (\d+)$/,function(m,a,b){return lessons(a,b)+" மீள்பார்வை வினாடி வினா"}],
+[/^(Lesson \d+|Checkpoint \d+|Grand finale): (.+?)(, next up|, not open yet|, done)?$/,function(m,a,b,c){return t(a)+": "+t(b)+(c===", next up"?", அடுத்தது":c===", done"?", முடிந்தது":c?", இன்னும் திறக்கப்படவில்லை":"")}],
+[/^(.+?): (.+?)(, next up|, not open yet|, done)?$/,function(m,a,b,c){var v=t(a)+": "+t(b)+(c===", next up"?", அடுத்தது":c===", done"?", முடிந்தது":c?", இன்னும் திறக்கப்படவில்லை":"");return v===m[0]?null:v}],
+[/^(.+) isn’t open yet\.?$/,function(m,a){return t(a)+" இன்னும் திறக்கப்படவில்லை"}],
+[/^(Lesson \d+|Checkpoint \d+|The Champions’ Challenge) opens (.+?)(\.?)$/,function(m,a,w,d){return t(a)+" "+opens(w)+d}],
+[/^Opens (.+)$/,function(m,w){return opens(w)}],
+[/^The next lesson opens (.+)\. See you then!$/,function(m,w){return "அடுத்த பாடம் "+opens(w)+". அப்போது சந்திப்போம்!"}],
+[/^\. See you then, (.+)!$/,". அப்போது சந்திப்போம், $1!"],
+[/^Read Lesson (\d+)$/,"பாடம் $1-ஐப் படியுங்கள்"],[/^Play the game in Lesson (\d+)$/,"பாடம் $1-இன் விளையாட்டை விளையாடுங்கள்"],[/^Take the quiz for Lesson (\d+)$/,"பாடம் $1-இன் வினாடி வினாவை எழுதுங்கள்"],
+[/^(\d+) questions from all the lessons$/,"எல்லாப் பாடங்களிலிருந்தும் $1 கேள்விகள்"],
+[/^(\d+) questions from the lessons you just finished\.$/,"நீங்கள் இப்போது முடித்த பாடங்களிலிருந்து $1 கேள்விகள்."],
+[/^(\d+) mixed questions\.$/,"கலந்த $1 கேள்விகள்."],[/^Your best score so far: (.+)\.$/,"இதுவரை உங்கள் சிறந்த மதிப்பெண்: $1."],
+[/^Your best: (.+?)(\.?)$/,"உங்கள் சிறந்தது: $1$2"],[/^Best (.+)$/,"சிறந்தது $1"],[/^Score (\d+)$/,"மதிப்பெண் $1"],
+[/^Assalamu alaykum, (.+)!$/,"அஸ்ஸலாமு அலைக்கும், $1!"],[/^(.+), let’s learn!$/,"$1, கற்போம்!"],
+[/^Welcome back, (.+)!$/,"மீண்டும் வருக, $1!"],[/^Welcome, (.+)!$/,"வருக, $1!"],
+[/^We picked (.+) for you\. You can choose another path below\.$/,function(m,a){return "உங்களுக்காக "+t(a)+" பாதையைத் தேர்ந்தெடுத்தோம். கீழே வேறு பாதையையும் தேர்ந்தெடுக்கலாம்."}],
+[/^(\d+) XP · (\d+) lessons? finished · (\d+) badges?$/,"$1 XP · $2 பாடங்கள் முடிந்தன · $3 பதக்கங்கள்"],
+[/^(\d+) XP to reach (.+)$/,function(m,a,b){return t(b)+" நிலையை அடைய இன்னும் "+a+" XP"}],
+[/^(\d+) more days? to “(.+)”$/,function(m,a,b){return "“"+t(b)+"” அடைய இன்னும் "+a+" நாள்"}],
+[/^(?:(.+?) )?(\d+) days? in a row(!?)$/,function(m,a,n,e){return (a?t(a)+" ":"")+"தொடர்ந்து "+n+" நாள்"+e}],
+[/^(\d+)-day streak! (.+)$/,function(m,n,b){return n+" நாள் தொடர்! "+t(b)}],
+[/^Next up: Lesson (\d+)$/,"அடுத்தது: பாடம் $1"],
+[/^(.+) · (\d+) of (\d+) started$/,function(m,a,x,y){return t(a)+" · "+y+" பாடங்களில் "+x+" தொடங்கப்பட்டன"}],
+[/^(\d+) of (\d+) lessons started$/,"$2 பாடங்களில் $1 தொடங்கப்பட்டன"],[/^(\d+) lessons? started$/,"$1 பாடங்கள் தொடங்கப்பட்டன"],[/^(\d+) lessons$/,"$1 பாடங்கள்"],
+[/^(\d+) age groups$/,"$1 வயதுக் குழுக்கள்"],[/^(\d+) lessons in each group$/,"ஒவ்வொரு குழுவிலும் $1 பாடங்கள்"],
+[/^You are (\d+), so we recommend$/,"உங்களுக்கு $1 வயது, எனவே நாங்கள் பரிந்துரைப்பது:"],
+[/^Choose (.+)$/,function(m,a){return "தேர்ந்தெடு: "+t(a)}],
+[/^Badge: (.+), (earned|not earned yet)$/,function(m,a,b){return "பதக்கம்: "+t(a)+", "+(b==="earned"?"பெற்றது":"இன்னும் பெறவில்லை")}],
+[/^You learned on (\d+) of the last 7 days$/,"கடந்த 7 நாட்களில் $1 நாட்கள் கற்றீர்கள்"],
+[/^Your knowledge tree: (\d+) of (\d+) lessons mastered$/,"உங்கள் அறிவு மரம்: $2 பாடங்களில் $1 தேர்ச்சி"],
+[/^(\d+) percent of the (journey|course)( complete)?$/,"$1 சதவீதம் முடிந்தது"],
+[/^(\d+) of 3 stars$/,"3 நட்சத்திரங்களில் $1"],[/^(\d+) hearts? left$/,"$1 இதயங்கள் மீதம்"],[/^(.+), fainted$/,function(m,a){return t(a)+", மயங்கியது"}],
+[/^\+(\d+) XP(?: (.+))?$/,function(m,n,b){return "+"+n+" XP"+(b?" "+t(b):"")}],
+[/^New badge: (.+)$/,function(m,a){return "புதிய பதக்கம்: "+t(a)}],[/^You earned (\d+) new badges!$/,"நீங்கள் $1 புதிய பதக்கங்கள் பெற்றீர்கள்!"],
+[/^Level up! You are now an? (.+)!$/,function(m,a){return "நிலை உயர்வு! நீங்கள் இப்போது "+t(a)+"!"}],
+[/^Not quite\. ([\s\S]+)$/,"சரியில்லை. $1"],[/^Correct! ([\s\S]+)$/,"சரி! $1"],
+[/^([\s\S]+?) The right answer was “([\s\S]*)”\.$/,function(m,a,b){return t(a)+" சரியான விடை: “"+b+"”."}],
+[/^That was 3 wrong answers, (.+)\. Read the cards again, then try again to bring Jamal back\.$/,"3 தவறான விடைகள், $1. அட்டைகளை மீண்டும் படித்து, ஜமாலைத் திரும்பக் கொண்டுவர மீண்டும் முயலுங்கள்."],
+[/^MashaAllah, (.+)! A perfect score!$/,"மாஷா அல்லாஹ், $1! முழு மதிப்பெண்!"],
+[/^Great work, (.+)! One more try for three stars\?$/,"அருமை, $1! மூன்று நட்சத்திரங்களுக்கு இன்னொரு முறை முயல்வீர்களா?"],
+[/^Good start, (.+)! Read the cards again and try once more\.$/,"நல்ல தொடக்கம், $1! அட்டைகளை மீண்டும் படித்து இன்னொரு முறை முயலுங்கள்."],
+[/^Don’t give up, (.+)\. Every try teaches you something\. Let’s read the cards again\.$/,"மனம் தளராதீர்கள், $1. ஒவ்வொரு முயற்சியும் ஏதாவது கற்றுத்தரும். அட்டைகளை மீண்டும் படிப்போம்."],
+[/^MashaAllah, (.+)! A perfect review!$/,"மாஷா அல்லாஹ், $1! முழுமையான மீள்பார்வை!"],
+[/^Great work, (.+)! You remember these lessons well\.$/,"அருமை, $1! இந்தப் பாடங்களை நன்றாக நினைவில் வைத்துள்ளீர்கள்."],
+[/^Good effort, (.+)! Look back at Lessons (\d+) to (\d+), then try again\.$/,function(m,n,a,b){return "நல்ல முயற்சி, "+n+"! "+lessons(a,b)+" மீண்டும் பார்த்துவிட்டு, மீண்டும் முயலுங்கள்."}],
+[/^Keep going, (.+)\. Revisit Lessons (\d+) to (\d+), then try again\.$/,function(m,n,a,b){return "தொடருங்கள், "+n+". "+lessons(a,b)+" மீண்டும் படித்துவிட்டு, மீண்டும் முயலுங்கள்."}],
+[/^MashaAllah, (.+)! You are a Champion!$/,"மாஷா அல்லாஹ், $1! நீங்கள் ஒரு வெற்றியாளர்!"],
+[/^Excellent work, (.+)! A little more practice and you will be a Champion\.$/,"மிகச் சிறப்பு, $1! இன்னும் கொஞ்சம் பயிற்சி செய்தால் நீங்கள் வெற்றியாளர் ஆகிவிடுவீர்கள்."],
+[/^Good effort, (.+)! Review the lessons below and try again\.$/,"நல்ல முயற்சி, $1! கீழே உள்ள பாடங்களை மீள்பார்வை செய்து மீண்டும் முயலுங்கள்."],
+[/^Keep going, (.+)\. Go back to the lessons and try again soon\.$/,"தொடருங்கள், $1. பாடங்களுக்குத் திரும்பிச் சென்று விரைவில் மீண்டும் முயலுங்கள்."],
+[/^You finished (.+) with (\d+) out of (\d+) in the Champions’ Challenge\. You are a true Champion! May Allah bless all that you have learned\.$/,function(m,a,x,y){return "வெற்றியாளர்களின் சவாலில் "+y+"-க்கு "+x+" பெற்று "+t(a)+" முடித்தீர்கள். நீங்கள் உண்மையான வெற்றியாளர்! நீங்கள் கற்ற அனைத்திலும் அல்லாஹ் பரக்கத் செய்வானாக."}],
+[/^You completed (.+) and scored (\d+) out of (\d+)\. Every lesson you learned brings you closer to Allah\. Try again any time to become a Champion!$/,function(m,a,x,y){return t(a)+" முடித்து "+y+"-க்கு "+x+" பெற்றீர்கள். நீங்கள் கற்ற ஒவ்வொரு பாடமும் உங்களை அல்லாஹ்விடம் நெருக்கமாக்குகிறது. வெற்றியாளர் ஆக எப்போது வேண்டுமானாலும் மீண்டும் முயலுங்கள்!"}],
+[/^MashaAllah, (.+)!$/,"மாஷா அல்லாஹ், $1!"],[/^Well done, (.+)!$/,"நன்றாகச் செய்தீர்கள், $1!"],
+[/^(\d+) lessons? to catch up with (.+)\. You can do it!$/,"$2-ஐப் பிடிக்க இன்னும் $1 பாடங்கள். உங்களால் முடியும்!"],
+[/^You’re right behind (.+)\. Keep going!$/,"நீங்கள் $1-க்குச் சற்றுப் பின்னால் இருக்கிறீர்கள். தொடருங்கள்!"],
+[/^(\d+) in the caravan$/,"குழுவில் $1 பேர்"],[/^(\d+) of (\d+) lessons\. Help your group reach the oasis!$/,"$2 பாடங்களில் $1. உங்கள் குழு சோலையை அடைய உதவுங்கள்!"],
+[/^(.+): you are (\d+) percent of the way$/,"$1: நீங்கள் $2 சதவீதம் கடந்துவிட்டீர்கள்"],
+[/^See how (.+) is doing, share it, or start fresh\.$/,"$1 எப்படிக் கற்கிறார் என்று பாருங்கள், பகிருங்கள், அல்லது புதிதாகத் தொடங்குங்கள்."],
+[/^Reset (.+)’s progress$/,"$1-இன் முன்னேற்றத்தை மீட்டமை"],[/^Start (.+) over from the beginning\?$/,"$1-ஐ ஆரம்பத்திலிருந்து மீண்டும் தொடங்கவா?"],
+[/^Your streak freeze was used on (.+)\.$/,"உங்கள் தொடர் பாதுகாப்பு $1 அன்று பயன்படுத்தப்பட்டது."],
+[/^(.+) \(streak freeze\)$/,"$1 (தொடர் பாதுகாப்பு)"],
+[/^(.+), verses? (.+)$/,"$1, வசனம் $2"],
+[/^(\d+) sec$/,"$1 வினாடி"],[/^(\d+) min$/,"$1 நிமிடம்"],[/^(\d+) h (\d+) min$/,"$1 மணி $2 நிமிடம்"]
+];
+var LAT=/[A-Za-z]/;
+function one(s){if(!LAT.test(s))return s;if(Object.prototype.hasOwnProperty.call(X,s))return X[s];
+  for(var i=0;i<R.length;i++){var m=R[i][0].exec(s);if(m){var v=typeof R[i][1]==="function"?R[i][1].apply(null,m):s.replace(R[i][0],R[i][1]);if(v!=null)return v}}return null}
+/* Whole phrase first; otherwise split after a sentence end and translate both halves. */
+function tx(s){var v=one(s);if(v!=null)return v;var re=/[.!?](?=\s)/g,m;
+  while((m=re.exec(s))){var a=s.slice(0,m.index+1),b=s.slice(m.index+1).replace(/^\s+/,"");if(!b)break;var l=one(a);if(l==null)continue;var r=tx(b);if(r!=null)return l+" "+r}
+  return null}
+function T(s){if(!s||!LAT.test(s))return s;var m=/^(\s*)([\s\S]*?)(\s*)$/.exec(s),v=tx(m[2]);return v==null?s:m[1]+v+m[3]}
+var AT=["aria-label","title","placeholder"];
+function attrs(el){for(var i=0;i<AT.length;i++){var v=el.getAttribute(AT[i]);if(v){var w=T(v);if(w!==v)el.setAttribute(AT[i],w)}}}
+function skip(n){var p=n.parentNode;return !p||p.nodeName==="SCRIPT"||p.nodeName==="STYLE"||p.nodeName==="TEXTAREA"||(p.closest&&p.closest('[lang="en"],[lang="ar"]'))}
+function text(n){if(skip(n))return;var v=T(n.data);if(v!==n.data)n.data=v}
+function walk(root){if(root.nodeType===3){text(root);return}if(root.nodeType!==1)return;attrs(root);
+  var w=document.createTreeWalker(root,5),n;while((n=w.nextNode())){if(n.nodeType===3)text(n);else attrs(n)}}
+walk(document.body);
+new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var m=ms[i];
+  if(m.type==="childList")for(var j=0;j<m.addedNodes.length;j++)walk(m.addedNodes[j]);
+  else if(m.type==="characterData")text(m.target);else if(m.target.nodeType===1)attrs(m.target)}})
+ .observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:AT});
+})();
 </script>
 </body>
 </html>
