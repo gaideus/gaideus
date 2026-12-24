@@ -1,7 +1,7 @@
 // GAIDEUS Learn: course progress for the admin page, lesson release schedules, and challenge analytics.
 // Everything is worked out from each learner's saved progress (progress.data) with the same rules as
 // learn/index.html, so admin always matches what the learner sees. Times are New York time.
-import { TRACKS, CONTENT, COURSE_NAMES } from "../_content/index.js";
+import { TRACKS, CONTENT, COURSE_NAMES, CONTENT_TA } from "../_content/index.js";
 
 const TZ = "America/New_York";
 export const dayKey = (d) => d.toLocaleDateString("en-CA", { timeZone: TZ });   // YYYY-MM-DD, local Georgia day
@@ -120,8 +120,8 @@ export function allCourses(row, withLog) {
 // Per course: "open" (every lesson available: the default unless DEFAULT_RELEASE says otherwise), "manual" (only what the admin releases) or "daily"
 // (lesson N opens on day N of the challenge at the chosen New York time). In any mode the admin can release an
 // item early. Checkpoints open with the lesson before them, the final with the last lesson.
-// Used until an admin saves settings for the course. Al-Kahf: Lesson 1 is open, then one new lesson every day at 6:00 AM New York time (Lesson 2 on Dec 24).
-const DEFAULT_RELEASE = { "kahf-kids": { mode: "daily", start: "2026-12-23", time: "06:00", on: ["l1"] } };
+// Used until an admin saves settings for the course. Al-Kahf: Lesson 1 is open, then one new lesson every day at 6:00 AM New York time (Day 1 = Dec 21, so Lesson 4 and Checkpoint 1 open Dec 24).
+const DEFAULT_RELEASE = { "kahf-kids": { mode: "daily", start: "2026-12-21", time: "06:00", on: [] } };
 let releaseTable = false;
 async function ensureRelease(env) {
   if (releaseTable) return;
@@ -189,9 +189,10 @@ export async function saveRelease(env, track, b) {
 
 // Lessons for a learner: anything not released yet is sent as a locked stub (title and opening time only).
 // A lesson the learner already started always stays open, so a new schedule never takes away their progress.
-export async function contentFor(env, track, userId) {
-  const c = CONTENT[track], rel = await getRelease(env, track);
-  if (rel.mode === "open") return c;
+// lang "ta" sends the Tamil version when the course has one (same ids, so progress is shared).
+export async function contentFor(env, track, userId, lang) {
+  const ta = lang === "ta" && CONTENT_TA[track], c = ta || CONTENT[track], rel = await getRelease(env, track);
+  if (rel.mode === "open") return { ...c, lang: ta ? "ta" : "en" };
   const sch = schedule(rel, track), by = Object.fromEntries(sch.map((s) => [s.key, s]));
   const row = await env.DB.prepare("SELECT data FROM progress WHERE user_id = ?").bind(userId).first();
   let mine = row ? parseTracks(row.data)[track] : null;
@@ -204,7 +205,7 @@ export async function contentFor(env, track, userId) {
     : { id: x.id, after: x.after, title: x.title, short: x.short, locked: true, at: by[x.id].at, quiz: [] }));
   const finalOpen = by.final.open || !!(mine && mine.final && mine.final.tries);
   const next = sch.filter((s) => !s.open && s.at).map((s) => s.at);
-  return { ...c, lessons, checkpoints, final: finalOpen ? c.final : [], finalLock: finalOpen ? null : { at: by.final.at }, finalCount: c.final.length,
+  return { ...c, lang: ta ? "ta" : "en", lessons, checkpoints, final: finalOpen ? c.final : [], finalLock: finalOpen ? null : { at: by.final.at }, finalCount: c.final.length,
     release: { mode: rel.mode, nextAt: next.length ? Math.min(...next) : null } };
 }
 

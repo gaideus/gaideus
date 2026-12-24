@@ -419,7 +419,7 @@ export async function onRequest({ request, env, params, waitUntil }) {
       const session = await getSession(env, request, "user");
       if (!session) return fail(401, "Please log in.");
       const t = url.searchParams.get("track");
-      return CONTENT[t] ? json(await contentFor(env, t, session.user_id)) : fail(404, "Unknown learning path.");
+      return CONTENT[t] ? json(await contentFor(env, t, session.user_id, url.searchParams.get("lang"))) : fail(404, "Unknown learning path.");
     }
 
     if (a === "groups" && !b && method === "GET") {

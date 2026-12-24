@@ -6,7 +6,10 @@ import study from "./study.js";
 import yusufKids from "./yusuf-kids.js";
 import yusufStudy from "./yusuf-study.js";
 import kahfKids from "./kahf-kids.js";
+import kahfKidsTa from "./kahf-kids-ta.js";
 
 export const TRACKS = ["kids", "study", "yusuf-kids", "yusuf-study", "kahf-kids"];
 export const CONTENT = { study, "yusuf-kids": yusufKids, "yusuf-study": yusufStudy, "kahf-kids": kahfKids };
+// Tamil versions (Learn > language button). A course without one is sent in English.
+export const CONTENT_TA = { "kahf-kids": kahfKidsTa };
 export const COURSE_NAMES = { kids: "Aqeedah Journey", study: "Aqeedah Studies", "yusuf-kids": "Surah Yusuf (15 and under)", "yusuf-study": "Surah Yusuf (16 and over)", "kahf-kids": "Surah Al-Kahf (15 and under)" };
