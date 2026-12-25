@@ -856,7 +856,14 @@ function pushNow(){clearTimeout(syncT);syncT=null;ACT.acc=0;var p=P();if(!p||!S.
    .then(function(r){if(r.status===403){location.reload();return}if(r.status===401){loggedOut("Please log in again so your progress can save.");return}if(!r.ok)throw 0;syncWarned=false})
    .catch(function(){if(!syncWarned){syncWarned=true;toast("Couldn’t save. Check your internet.")}})}
 function save(){clearTimeout(syncT);syncT=setTimeout(pushNow,700)}
-document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden"&&(syncT||ACT.acc))pushNow()});
+document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden"){HID=Date.now();if(syncT||ACT.acc)pushNow()}else if(HID&&Date.now()-HID>30000)refreshProgress()});
+/* Coming back to a tab that was hidden for a while: the learner may have moved on in another tab or on another
+   device, so load the saved progress again (the server merges, so nothing done here is lost). */
+var HID=0;
+function refreshProgress(){HID=0;if(!S.user||syncT)return;var uid=S.user.id;
+  fetch("/api/me",{credentials:"same-origin"}).then(function(r){return r.ok?r.json():null}).then(function(d){
+    if(!d||!d.user||d.user.id!==uid||syncT)return;S.tracks=d.tracks&&typeof d.tracks==="object"?d.tracks:{};
+    if(S.track){S.profile=S.tracks[S.track]=fixProfile(S.tracks[S.track]);if(route().k==="home"&&!document.querySelector(".celebrate"))render()}}).catch(function(){})}
 addEventListener("pagehide",function(){if(syncT||ACT.acc)pushNow()});
 function ls(p,id){if(!p.lessons[id])p.lessons[id]={learned:false,game:false,best:null,tries:0};return p.lessons[id]}
 function stars(l,s){if(s.best==null)return 0;var f=s.best/l.quiz.length;return f>=1?3:f>=.75?2:f>=.5?1:0}
@@ -1335,7 +1342,7 @@ document.addEventListener("click",function(e){
     try{navigator.clipboard.writeText(t).then(function(){done("Copied!")},function(){showText(t);done("Select the text below to copy it.")})}catch(x){showText(t);done("Select the text below to copy it.")}return}
   if(a==="resetask"){document.getElementById("resetrow").innerHTML='<span style="font-weight:700">Start '+esc(S.cur)+' over from the beginning?</span><button class="btn" style="background:var(--coral);color:#fff" data-act="resetyes">Yes, reset</button><button class="btn alt" data-act="resetno">Cancel</button>';return}
   if(a==="resetno"){render();return}
-  if(a==="resetyes"){S.profile=newProfile();save();render();toast("Progress reset");return}
+  if(a==="resetyes"){S.profile=newProfile();S.profile.reset=Date.now();if(S.track)S.tracks[S.track]=S.profile;save();render();toast("Progress reset");return}
 });
 function showText(t){var row=document.querySelector(".teacher .row");if(!row)return;var ta=document.createElement("textarea");ta.value=t;ta.readOnly=true;ta.rows=9;ta.style.cssText="width:100%;font:inherit;border:2px solid var(--line);border-radius:12px;padding:10px;background:var(--bg);color:var(--ink)";row.parentNode.appendChild(ta);ta.focus();ta.select()}
 function summary(p){var lines=["Progress for "+S.cur,"Journey: "+Math.round(overall(p)*100)+"% · Lessons mastered: "+mastered(p)+"/"+LESSONS.length+" · Stars: "+totalStars(p)+"/"+LESSONS.length*3+" · XP: "+xp(p)+" · Streak: "+streak(p)+" days"];

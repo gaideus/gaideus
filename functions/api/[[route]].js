@@ -220,6 +220,50 @@ async function me(env, session) {
   return json({ user: { ...u, role: "user", suggested: trackFor(u.age) }, tracks: p ? parseTracks(p.data) : {} });
 }
 
+/* A learner can have the same course open in two tabs or on two devices. Each one saves its whole copy,
+   so an older copy must never wipe out newer work: merge the two and keep the best of each.
+   A parent's "Reset progress" stamps `reset` with the time, and that starts fresh on purpose. */
+const EARLIEST = new Set(["o", "d", "start"]);   // first-opened and finished times: keep the earliest
+function mergeItem(a, b) {
+  if (!a || typeof a !== "object" || Array.isArray(a)) return b;
+  if (!b || typeof b !== "object" || Array.isArray(b)) return a;
+  const m = { ...a, ...b };
+  for (const k of Object.keys(m)) {
+    const x = a[k], y = b[k];
+    if (x == null || y == null) m[k] = y == null ? x : y;
+    else if (typeof x === "boolean" || typeof y === "boolean") m[k] = !!(x || y);
+    else if (typeof x === "number" && typeof y === "number") m[k] = EARLIEST.has(k) ? Math.min(x, y) : Math.max(x, y);
+  }
+  return m;
+}
+function mergeMap(a, b) {
+  const m = { ...(a && typeof a === "object" ? a : {}) };
+  for (const [k, v] of Object.entries(b && typeof b === "object" ? b : {})) m[k] = mergeItem(m[k], v);
+  return m;
+}
+function mergeProgress(o, p) {
+  if (!o || typeof o !== "object") return p;
+  const ro = +o.reset || 0, rp = +p.reset || 0;
+  if (rp > ro) return p;                         // reset on this device: start fresh
+  if (rp < ro || (+p.v || 1) < (+o.v || 1)) return o;   // a copy from before a reset or an older course version
+  const seen = new Set(), log = [];
+  for (const e of [...(Array.isArray(o.log) ? o.log : []), ...p.log || []]) {
+    const key = JSON.stringify(e);
+    if (!seen.has(key)) { seen.add(key); log.push(e); }
+  }
+  log.sort((x, y) => (x[0] || 0) - (y[0] || 0));
+  return {
+    ...mergeItem(o, p),
+    lessons: mergeMap(o.lessons, p.lessons),
+    cps: mergeMap(o.cps, p.cps),
+    final: mergeItem(o.final, p.final),
+    days: [...new Set([...(Array.isArray(o.days) ? o.days : []), ...p.days])].sort(),
+    badges: [...new Set([...(Array.isArray(o.badges) ? o.badges : []), ...p.badges])],
+    log: log.slice(-400),
+    freeze: p.freeze || o.freeze,
+  };
+}
+
 async function saveProgress(env, session, request) {
   const b = await body(request);
   const p = b.progress, s = b.summary;
@@ -242,7 +286,10 @@ async function saveProgress(env, session, request) {
   });
   if (JSON.stringify(p).length > 90000 || summary.length > 20000) return fail(413, "Too much data.");
   const old = await env.DB.prepare("SELECT data FROM progress WHERE user_id = ?").bind(session.user_id).first();
-  const data = JSON.stringify({ ...(old ? parseTracks(old.data) : {}), [track]: p });
+  const tracks = old ? parseTracks(old.data) : {};
+  const merged = mergeProgress(tracks[track], p);
+  if (merged === tracks[track]) return json({ ok: true });   // an out-of-date copy: keep what is saved
+  const data = JSON.stringify({ ...tracks, [track]: merged });
   await env.DB.prepare(
     `INSERT INTO progress (user_id, data, summary, xp, mastered, stars, pct, streak, updated_at)
      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
