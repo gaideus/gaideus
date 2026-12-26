@@ -770,7 +770,8 @@ function allBadges(){var d={};eachTrack(function(c,p){(p.badges||[]).forEach(fun
 function lessonDone(s){return !!(s&&s.learned&&s.game&&s.best!=null)}
 function doneCount(){var n=0;eachTrack(function(c,p){for(var k in p.lessons||{})if(lessonDone(p.lessons[k]))n++});return n}
 function lastPath(){var best=null,bt=-1;eachTrack(function(c,p){if(!startedCount(p))return;var t=p.at||(p.days&&p.days.length?Date.parse(p.days[p.days.length-1])||1:1);if(t>bt){bt=t;best=c}});return best}
-function nextLesson(c,p){for(var i=1;i<=c.lessons;i++)if(!lessonDone(p.lessons&&p.lessons[i]))return i;return null}
+function nextLesson(c,p){var C=c.inline?KIDS:CONTENT[c.id];for(var i=1;i<=c.lessons;i++){var s=p.lessons&&p.lessons[i],l=C&&C.lessons&&C.lessons[i-1];
+  if(!(lessonDone(s)||(s&&s.learned&&l&&l.quiz&&stars(l,s)>=2)))return i}return null}
 function hubView(){
   if(H.fun<0)newFun();var f=FUN[H.fun],days=allDays(),n=streak({days:days}),set={};days.forEach(function(d){set[d]=1});
   var today=!!set[dayKey(new Date())],week="",hit=0;
@@ -1064,8 +1065,9 @@ function mission(p){var st=stops(),wait=null;
   for(var i=0;i<st.length;i++){var x=st[i];
     if(x.k==="l"){var l=x.l,s=ls(p,l.id);if(l.locked){wait=wait||l;continue}
       if(!s.learned)return{t:"Read Lesson "+l.id,sub:l.title,h:"lesson-"+l.id,step:"learn"};
+      if(stars(l,s)>=2)continue;/* mastered (a tick on the road): never send the learner back to it */
       if(!s.game)return{t:"Play the game in Lesson "+l.id,sub:l.game.title,h:"lesson-"+l.id,step:"play"};
-      if(stars(l,s)<2)return{t:"Take the quiz for Lesson "+l.id,sub:"Get 2 stars to master it",h:"lesson-"+l.id,step:"quiz"}}
+      return{t:"Take the quiz for Lesson "+l.id,sub:"Get 2 stars to master it",h:"lesson-"+l.id,step:"quiz"}}
     else if(x.k==="c"&&!x.c.locked&&!(p.cps&&p.cps[x.c.id]&&p.cps[x.c.id].tries))return{t:x.c.title.split(":")[0],sub:"A review quiz on "+cpRange(x.c),h:"cp-"+x.c.id}}
   if(wait)return{t:"Lesson "+wait.id+" opens "+(wait.at?whenTxt(wait.at):"soon"),sub:wait.title+". Review a lesson while you wait!",wait:1};
   if(!FINAL.length)return{t:"The Champions’ Challenge opens "+(FINLOCK&&FINLOCK.at?whenTxt(FINLOCK.at):"soon"),sub:"Review your lessons to get ready",wait:1};
