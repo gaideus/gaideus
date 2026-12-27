@@ -244,7 +244,7 @@ function mergeMap(a, b) {
 function mergeProgress(o, p) {
   if (!o || typeof o !== "object") return p;
   const ro = +o.reset || 0, rp = +p.reset || 0;
-  if (rp > ro) return p;                         // reset on this device: start fresh
+  if (rp > ro || (+p.v || 1) > (+o.v || 1)) return p;   // reset on this device, or moved to a newer course version here
   if (rp < ro || (+p.v || 1) < (+o.v || 1)) return o;   // a copy from before a reset or an older course version
   const seen = new Set(), log = [];
   for (const e of [...(Array.isArray(o.log) ? o.log : []), ...p.log || []]) {
@@ -288,7 +288,10 @@ async function saveProgress(env, session, request) {
   const old = await env.DB.prepare("SELECT data FROM progress WHERE user_id = ?").bind(session.user_id).first();
   const tracks = old ? parseTracks(old.data) : {};
   const merged = mergeProgress(tracks[track], p);
-  if (merged === tracks[track]) return json({ ok: true });   // an out-of-date copy: keep what is saved
+  // This tab's copy is behind what is saved (work done in another tab or on another device): the page reloads
+  // itself on a 403, so the learner sees their real progress. Older versions of the page do the same.
+  const reload = () => fail(403, "Your progress was updated on another device. Reloading.");
+  if (merged === tracks[track]) return reload();
   const data = JSON.stringify({ ...tracks, [track]: merged });
   await env.DB.prepare(
     `INSERT INTO progress (user_id, data, summary, xp, mastered, stars, pct, streak, updated_at)
@@ -297,7 +300,14 @@ async function saveProgress(env, session, request) {
        mastered=excluded.mastered, stars=excluded.stars, pct=excluded.pct, streak=excluded.streak, updated_at=excluded.updated_at`
   ).bind(session.user_id, data, summary, clampInt(s.xp, 0, 100000), clampInt(s.mastered, 0, 60),
          clampInt(s.stars, 0, 180), clampInt(s.pct, 0, 100), clampInt(s.streak, 0, 4000), now()).run();
-  return json({ ok: true });
+  return behind(p, merged) ? reload() : json({ ok: true });
+}
+// True when the saved copy has finished something this copy has not.
+function behind(p, m) {
+  const step = (a, b) => (b?.learned && !a?.learned) || (b?.game && !a?.game) || (b?.best ?? -1) > (a?.best ?? -1);
+  for (const k of Object.keys(m.lessons || {})) if (step(p.lessons?.[k], m.lessons[k])) return true;
+  for (const k of Object.keys(m.cps || {})) if (step(p.cps?.[k], m.cps[k])) return true;
+  return step(p.final, m.final) || (m.badges || []).length > (p.badges || []).length;
 }
 
 /* ---------- admin ---------- */
