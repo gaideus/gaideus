@@ -359,7 +359,8 @@ function courseProgress(dataText, course) {
   for (let i = 1; i <= total; i++) {
     const s = p && p.lessons && p.lessons[i];
     if (!s) continue;
-    const read = !!s.learned, played = !!s.game, quizzed = s.best != null;   // the three steps of a lesson
+    const q = CONTENT[course]?.lessons[i - 1]?.quiz?.length || 5, quizzed = s.best != null;
+    const read = !!s.learned || (quizzed && s.best / q >= 0.75), played = !!s.game;   // the three steps (passing the quiz counts as read)
     steps += read + played + quizzed;
     if (read && played && quizzed) done++;
   }

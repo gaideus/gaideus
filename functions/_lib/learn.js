@@ -68,13 +68,14 @@ export function courseStats(p, track, withLog) {
   let xp = 0, mastered = 0, stars = 0, done = 0, touched = false;
   const lessons = out.map((l) => {
     const s = p.lessons[l.id] || {}, best = typeof s.best === "number" ? s.best : null;
-    const f = best == null ? 0 : best / l.q, st = f >= 1 ? 3 : f >= 0.75 ? 2 : f >= 0.5 ? 1 : 0, complete = !!(s.learned && s.game && best != null);
-    if (s.learned || s.game || best != null) touched = true;
-    if (s.learned && st >= 2) mastered++;
+    // Passing the quiz (2+ stars) also counts as having read the cards, the same as heal() in learn/index.html.
+    const f = best == null ? 0 : best / l.q, st = f >= 1 ? 3 : f >= 0.75 ? 2 : f >= 0.5 ? 1 : 0, read = !!s.learned || st >= 2, complete = !!(read && s.game && best != null);
+    if (read || s.game || best != null) touched = true;
+    if (read && st >= 2) mastered++;
     if (complete) done++;
     stars += st;
-    xp += (s.learned ? 30 : 0) + (s.game ? 20 : 0) + (best != null ? 20 : 0) + (best != null && l.q && best >= l.q ? 15 : 0);
-    return { id: l.id, title: l.title, learned: !!s.learned, game: !!s.game, best, total: l.q, stars: st, tries: num(s.tries), done: complete, ...trk(s) };
+    xp += (read ? 30 : 0) + (s.game ? 20 : 0) + (best != null ? 20 : 0) + (best != null && l.q && best >= l.q ? 15 : 0);
+    return { id: l.id, title: l.title, learned: read, game: !!s.game, best, total: l.q, stars: st, tries: num(s.tries), done: complete, ...trk(s) };
   });
   const checkpoints = (c.checkpoints || []).map((x) => {
     const s = cpd[x.id] || {}, tries = num(s.tries), best = tries ? num(s.best) : null;
