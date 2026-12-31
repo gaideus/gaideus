@@ -740,7 +740,7 @@ function migrate(id,p){var c=CONTENT[id];if(!c||!c.version||(p.v||1)>=c.version)
     d.learned=d.learned||!!s.learned;d.game=d.game||!!s.game;if(s.quick)d.quick=true;if(s.memory)d.memory=true;
     if(c.keepScores&&typeof s.best==="number"){d.best=Math.max(d.best||0,Math.min(s.best,ql[t]||s.best));d.tries+=(+s.tries||0)}})});
   p.lessons=n;p.v=c.version;return true}
-function openPath(id){return loadPath(id).then(function(){S.track=id;S.profile=S.tracks[id]=fixProfile(S.tracks[id]);if(migrate(id,S.profile))save();try{localStorage.setItem(PKEY,id)}catch(e){}
+function openPath(id){return loadPath(id).then(function(){S.track=id;S.profile=S.tracks[id]=fixProfile(S.tracks[id]);if(migrate(id,S.profile)|heal(S.profile))save();try{localStorage.setItem(PKEY,id)}catch(e){}
   V={step:"learn",card:0,game:null,quiz:null};if(location.hash!=="#home")location.hash="home";render();scrollTo(0,0)})}
 function closePath(){S.track=null;S.subject=null;S.profile=null;try{localStorage.removeItem(PKEY)}catch(e){}keepKids();setTrack(KIDS,"");if(location.hash)location.hash="";newFun();render();scrollTo(0,0);loadGroups();
   var nb=Object.keys(allBadges()).length;if(H.badges!=null&&nb>H.badges){bigConfetti();toast(nb-H.badges===1?"You earned a new badge!":"You earned "+(nb-H.badges)+" new badges!")}H.badges=nb}
@@ -864,7 +864,7 @@ var HID=0;
 function refreshProgress(){HID=0;if(!S.user||syncT)return;var uid=S.user.id;
   fetch("/api/me",{credentials:"same-origin"}).then(function(r){return r.ok?r.json():null}).then(function(d){
     if(!d||!d.user||d.user.id!==uid||syncT)return;S.tracks=d.tracks&&typeof d.tracks==="object"?d.tracks:{};
-    if(S.track){S.profile=S.tracks[S.track]=fixProfile(S.tracks[S.track]);if(route().k==="home"&&!document.querySelector(".celebrate"))render()}}).catch(function(){})}
+    if(S.track){S.profile=S.tracks[S.track]=fixProfile(S.tracks[S.track]);if(heal(S.profile))save();if(route().k==="home"&&!document.querySelector(".celebrate"))render()}}).catch(function(){})}
 addEventListener("pagehide",function(){if(syncT||ACT.acc)pushNow()});
 function ls(p,id){if(!p.lessons[id])p.lessons[id]={learned:false,game:false,best:null,tries:0};return p.lessons[id]}
 function stars(l,s){if(s.best==null)return 0;var f=s.best/l.quiz.length;return f>=1?3:f>=.75?2:f>=.5?1:0}
@@ -1244,7 +1244,10 @@ function quizView(l){
   if(!Q.done)return '<section class="card" style="display:grid;gap:14px">'+quizBody(Q,"ans")+'</section>';
   var f=Q.score/l.quiz.length,st=f>=1?3:f>=.75?2:f>=.5?1:0,nx=LESSONS[l.id];
   return '<section class="card result"><div class="cw">'+camel(f>=.75?"cheer":f>=.5?"happy":"kind")+'</div><div class="big">'+Q.score+' / '+l.quiz.length+'</div>'+starRow(st)+'<p style="font-size:1.2rem;font-weight:700">'+resultMsg(f)+'</p><p class="muted">Your best: '+s.best+' / '+l.quiz.length+(Q.gain?' · '+Q.gain:'')+'</p><div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button class="btn alt" data-act="retry">Try again</button><button class="btn alt" data-act="step" data-step="learn">Read the cards again</button>'+(nx&&st>=2?'<a class="btn sun" href="#lesson-'+nx.id+'">Next: Lesson '+nx.id+' ›</a>':'<a class="btn sun" href="#home">Back to the road</a>')+'</div></section>'}
-function finishLessonQuiz(l){var Q=V.quiz,p=P(),s=ls(p,l.id),b0=snap(),was=lessonDone(s);Q.done=true;s.tries++;if(s.f==null)s.f=Q.score;if(s.best==null||Q.score>s.best)s.best=Q.score;touch(p);logEv(p,"q","l"+l.id,Q.score+"/"+l.quiz.length);
+function learnedNow(l){var p=P(),s=ls(p,l.id);if(s.learned)return;var b0=snap(),was=lessonDone(s);s.learned=true;touch(p);logEv(p,"l","l"+l.id);confetti(50);after(b0,"for learning!");lessonDoneCheck(l,was)}
+/* Passing a quiz (2 or more stars) shows the lesson was learned, so it also marks the cards as read. heal() does the same for progress saved before this rule. */
+function heal(p){var ch=false;LESSONS.forEach(function(l){var s=p.lessons[l.id];if(s&&!s.learned&&s.best!=null&&l.quiz&&stars(l,s)>=2){s.learned=true;ch=true}});return ch}
+function finishLessonQuiz(l){var Q=V.quiz,p=P(),s=ls(p,l.id),b0=snap(),was=lessonDone(s);Q.done=true;s.tries++;if(s.f==null)s.f=Q.score;if(s.best==null||Q.score>s.best)s.best=Q.score;touch(p);logEv(p,"q","l"+l.id,Q.score+"/"+l.quiz.length);if(!s.learned&&stars(l,s)>=2){s.learned=true;logEv(p,"l","l"+l.id)}
   var gain=xp(p)-b0.x;Q.gain=gain>0?'+'+gain+' XP':'';var f=Q.score/l.quiz.length;if(f>=1)bigConfetti();else if(f>=.75)confetti(70);after(b0);lessonDoneCheck(l,was);render()}
 
 /* checkpoint: a review quiz on the lessons before it, with its own score */
@@ -1316,10 +1319,11 @@ document.addEventListener("click",function(e){
   if(a==="retryboot"){boot();return}
   if(a==="logout"){pushNow().then(function(){return fetch("/api/logout",{method:"POST",credentials:"same-origin",headers:{"content-type":"application/json"},body:"{}"})}).catch(function(){}).then(function(){loggedOut("");location.hash=""});return}
   if(a==="mission"){var h=b.dataset.h;PEND=b.dataset.step||"learn";if(location.hash==="#"+h){V={step:PEND,card:0,game:null,quiz:null};PEND=null;render()}else{location.hash=h}return}
-  if(a==="step"){V.step=b.dataset.step;if(V.step!=="play")V.game=null;if(V.step!=="quiz")V.quiz=null;render();return}
+  /* Leaving the cards by the step tabs after reaching the last ones counts as reading them (young learners often tap the tab instead of the button). */
+  if(a==="step"){if(l&&V.step==="learn"&&b.dataset.step!=="learn"&&(V.top||0)>=cardsFor(l).length-2)learnedNow(l);V.step=b.dataset.step;if(V.step!=="play")V.game=null;if(V.step!=="quiz")V.quiz=null;render();return}
   if(a==="prev"){V.card=Math.max(0,V.card-1);render();return}
-  if(a==="next"){V.card++;render();return}
-  if(a==="finishlearn"){var s=ls(p,l.id);if(!s.learned){var b0=snap(),was=lessonDone(s);s.learned=true;touch(p);logEv(p,"l","l"+l.id);confetti(50);after(b0,"for learning!");lessonDoneCheck(l,was)}V.step="play";V.game=null;render();return}
+  if(a==="next"){V.card++;V.top=Math.max(V.top||0,V.card);render();return}
+  if(a==="finishlearn"){learnedNow(l);V.step="play";V.game=null;render();return}
   if(a==="again"){V.game=null;render();return}
   /* game */
   if(a==="mc"){var G=V.game;if(!G||G.picked!=null)return;var q=G.qs[G.i];G.picked=k;G.phase="walk";
